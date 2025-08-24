@@ -19,6 +19,7 @@ import InfoSvg from '../../../assets/icons/list/info.svg';
 import TickSvg from '../../../assets/icons/list/tick.svg';
 import WarningSvg from '../../../assets/icons/list/warning.svg';
 import PlaceholderSvg from '../../../assets/icons/list/placeholder.svg';
+import EmailIconSvg from '../../../assets/icons/list/emailicon.svg';
 
 type SvgProps = SvgNativeProps & {
   width?: string | number;
@@ -40,6 +41,7 @@ const Info: React.FC<SvgProps> = props => <InfoSvg {...props} />;
 const Tick: React.FC<SvgProps> = props => <TickSvg {...props} />;
 const Warning: React.FC<SvgProps> = props => <WarningSvg {...props} />;
 const Placeholder: React.FC<SvgProps> = props => <PlaceholderSvg {...props} />;
+const EmailIcon: React.FC<SvgProps> = props => <EmailIconSvg {...props} />;
 
 const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   arrowleft: ArrowLeft,
@@ -53,6 +55,7 @@ const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   tick: Tick,
   warning: Warning,
   placeholder: Placeholder,
+  emailicon: EmailIcon,
 };
 
 type Props = {

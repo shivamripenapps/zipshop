@@ -11,7 +11,7 @@ import { useTheme } from '@themes';
 // import { LangList } from '@constants';
 import { CommonText, CommonImage } from '@components';
 import { useInpuptStyles } from './Styles';
-import { responsiveFontSize, responsiveWidth } from '@utils';
+import { responsiveFontSize, responsiveHeight, responsiveWidth } from '@utils';
 import type { IconTypes } from '@icons';
 import type { FontTypes } from '@fonts';
 
@@ -140,11 +140,11 @@ export const CommonInput: React.FC<Props> = ({
             renderLeftIcon()
           ) : leftIcon ? (
             <CommonImage
-              sourceType="svg"
+              sourceType="localSvg"
               svgSource={leftIcon}
               moreStyles={inputStyles.leftIconContainer}
               width={responsiveWidth(leftIconWidth)}
-              height={responsiveWidth(leftIconHeight)}
+              height={responsiveHeight(leftIconHeight)}
               color={theme.colors.secondary}
             />
           ) : (
@@ -153,7 +153,9 @@ export const CommonInput: React.FC<Props> = ({
           <TextInput
             ref={textInputRef}
             placeholder={placeholder}
-            placeholderTextColor={placeholderTextColor || theme.colors.secondary}
+            placeholderTextColor={
+              placeholderTextColor || theme.colors.secondary
+            }
             secureTextEntry={secureTextEntry}
             cursorColor={cursorColor}
             keyboardType={keyboardType}
@@ -192,7 +194,7 @@ export const CommonInput: React.FC<Props> = ({
               ? renderRightIcon()
               : rightIcon && (
                   <CommonImage
-                    sourceType="svg"
+                    sourceType="localSvg"
                     svgSource={rightIcon}
                     width={responsiveWidth(rightIconWidth)}
                     height={responsiveWidth(rightIconHeight)}
