@@ -15,8 +15,8 @@ import LinearGradient from 'react-native-linear-gradient';
 
 type ButtonStyles = {
   container: (
-    width: any,
-    height: any,
+    width: 32,
+    height: 275,
     theme?: AppTheme,
     disabled?: boolean,
   ) => StyleProp<ViewStyle>;

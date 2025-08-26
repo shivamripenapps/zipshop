@@ -3,7 +3,7 @@ import * as React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
 import { SplashStacks } from './splash-stack/SplashStacks';
 import { AuthStacks } from './auth-stack/AuthStacks';
-import { AppStacks } from './app-stack/user-stacks/AppStacks';
+import { AppStacks } from './app-stack/user-stack/AppStack';
 
 const RootStack = createStackNavigator();
 

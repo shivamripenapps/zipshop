@@ -33,7 +33,8 @@ export const CommonBox: React.FC<Props> = ({
         backgroundColor={Colors.transparent0}
         translucent
       />
-      <ScrollView
+      {children}
+      {/* <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: 20, alignItems: 'center' }}
         style={{ width: '100%' }}
@@ -41,7 +42,7 @@ export const CommonBox: React.FC<Props> = ({
         keyboardShouldPersistTaps="never"
         automaticallyAdjustKeyboardInsets>
         {children}
-      </ScrollView>
+      </ScrollView> */}
       {loaderStatus && <Shimmer loaderStatus={loaderStatus} />}
     </View>
   );
