@@ -7,10 +7,11 @@ import {
 } from 'react-native';
 import { CommonText, CommonImage } from '@components';
 import { getThemedDefaultStyles, AppTheme } from '@themes';
-import type { fontFamily } from '../common-text/types/fontfamily';
-import type { IconTypes } from '../../../assets/icons/icons';
+import type { IconTypes } from '@icons';
+import type { FontTypes } from '@fonts';
 import { responsiveHeight } from '@utils';
 import { useTheme } from '@themes';
+import LinearGradient from 'react-native-linear-gradient';
 
 type ButtonStyles = {
   container: (
@@ -33,8 +34,8 @@ const createButtonStyles = (
   borderRadius: 12,
   backgroundColor: theme
     ? disabled
-      ? theme.colors.grey
-      : theme.colors.secondary
+      ? theme.colors.transparent0
+      : theme.colors.transparent0
     : undefined,
 });
 
@@ -51,11 +52,11 @@ type Props = {
   width?: any;
   height?: any;
   moreButtonStyle?: {};
-  contentType?: 'uri' | 'text' | 'img' | 'svg';
+  contentType?: 'url' | 'localNonSvg' | 'localSvg';
   textColor?: string;
   textSize?: number;
   lineHeight?: number;
-  fontType?: fontFamily | keyof fontFamily;
+  fontType?: FontTypes | keyof FontTypes;
   label?: string;
   moreTextStyle?: {};
   imgWidth?: string | number;
@@ -88,54 +89,63 @@ export const CommonButton: React.FC<Props> = ({
   onPress,
   onLongPress,
   loader,
-  fontType = 'Clash_MEDIUM',
+  fontType = 'InterBold',
 }): React.JSX.Element => {
   const { theme } = useTheme();
   const Colors = theme.colors;
   const themedStyles = getThemedDefaultStyles(theme);
 
   return (
-    <Pressable
+    <LinearGradient
+      start={{ x: 0, y: 0 }}
+      end={{ x: 1, y: 0 }}
+      colors={[Colors.gradient1, Colors.gradient2]}
       style={[
         styles.container(width, height, theme, disabled),
         themedStyles.centerContent,
+        { opacity: disabled ? 0.5 : 1 },
         moreButtonStyle,
-        disabled && { opacity: 0.5 },
-      ]}
-      onPress={onPress}
-      disabled={disabled}
-      onLongPress={onLongPress}>
-      {!loader && contentType === 'text' ? (
-        <CommonText
-          content={label || ''}
-          color={textColor}
-          size={textSize}
-          fontType={fontType as fontFamily | keyof fontFamily | undefined}
-          lineHeight={lineHeight}
-          moreStyle={moreTextStyle}
-        />
-      ) : !loader && contentType === 'img' ? (
-        <CommonImage
-          source={imgSource}
-          sourceType={contentType}
-          width={imgWidth || '100%'}
-          height={imgHeight || '100%'}
-          resizeMode={'contain'}
-        />
-      ) : (
-        !loader &&
-        contentType === 'svg' && (
+      ]}>
+      <Pressable
+        style={[
+          styles.container(width, height, theme, disabled),
+          themedStyles.centerContent,
+        ]}
+        onPress={onPress}
+        disabled={disabled}
+        onLongPress={onLongPress}>
+        {!loader && contentType === 'text' ? (
+          <CommonText
+            content={label || ''}
+            color={textColor}
+            size={textSize}
+            fontType={fontType as FontTypes}
+            lineHeight={lineHeight}
+            moreStyle={moreTextStyle}
+          />
+        ) : !loader && contentType === 'localNonSvg' ? (
           <CommonImage
-            svgSource={svgType}
+            source={imgSource}
             sourceType={contentType}
             width={imgWidth || '100%'}
             height={imgHeight || '100%'}
-            color={svgColor}
             resizeMode={'contain'}
           />
-        )
-      )}
-      {loader && <ActivityIndicator size={'small'} color={Colors.primary} />}
-    </Pressable>
+        ) : (
+          !loader &&
+          contentType === 'localSvg' && (
+            <CommonImage
+              svgSource={svgType}
+              sourceType={contentType}
+              width={imgWidth || '100%'}
+              height={imgHeight || '100%'}
+              color={svgColor}
+              resizeMode={'contain'}
+            />
+          )
+        )}
+        {loader && <ActivityIndicator size={'small'} color={Colors.primary} />}
+      </Pressable>
+    </LinearGradient>
   );
 };

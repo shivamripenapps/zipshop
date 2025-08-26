@@ -1,6 +1,8 @@
-import { Splash } from "./splash";
-import { AnimatedText } from "./animatedText";
-import { AnimatedLike } from "./animatedLike";
-import { ProgressiveImage } from "./progressiveImage";
+import { Splash } from './splash';
+import { SignUp } from './auth/signup';
+import { VerifyOtp } from './auth/verifyOtp';
+import { CreatePassword } from './auth/create-password';
+import { CreateAccount } from './auth/create-account';
+import { AddAddress } from './auth/add-address';
 
-export { Splash, AnimatedText, AnimatedLike, ProgressiveImage };
+export { Splash, SignUp, VerifyOtp, CreatePassword, CreateAccount, AddAddress };

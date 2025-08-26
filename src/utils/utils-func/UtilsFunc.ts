@@ -1,5 +1,6 @@
 import {store as Stores} from '../../redux';
 import {LangList} from '../../common/constants';
+import { Platform } from 'react-native';
 
 export const UtilsFunc = {
   getCurrentQuarterDate: () => {
@@ -19,6 +20,11 @@ export const UtilsFunc = {
       return {quarter: 'Q4', year: `${currentYear}`};
     }
   },
+
+isIos: () => {
+    return Platform.OS == 'ios' ? true : false;
+  },
+
 
   getDashboardPayload: (role: string, userId: string) => {
     const {userData} = Stores.getState()?.auth;

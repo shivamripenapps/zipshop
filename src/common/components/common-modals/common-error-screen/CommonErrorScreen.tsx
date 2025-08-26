@@ -50,7 +50,7 @@ export const CommonErrorScreen = () => {
         <View style={styles.msgContainer}>
           <View style={styles.errorImgContainer}>
             <CommonImage
-              sourceType="svg"
+              sourceType="localSvg"
               svgSource="error_network"
               width={40}
               height={55}

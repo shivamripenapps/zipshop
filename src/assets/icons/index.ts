@@ -11,6 +11,7 @@ import Info from './list/info.svg';
 import Tick from './list/tick.svg';
 import Warning from './list/warning.svg';
 import Placeholder from './list/placeholder.svg';
+import EmailIcon from './list/emailicon.svg';
 
 export {
   IconTypes,
@@ -25,4 +26,5 @@ export {
   Tick,
   Warning,
   Placeholder,
+  EmailIcon,
 };

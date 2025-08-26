@@ -9,4 +9,5 @@ export type IconTypes =
   | 'info'
   | 'tick'
   | 'warning'
+  | 'emailicon'
   | 'placeholder';
