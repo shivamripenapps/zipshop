@@ -1,5 +1,5 @@
-import {store as Stores} from '../../redux';
-import {LangList} from '../../common/constants';
+import { store as Stores } from '../../redux';
+// import {LangList} from '../../common/constants';
 import { Platform } from 'react-native';
 
 export const UtilsFunc = {
@@ -8,26 +8,25 @@ export const UtilsFunc = {
     const currentMonth = new Date().getMonth() + 1;
 
     if (currentMonth >= 1 && currentMonth <= 3) {
-      return {quarter: 'Q1', year: `${currentYear}`};
+      return { quarter: 'Q1', year: `${currentYear}` };
     }
     if (currentMonth >= 4 && currentMonth <= 6) {
-      return {quarter: 'Q2', year: `${currentYear}`};
+      return { quarter: 'Q2', year: `${currentYear}` };
     }
     if (currentMonth >= 7 && currentMonth <= 9) {
-      return {quarter: 'Q3', year: `${currentYear}`};
+      return { quarter: 'Q3', year: `${currentYear}` };
     }
     if (currentMonth >= 10 && currentMonth <= 12) {
-      return {quarter: 'Q4', year: `${currentYear}`};
+      return { quarter: 'Q4', year: `${currentYear}` };
     }
   },
 
-isIos: () => {
+  isIos: () => {
     return Platform.OS == 'ios' ? true : false;
   },
 
-
   getDashboardPayload: (role: string, userId: string) => {
-    const {userData} = Stores.getState()?.auth;
+    const { userData } = Stores.getState()?.auth;
     const currentYear = new Date().getFullYear();
     const currentMonth = new Date().getMonth() + 1;
 
@@ -207,19 +206,19 @@ isIos: () => {
     return data1;
   },
 
-  getCovertedString: (str: string) => {
-    const {selectedLang} = Stores.getState()?.lang;
+  // getCovertedString: (str: string) => {
+  //   const { selectedLang } = Stores.getState()?.lang;
 
-    if (LangList?.hasOwnProperty(str)) {
-      if (selectedLang === 'en') {
-        return LangList[str][0];
-      } else {
-        return LangList[str][1];
-      }
-    } else {
-      return str;
-    }
-  },
+  //   if (LangList?.hasOwnProperty(str)) {
+  //     if (selectedLang === 'en') {
+  //       return LangList[str][0];
+  //     } else {
+  //       return LangList[str][1];
+  //     }
+  //   } else {
+  //     return str;
+  //   }
+  // },
 
   getLoginType: (input: string) => {
     if (isNaN(Number(input))) {
@@ -231,5 +230,5 @@ isIos: () => {
 
   isDataFilled: (input: string[]) => {
     return input?.join('').length === 6;
-  }
+  },
 };

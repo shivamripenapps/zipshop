@@ -7,6 +7,7 @@ import { Pixelate } from '@utils'; // Assuming this is your utility for responsi
 import { useTheme } from '@themes';
 import { useImageStyles } from './Styles';
 import { SvgProps as SvgNativeProps } from 'react-native-svg';
+
 // import all local images...
 import ArrowLeftSvg from '../../../assets/icons/list/arrow_left.svg';
 import CloseSvg from '../../../assets/icons/list/close.svg';
@@ -19,12 +20,33 @@ import InfoSvg from '../../../assets/icons/list/info.svg';
 import TickSvg from '../../../assets/icons/list/tick.svg';
 import WarningSvg from '../../../assets/icons/list/warning.svg';
 import PlaceholderSvg from '../../../assets/icons/list/placeholder.svg';
+import EmailinputSvg from '../../../assets/icons/list/emailinput.svg';
+import LockSvg from '../../../assets/icons/list/lock.svg';
+import HideSvg from '../../../assets/icons/list/hide.svg';
+import SearchSvg from '../../../assets/icons/list/search.svg';
+import Notify_bellSvg from '../../../assets/icons/list/notify_bell.svg';
+import Home_iconSvg from '../../../assets/icons/list/home_icon.svg';
+import LikeSvg from '../../../assets/icons/list/like.svg';
+import CartSvg from '../../../assets/icons/list/cart.svg';
+import MyProfileSvg from '../../../assets/icons/list/myprofile.svg';
+import MyCategoriesSvg from '../../../assets/icons/list/mycategories.svg';
+import AdditemSvg from '../../../assets/icons/list/additem.svg';
+import MycategoryfocusedSvg from '../../../assets/icons/list/mycategoryfocused.svg';
+import HomeunfocusedSvg from '../../../assets/icons/list/homeunfocused.svg';
+import WishlistSvg from '../../../assets/icons/list/wishlist.svg';
+import MyprofilefocusedSvg from '../../../assets/icons/list/myprofilefocused.svg';
+import CartfocusedSvg from '../../../assets/icons/list/cartfocused.svg';
+import FavouritefocusedSvg from '../../../assets/icons/list/favouritefocused.svg';
+import DeleteSvg from '../../../assets/icons/list/delete.svg';
+import BookingSvg from '../../../assets/icons/list/booking.svg';
+import LocationSvg from '../../../assets/icons/list/location.svg';
+import ArrowRightSvg from '../../../assets/icons/list/arrowRight.svg';
+import PrivacySvg from '../../../assets/icons/list/privacy.svg';
+import TermsSvg from '../../../assets/icons/list/terms.svg';
+import HelpSvg from '../../../assets/icons/list/help.svg';
+import HeartSvg from '../../../assets/icons/list/heart.svg';
 import EmailIconSvg from '../../../assets/icons/list/emailicon.svg';
 import ShareSvg from '../../../assets/icons/list/share_icon.svg';
-import LikeSvg from '../../../assets/icons/list/like.svg';
-import AdditemSvg from '../../../assets/icons/list/additem.svg';
-import WishlistSvg from '../../../assets/icons/list/wishlist.svg';
-import ArrowRightSvg from '../../../assets/icons/list/arrow_right.svg';
 import HeartCartSvg from '../../../assets/icons/list/heart_cart.svg';
 
 type SvgProps = SvgNativeProps & {
@@ -47,11 +69,43 @@ const Info: React.FC<SvgProps> = props => <InfoSvg {...props} />;
 const Tick: React.FC<SvgProps> = props => <TickSvg {...props} />;
 const Warning: React.FC<SvgProps> = props => <WarningSvg {...props} />;
 const Placeholder: React.FC<SvgProps> = props => <PlaceholderSvg {...props} />;
+const Emailinput: React.FC<SvgProps> = props => <EmailinputSvg {...props} />;
+const Lock: React.FC<SvgProps> = props => <LockSvg {...props} />;
+const Hide: React.FC<SvgProps> = props => <HideSvg {...props} />;
+const Search: React.FC<SvgProps> = props => <SearchSvg {...props} />;
+const Notify_bell: React.FC<SvgProps> = props => <Notify_bellSvg {...props} />;
+const Home_icon: React.FC<SvgProps> = props => <Home_iconSvg {...props} />;
+const Like: React.FC<SvgProps> = props => <LikeSvg {...props} />;
+const Cart: React.FC<SvgProps> = props => <CartSvg {...props} />;
+const MyProfile: React.FC<SvgProps> = props => <MyProfileSvg {...props} />;
+const MyCategories: React.FC<SvgProps> = props => (
+  <MyCategoriesSvg {...props} />
+);
+const Additem: React.FC<SvgProps> = props => <AdditemSvg {...props} />;
+const Mycategoryfocused: React.FC<SvgProps> = props => (
+  <MycategoryfocusedSvg {...props} />
+);
+const Homeunfocused: React.FC<SvgProps> = props => (
+  <HomeunfocusedSvg {...props} />
+);
+const Wishlist: React.FC<SvgProps> = props => <WishlistSvg {...props} />;
+const Myprofilefocused: React.FC<SvgProps> = props => (
+  <MyprofilefocusedSvg {...props} />
+);
+const Cartfocused: React.FC<SvgProps> = props => <CartfocusedSvg {...props} />;
+const Favouritefocused: React.FC<SvgProps> = props => (
+  <FavouritefocusedSvg {...props} />
+);
+const Delete: React.FC<SvgProps> = props => <DeleteSvg {...props} />;
+const Booking: React.FC<SvgProps> = props => <BookingSvg {...props} />;
+const Location: React.FC<SvgProps> = props => <LocationSvg {...props} />;
+const ArrowRight: React.FC<SvgProps> = props => <ArrowRightSvg {...props} />;
+const Privacy: React.FC<SvgProps> = props => <PrivacySvg {...props} />;
+const Terms: React.FC<SvgProps> = props => <TermsSvg {...props} />;
+const Help: React.FC<SvgProps> = props => <HelpSvg {...props} />;
+const Heart: React.FC<SvgProps> = props => <HeartSvg {...props} />;
 const EmailIcon: React.FC<SvgProps> = props => <EmailIconSvg {...props} />;
 const ShareIcon: React.FC<SvgProps> = props => <ShareSvg {...props} />;
-const Like: React.FC<SvgProps> = props => <LikeSvg {...props} />;
-const Additem: React.FC<SvgProps> = props => <AdditemSvg {...props} />;
-const Wishlist: React.FC<SvgProps> = props => <WishlistSvg {...props} />;
 const HeartCart: React.FC<SvgProps> = props => <HeartCartSvg {...props} />;
 
 const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
@@ -67,11 +121,33 @@ const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   tick: Tick,
   warning: Warning,
   placeholder: Placeholder,
+  emailinput: Emailinput,
+  lock: Lock,
+  hide: Hide,
+  search: Search,
+  notify_bell: Notify_bell,
+  home_icon: Home_icon,
+  like: Like,
+  cart: Cart,
+  myprofile: MyProfile,
+  mycategories: MyCategories,
+  additem: Additem,
+  mycategoryfocused: Mycategoryfocused,
+  homeunfocused: Homeunfocused,
+  wishlist: Wishlist,
+  myprofilefocused: Myprofilefocused,
+  cartfocused: Cartfocused,
+  favouritefocused: Favouritefocused,
+  delete: Delete,
+  booking: Booking,
+  location: Location,
+  arrowRight: ArrowRight,
+  privacy: Privacy,
+  terms: Terms,
+  help: Help,
+  heart: Heart,
   emailicon: EmailIcon,
   share_icon: ShareIcon,
-  like: Like,
-  additem: Additem,
-  wishlist: Wishlist,
   heart_cart: HeartCart,
 };
 

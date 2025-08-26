@@ -13,8 +13,8 @@ export const useInpuptStyles = () => {
       justifyContent: 'space-between',
       borderWidth: 1,
       borderRadius: 8,
-      borderColor: colors.borderColor1,
-      height: Pixelate.heightNormalizer(50),
+      borderColor: colors.black,
+      height: Pixelate.heightNormalizer(45),
       width: '90%',
       alignSelf: 'center',
       overflow: 'hidden',
@@ -28,6 +28,7 @@ export const useInpuptStyles = () => {
     },
     textInputContainer: {
       flex: 1,
+      height: '100%',
       color: colors.transparent0,
     },
     textInputContainerLeft: {
@@ -56,6 +57,8 @@ export const useInpuptStyles = () => {
     leftIconContainer: {
       marginHorizontal: 10,
     },
+
+
 
     // CommonOtpInput.tsx
     otpContainer1: {

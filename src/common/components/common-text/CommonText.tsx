@@ -3,6 +3,7 @@ import { Text, TextComponent } from 'react-native';
 import type { FontTypes } from '@fonts';
 //import {} from 'react-i18next';
 import * as Fonts from '@fonts';
+import { IconTypes } from '@icons';
 //import { useTheme } from '@themes';
 
 type Props = {
@@ -16,6 +17,12 @@ type Props = {
   moreStyle?: {};
   otherProps?: TextComponent;
   children?: React.ReactNode;
+  // leftIcon?: IconTypes;
+  // leftIconWidth?: number;
+  // leftIconHeight?: number;
+  //   rightIcon?: IconTypes;
+  // rightIconWidth?: number;
+  // rightIconHeight?: number;
 };
 
 export const CommonText: React.FC<Props> = ({
@@ -29,6 +36,12 @@ export const CommonText: React.FC<Props> = ({
   moreStyle = {},
   otherProps,
   children = null,
+  //   leftIcon,
+  // leftIconWidth = 3.5,
+  // leftIconHeight = 3.5,
+  //   rightIcon,
+  // rightIconHeight = 3.5,
+  // rightIconWidth = 3.5,
 }) => {
   //const { theme } = useTheme();
   // const { selectedLang } = useSelector((state: RootState) => state.lang);
