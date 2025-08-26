@@ -9,7 +9,7 @@ import { useImageStyles } from './Styles';
 import { SvgProps as SvgNativeProps } from 'react-native-svg';
 
 // import all local images...
-import ArrowLeftSvg from '../../../assets/icons/list/ArrowLeft.svg';
+import ArrowLeftSvg from '../../../assets/icons/list/arrow_left.svg';
 import CloseSvg from '../../../assets/icons/list/close.svg';
 import DownloadSvg from '../../../assets/icons/list/download.svg';
 import ErrorNetworkSvg from '../../../assets/icons/list/error_network.svg';
@@ -46,6 +46,8 @@ import TermsSvg from '../../../assets/icons/list/terms.svg';
 import HelpSvg from '../../../assets/icons/list/help.svg';
 import HeartSvg from '../../../assets/icons/list/heart.svg';
 import EmailIconSvg from '../../../assets/icons/list/emailicon.svg';
+import ShareSvg from '../../../assets/icons/list/share_icon.svg';
+import HeartCartSvg from '../../../assets/icons/list/heart_cart.svg';
 
 type SvgProps = SvgNativeProps & {
   width?: string | number;
@@ -103,9 +105,12 @@ const Terms: React.FC<SvgProps> = props => <TermsSvg {...props} />;
 const Help: React.FC<SvgProps> = props => <HelpSvg {...props} />;
 const Heart: React.FC<SvgProps> = props => <HeartSvg {...props} />;
 const EmailIcon: React.FC<SvgProps> = props => <EmailIconSvg {...props} />;
+const ShareIcon: React.FC<SvgProps> = props => <ShareSvg {...props} />;
+const HeartCart: React.FC<SvgProps> = props => <HeartCartSvg {...props} />;
 
 const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
-  arrowleft: ArrowLeft,
+  arrow_left: ArrowLeft,
+  arrow_right: ArrowRightSvg,
   close: Close,
   download: Download,
   error_network: ErrorNetwork,
@@ -142,6 +147,8 @@ const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   help: Help,
   heart: Heart,
   emailicon: EmailIcon,
+  share_icon: ShareIcon,
+  heart_cart: HeartCart,
 };
 
 type Props = {

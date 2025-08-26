@@ -1,5 +1,6 @@
 export type IconTypes =
-  | 'arrowleft'
+  | 'arrow_left'
+  | 'arrow_right'
   | 'close'
   | 'download'
   | 'error_network'
@@ -19,10 +20,8 @@ export type IconTypes =
   | 'like'
   | 'cart'
   | 'myprofile'
-  | 'additem'
   | 'mycategoryfocused'
   | 'homeunfocused'
-  | 'wishlist'
   | 'myprofilefocused'
   | 'cartfocused'
   | 'mycategories'
@@ -36,4 +35,8 @@ export type IconTypes =
   | 'help'
   | 'heart'
   | 'emailicon'
-  | 'placeholder';
+  | 'placeholder'
+  | 'share_icon'
+  | 'additem'
+  | 'heart_cart'
+  | 'wishlist';

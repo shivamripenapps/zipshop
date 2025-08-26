@@ -1,6 +1,7 @@
 import type { IconTypes } from './icons.d';
 
-import ArrowLeft from './list/ArrowLeft.svg';
+import ArrowLeft from './list/arrow_left.svg';
+import ArrowRight from './list/arrow_right.svg';
 import Close from './list/close.svg';
 import Download from './list/download.svg';
 import ErrorNetwork from './list/error_network.svg';
@@ -15,31 +16,34 @@ import Emailinput from './list/emailinput.svg';
 import Notify_bell from './list/notify_bell.svg';
 import Search from './list/search.svg';
 import Home_icon from './list/home_icon.svg';
-import Like from './list/like.svg';
+
 import Cart from './list/cart.svg';
 import myProfile from './list/myprofile.svg';
 import myCategories from './list/mycategories.svg';
-import Additem from './list/additem.svg';
 import Mycategoryfocused from './list/mycategoryfocused.svg';
 import Homeunfocused from './list/homeunfocused.svg';
-import Wishlist from './list/wishlist.svg';
 import Myprofilefocused from './list/myprofilefocused.svg';
 import Cartfocused from './list/cartfocused.svg';
 import Favouritefocused from './list/favouritefocused.svg';
 import Delete from './list/delete.svg';
 import Booking from './list/booking.svg';
 import Location from './list/location.svg';
-import ArrowRight from './list/arrowRight.svg';
 import Privacy from './list/privacy.svg';
 import Terms from './list/terms.svg';
 import Lock from './list/lock.svg';
 import Help from './list/help.svg';
 import Heart from './list/heart.svg';
 import EmailIcon from './list/emailicon.svg';
+import ShareIcon from './list/share_icon.svg';
+import Like from './list/like.svg';
+import Additem from './list/additem.svg';
+import Wishlist from './list/wishlist.svg';
+import HeartCart from './list/heart_cart.svg';
 
 export {
   IconTypes,
   ArrowLeft,
+  ArrowRight,
   Close,
   Download,
   ErrorNetwork,
@@ -68,11 +72,12 @@ export {
   Delete,
   Booking,
   Location,
-  ArrowRight,
   Privacy,
   Terms,
   Lock,
   Help,
   Heart,
   EmailIcon,
+  ShareIcon,
+  HeartCart,
 };
