@@ -34,4 +34,6 @@ export type IconTypes =
   | 'privacy'
   | 'terms'
   | 'help'
-  | 'heart';
+  | 'heart'
+  | 'emailicon'
+  | 'placeholder';

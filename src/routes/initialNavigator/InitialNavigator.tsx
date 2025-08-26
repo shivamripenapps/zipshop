@@ -14,14 +14,6 @@ import {
 import { navigationRef } from '@hooks';
 
 export const InitialNavigator: React.FC = () => {
-  const themeState = store.getState().theme;
-  // Provide a dummy setTheme or implement as needed
-  const themeContextValue = {
-    ...themeState,
-    currentThemeName: themeState.theme || 'default',
-    setTheme: () => {}, // Replace with actual implementation if available
-  };
-
   return (
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistor}>

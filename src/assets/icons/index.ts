@@ -35,6 +35,7 @@ import Terms from './list/terms.svg';
 import Lock from './list/lock.svg';
 import Help from './list/help.svg';
 import Heart from './list/heart.svg';
+import EmailIcon from './list/emailicon.svg';
 
 export {
   IconTypes,
@@ -73,4 +74,5 @@ export {
   Lock,
   Help,
   Heart,
+  EmailIcon,
 };

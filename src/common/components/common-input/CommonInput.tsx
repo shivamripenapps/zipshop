@@ -11,7 +11,7 @@ import { useTheme } from '@themes';
 // import { LangList } from '@constants';
 import { CommonText, CommonImage } from '@components';
 import { useInpuptStyles } from './Styles';
-import { responsiveFontSize, responsiveWidth } from '@utils';
+import { responsiveFontSize, responsiveHeight, responsiveWidth } from '@utils';
 import type { IconTypes } from '@icons';
 import type { FontTypes } from '@fonts';
 
@@ -142,7 +142,7 @@ export const CommonInput: React.FC<Props> = ({
               svgSource={leftIcon}
               moreStyles={inputStyles.leftIconContainer}
               width={responsiveWidth(leftIconWidth)}
-              height={responsiveWidth(leftIconHeight)}
+              height={responsiveHeight(leftIconHeight)}
               color={theme.colors.secondary}
             />
           ) : (

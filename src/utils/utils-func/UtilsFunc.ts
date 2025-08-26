@@ -1,5 +1,5 @@
 import { store as Stores } from '../../redux';
-import { LangList } from '../../common/constants';
+// import {LangList} from '../../common/constants';
 import { Platform } from 'react-native';
 
 export const UtilsFunc = {
@@ -19,6 +19,10 @@ export const UtilsFunc = {
     if (currentMonth >= 10 && currentMonth <= 12) {
       return { quarter: 'Q4', year: `${currentYear}` };
     }
+  },
+
+  isIos: () => {
+    return Platform.OS == 'ios' ? true : false;
   },
 
   getDashboardPayload: (role: string, userId: string) => {
@@ -202,23 +206,19 @@ export const UtilsFunc = {
     return data1;
   },
 
-  isIos: () => {
-    return Platform.OS == 'ios' ? true : false;
-  },
+  // getCovertedString: (str: string) => {
+  //   const { selectedLang } = Stores.getState()?.lang;
 
-  getCovertedString: (str: string) => {
-    const { selectedLang } = Stores.getState()?.lang;
-
-    if (LangList?.hasOwnProperty(str)) {
-      if (selectedLang === 'en') {
-        return LangList[str][0];
-      } else {
-        return LangList[str][1];
-      }
-    } else {
-      return str;
-    }
-  },
+  //   if (LangList?.hasOwnProperty(str)) {
+  //     if (selectedLang === 'en') {
+  //       return LangList[str][0];
+  //     } else {
+  //       return LangList[str][1];
+  //     }
+  //   } else {
+  //     return str;
+  //   }
+  // },
 
   getLoginType: (input: string) => {
     if (isNaN(Number(input))) {

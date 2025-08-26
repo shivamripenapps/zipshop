@@ -6,7 +6,7 @@ const SplashStack = createStackNavigator();
 
 export const SplashStacks: React.FC = () => {
   return (
-    <SplashStack.Navigator initialRouteName="ProgressiveImage">
+    <SplashStack.Navigator initialRouteName="Splash">
       <SplashStack.Screen
         name="Splash"
         component={Splash}

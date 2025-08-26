@@ -45,6 +45,8 @@ import PrivacySvg from '../../../assets/icons/list/privacy.svg';
 import TermsSvg from '../../../assets/icons/list/terms.svg';
 import HelpSvg from '../../../assets/icons/list/help.svg';
 import HeartSvg from '../../../assets/icons/list/heart.svg';
+import EmailIconSvg from '../../../assets/icons/list/emailicon.svg';
+
 type SvgProps = SvgNativeProps & {
   width?: string | number;
   height?: string | number;
@@ -100,6 +102,7 @@ const Privacy: React.FC<SvgProps> = props => <PrivacySvg {...props} />;
 const Terms: React.FC<SvgProps> = props => <TermsSvg {...props} />;
 const Help: React.FC<SvgProps> = props => <HelpSvg {...props} />;
 const Heart: React.FC<SvgProps> = props => <HeartSvg {...props} />;
+const EmailIcon: React.FC<SvgProps> = props => <EmailIconSvg {...props} />;
 
 const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   arrowleft: ArrowLeft,
@@ -138,6 +141,7 @@ const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   terms: Terms,
   help: Help,
   heart: Heart,
+  emailicon: EmailIcon,
 };
 
 type Props = {

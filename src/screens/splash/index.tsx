@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import * as React from 'react';
 // import SplashScreen from 'react-native-splash-screen';
 // import {RootState} from '@redux';
 // import {useSelector} from 'react-redux';
@@ -8,7 +8,7 @@ import { CommonBox, CommonButton, CommonText, CommonInput } from '@components';
 export const Splash: React.FC = () => {
   //const {userData} = useSelector((state: RootState) => state.auth);
   // const {theme} = useSelector((state: RootState) => state.theme);
-  const [states, setStates] = useState({
+  const [states, setStates] = React.useState({
     inputVal: '',
   });
   // Generate styles based on the current theme

@@ -7,6 +7,11 @@ import { Categories } from './auth/categories/categories';
 import { Favourite } from './auth/favourites/favourites';
 import { MyCart } from './auth/mycart/MyCart';
 import { Profile } from './auth/profile/profile';
+import { SignUp } from './auth/signup';
+import { VerifyOtp } from './auth/verifyOtp';
+import { CreatePassword } from './auth/create-password';
+import { CreateAccount } from './auth/create-account';
+import { AddAddress } from './auth/add-address';
 
 export {
   Splash,
@@ -18,4 +23,9 @@ export {
   Favourite,
   MyCart,
   Profile,
+  SignUp,
+  VerifyOtp,
+  CreatePassword,
+  CreateAccount,
+  AddAddress,
 };
