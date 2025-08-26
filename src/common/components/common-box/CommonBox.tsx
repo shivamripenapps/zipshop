@@ -28,14 +28,21 @@ export const CommonBox: React.FC<Props> = ({
       ]}>
       <StatusBar
         barStyle={
-          currentThemeName === 'light' ? 'light-content' : 'light-content'
+          currentThemeName === 'light' ? 'dark-content' : 'light-content'
         }
         backgroundColor={Colors.transparent0}
         translucent
       />
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{paddingBottom: 20, alignItems: 'center'}} style={{width: '100%'}} keyboardDismissMode="interactive" keyboardShouldPersistTaps="never" automaticallyAdjustKeyboardInsets>
+      {children}
+      {/* <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ paddingBottom: 20, alignItems: 'center' }}
+        style={{ width: '100%' }}
+        keyboardDismissMode="interactive"
+        keyboardShouldPersistTaps="never"
+        automaticallyAdjustKeyboardInsets>
         {children}
-      </ScrollView>
+      </ScrollView> */}
       {loaderStatus && <Shimmer loaderStatus={loaderStatus} />}
     </View>
   );

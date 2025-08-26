@@ -14,8 +14,8 @@ import { useTheme } from '@themes';
 
 type ButtonStyles = {
   container: (
-    width: any,
-    height: any,
+    width: 32,
+    height: 275,
     theme?: AppTheme,
     disabled?: boolean,
   ) => StyleProp<ViewStyle>;
@@ -67,6 +67,7 @@ type Props = {
   onPress?: () => void;
   onLongPress?: () => void;
   loader?: boolean;
+  fontWeight?: string;
 };
 
 export const CommonButton: React.FC<Props> = ({
@@ -88,6 +89,7 @@ export const CommonButton: React.FC<Props> = ({
   onPress,
   onLongPress,
   loader,
+  fontWeight,
   fontType = 'Clash_MEDIUM',
 }): React.JSX.Element => {
   const { theme } = useTheme();

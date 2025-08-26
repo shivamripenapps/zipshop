@@ -1,6 +1,21 @@
-import { Splash } from "./splash";
-import { AnimatedText } from "./animatedText";
-import { AnimatedLike } from "./animatedLike";
-import { ProgressiveImage } from "./progressiveImage";
+import { Splash } from './splash';
+import { Login } from './auth/login/login';
+import { Forget } from './auth/forget/forget';
+import { Reset } from './auth/reset/reset';
+import { Home } from './auth/home/home';
+import { Categories } from './auth/categories/categories';
+import { Favourite } from './auth/favourites/favourites';
+import { MyCart } from './auth/mycart/MyCart';
+import { Profile } from './auth/profile/profile';
 
-export { Splash, AnimatedText, AnimatedLike, ProgressiveImage };
+export {
+  Splash,
+  Login,
+  Forget,
+  Reset,
+  Home,
+  Categories,
+  Favourite,
+  MyCart,
+  Profile,
+};

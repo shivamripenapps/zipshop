@@ -36,7 +36,7 @@ type Props = {
   numberOfLines?: number;
   editable?: boolean;
   maxLength?: number;
-  size?: number;
+  fontSize?: number;
   textInputRef?: any;
   mainTitleStyle?: StyleProp<TextStyle>;
   moreContainerStyle?: StyleProp<ViewStyle>;
@@ -53,7 +53,6 @@ type Props = {
   msgError?: string;
   onFocus?: () => void;
   // Customization props
-  containerStyle?: StyleProp<ViewStyle>;
   inputStyle?: StyleProp<TextStyle>;
   errorTextStyle?: StyleProp<TextStyle>;
   disableError?: boolean;
@@ -91,6 +90,7 @@ export const CommonInput: React.FC<Props> = ({
   autoCapitalize,
   textAlignVertical,
   fontFamily = 'InterMedium',
+  fontSize = 2,
   leftIcon,
   leftIconWidth = 3.5,
   leftIconHeight = 3.5,
@@ -101,7 +101,6 @@ export const CommonInput: React.FC<Props> = ({
   onPressRightIcon,
   msgError = '',
   onFocus,
-  containerStyle,
   inputStyle,
   errorTextStyle,
   disableError = false,
@@ -129,18 +128,17 @@ export const CommonInput: React.FC<Props> = ({
                 ? theme.colors.error
                 : value?.length > 0
                 ? theme.colors.senary
-                : theme?.colors.borderColor1,
+                : theme?.colors.black,
             backgroundColor: theme.colors.primary,
           },
           moreContainerStyle,
-          containerStyle,
         ]}>
         <View style={[inputStyles.leftContainer, moreInputStyle]}>
           {renderLeftIcon ? (
             renderLeftIcon()
           ) : leftIcon ? (
             <CommonImage
-              sourceType="svg"
+              sourceType="localSvg"
               svgSource={leftIcon}
               moreStyles={inputStyles.leftIconContainer}
               width={responsiveWidth(leftIconWidth)}
@@ -153,7 +151,9 @@ export const CommonInput: React.FC<Props> = ({
           <TextInput
             ref={textInputRef}
             placeholder={placeholder}
-            placeholderTextColor={placeholderTextColor || theme.colors.secondary}
+            placeholderTextColor={
+              placeholderTextColor || theme.colors.secondary
+            }
             secureTextEntry={secureTextEntry}
             cursorColor={cursorColor}
             keyboardType={keyboardType}
@@ -173,7 +173,7 @@ export const CommonInput: React.FC<Props> = ({
               {
                 color: inputColor || theme.colors.secondary,
                 fontFamily,
-                fontSize: responsiveFontSize(2),
+                fontSize: responsiveFontSize(fontSize),
               },
               inputStyle,
             ]}
@@ -192,7 +192,7 @@ export const CommonInput: React.FC<Props> = ({
               ? renderRightIcon()
               : rightIcon && (
                   <CommonImage
-                    sourceType="svg"
+                    sourceType="localSvg"
                     svgSource={rightIcon}
                     width={responsiveWidth(rightIconWidth)}
                     height={responsiveWidth(rightIconHeight)}

@@ -12,8 +12,8 @@
 		46C2903882FE4258B576D390 /* Inter_24pt-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 05C0E38A7C32491FA4471750 /* Inter_24pt-ExtraLight.ttf */; };
 		74E44CCD46A7478ABC29E039 /* Inter_18pt-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 79583160351746B8B15C35FE /* Inter_18pt-Light.ttf */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
+		7DB34B790624E8B824138875 /* libPods-RN_Arch.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 1351ED12AE99CFABD74CEC6A /* libPods-RN_Arch.a */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
-		AC8208AF566CB022E67DDD8B /* libPods-RN_Arch.a in Frameworks */ = {isa = PBXBuildFile; fileRef = A5C34AB8A310D63BC177A6A5 /* libPods-RN_Arch.a */; };
 		B4A6B0E45D0646BFB4AF9EE0 /* Inter_18pt-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 713F56AD8CBC4E1E9B2AC8C3 /* Inter_18pt-ExtraBold.ttf */; };
 		C5450CCB0940A1BCC588871E /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
 		CF5F673EF45A4AD395BE8F75 /* Inter_18pt-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 50AF311C98CF4B689A79C4FC /* Inter_18pt-Medium.ttf */; };
@@ -23,20 +23,20 @@
 /* Begin PBXFileReference section */
 		05C0E38A7C32491FA4471750 /* Inter_24pt-ExtraLight.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Inter_24pt-ExtraLight.ttf"; path = "../src/assets/fonts/list/Inter_24pt-ExtraLight.ttf"; sourceTree = "<group>"; };
 		06BBF07076234784AC61A062 /* index.d.ts */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = index.d.ts; path = ../src/assets/fonts/list/index.d.ts; sourceTree = "<group>"; };
+		1351ED12AE99CFABD74CEC6A /* libPods-RN_Arch.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-RN_Arch.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07F961A680F5B00A75B9A /* RN_Arch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RN_Arch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = RN_Arch/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = RN_Arch/Info.plist; sourceTree = "<group>"; };
 		13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = PrivacyInfo.xcprivacy; path = RN_Arch/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		2BD6E74F2AB54B488DC54DE3 /* Inter_18pt-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Inter_18pt-Bold.ttf"; path = "../src/assets/fonts/list/Inter_18pt-Bold.ttf"; sourceTree = "<group>"; };
 		50AF311C98CF4B689A79C4FC /* Inter_18pt-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Inter_18pt-Medium.ttf"; path = "../src/assets/fonts/list/Inter_18pt-Medium.ttf"; sourceTree = "<group>"; };
-		6550E9DF41A6B1698011A24C /* Pods-RN_Arch.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RN_Arch.release.xcconfig"; path = "Target Support Files/Pods-RN_Arch/Pods-RN_Arch.release.xcconfig"; sourceTree = "<group>"; };
 		713F56AD8CBC4E1E9B2AC8C3 /* Inter_18pt-ExtraBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Inter_18pt-ExtraBold.ttf"; path = "../src/assets/fonts/list/Inter_18pt-ExtraBold.ttf"; sourceTree = "<group>"; };
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = RN_Arch/AppDelegate.swift; sourceTree = "<group>"; };
 		79583160351746B8B15C35FE /* Inter_18pt-Light.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Inter_18pt-Light.ttf"; path = "../src/assets/fonts/list/Inter_18pt-Light.ttf"; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = RN_Arch/LaunchScreen.storyboard; sourceTree = "<group>"; };
-		A5C34AB8A310D63BC177A6A5 /* libPods-RN_Arch.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-RN_Arch.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		BC8586D6175FD476F62AB75F /* Pods-RN_Arch.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RN_Arch.debug.xcconfig"; path = "Target Support Files/Pods-RN_Arch/Pods-RN_Arch.debug.xcconfig"; sourceTree = "<group>"; };
+		B624FDF4A67637B12AD31DBE /* Pods-RN_Arch.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RN_Arch.release.xcconfig"; path = "Target Support Files/Pods-RN_Arch/Pods-RN_Arch.release.xcconfig"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
+		FB2B2C0B0E7C8243A45DCF5F /* Pods-RN_Arch.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RN_Arch.debug.xcconfig"; path = "Target Support Files/Pods-RN_Arch/Pods-RN_Arch.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -44,7 +44,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				AC8208AF566CB022E67DDD8B /* libPods-RN_Arch.a in Frameworks */,
+				7DB34B790624E8B824138875 /* libPods-RN_Arch.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -67,7 +67,7 @@
 			isa = PBXGroup;
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
-				A5C34AB8A310D63BC177A6A5 /* libPods-RN_Arch.a */,
+				1351ED12AE99CFABD74CEC6A /* libPods-RN_Arch.a */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -118,8 +118,8 @@
 		BBD78D7AC51CEA395F1C20DB /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				BC8586D6175FD476F62AB75F /* Pods-RN_Arch.debug.xcconfig */,
-				6550E9DF41A6B1698011A24C /* Pods-RN_Arch.release.xcconfig */,
+				FB2B2C0B0E7C8243A45DCF5F /* Pods-RN_Arch.debug.xcconfig */,
+				B624FDF4A67637B12AD31DBE /* Pods-RN_Arch.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -131,13 +131,13 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "RN_Arch" */;
 			buildPhases = (
-				D395402C7A68811909D71528 /* [CP] Check Pods Manifest.lock */,
+				F61427FF088809F5FB4CC883 /* [CP] Check Pods Manifest.lock */,
 				13B07F871A680F5B00A75B9A /* Sources */,
 				13B07F8C1A680F5B00A75B9A /* Frameworks */,
 				13B07F8E1A680F5B00A75B9A /* Resources */,
 				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
-				F8F7FF33AA33AC1096B3CBAF /* [CP] Embed Pods Frameworks */,
-				CBD65FB583395DD3C37B208F /* [CP] Copy Pods Resources */,
+				4E534EA18B3E7BBCF226F96A /* [CP] Embed Pods Frameworks */,
+				73308378D403E9ECEF0EFDEF /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -215,7 +215,24 @@
 			shellPath = /bin/sh;
 			shellScript = "set -e\n\nWITH_ENVIRONMENT=\"$REACT_NATIVE_PATH/scripts/xcode/with-environment.sh\"\nREACT_NATIVE_XCODE=\"$REACT_NATIVE_PATH/scripts/react-native-xcode.sh\"\n\n/bin/sh -c \"$WITH_ENVIRONMENT $REACT_NATIVE_XCODE\"\n";
 		};
-		CBD65FB583395DD3C37B208F /* [CP] Copy Pods Resources */ = {
+		4E534EA18B3E7BBCF226F96A /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-RN_Arch/Pods-RN_Arch-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-RN_Arch/Pods-RN_Arch-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-RN_Arch/Pods-RN_Arch-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		73308378D403E9ECEF0EFDEF /* [CP] Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -232,7 +249,7 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-RN_Arch/Pods-RN_Arch-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-		D395402C7A68811909D71528 /* [CP] Check Pods Manifest.lock */ = {
+		F61427FF088809F5FB4CC883 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -254,23 +271,6 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		F8F7FF33AA33AC1096B3CBAF /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-RN_Arch/Pods-RN_Arch-frameworks-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-RN_Arch/Pods-RN_Arch-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-RN_Arch/Pods-RN_Arch-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -287,7 +287,7 @@
 /* Begin XCBuildConfiguration section */
 		13B07F941A680F5B00A75B9A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = BC8586D6175FD476F62AB75F /* Pods-RN_Arch.debug.xcconfig */;
+			baseConfigurationReference = FB2B2C0B0E7C8243A45DCF5F /* Pods-RN_Arch.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
@@ -316,7 +316,7 @@
 		};
 		13B07F951A680F5B00A75B9A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 6550E9DF41A6B1698011A24C /* Pods-RN_Arch.release.xcconfig */;
+			baseConfigurationReference = B624FDF4A67637B12AD31DBE /* Pods-RN_Arch.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
