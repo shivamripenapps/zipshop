@@ -8,7 +8,7 @@ import { useTheme } from '@themes';
 import { useImageStyles } from './Styles';
 import { SvgProps as SvgNativeProps } from 'react-native-svg';
 // import all local images...
-import ArrowLeftSvg from '../../../assets/icons/list/ArrowLeft.svg';
+import ArrowLeftSvg from '../../../assets/icons/list/arrow_left.svg';
 import CloseSvg from '../../../assets/icons/list/close.svg';
 import DownloadSvg from '../../../assets/icons/list/download.svg';
 import ErrorNetworkSvg from '../../../assets/icons/list/error_network.svg';
@@ -20,6 +20,12 @@ import TickSvg from '../../../assets/icons/list/tick.svg';
 import WarningSvg from '../../../assets/icons/list/warning.svg';
 import PlaceholderSvg from '../../../assets/icons/list/placeholder.svg';
 import EmailIconSvg from '../../../assets/icons/list/emailicon.svg';
+import ShareSvg from '../../../assets/icons/list/share_icon.svg';
+import LikeSvg from '../../../assets/icons/list/like.svg';
+import AdditemSvg from '../../../assets/icons/list/additem.svg';
+import WishlistSvg from '../../../assets/icons/list/wishlist.svg';
+import ArrowRightSvg from '../../../assets/icons/list/arrow_right.svg';
+import HeartCartSvg from '../../../assets/icons/list/heart_cart.svg';
 
 type SvgProps = SvgNativeProps & {
   width?: string | number;
@@ -42,9 +48,15 @@ const Tick: React.FC<SvgProps> = props => <TickSvg {...props} />;
 const Warning: React.FC<SvgProps> = props => <WarningSvg {...props} />;
 const Placeholder: React.FC<SvgProps> = props => <PlaceholderSvg {...props} />;
 const EmailIcon: React.FC<SvgProps> = props => <EmailIconSvg {...props} />;
+const ShareIcon: React.FC<SvgProps> = props => <ShareSvg {...props} />;
+const Like: React.FC<SvgProps> = props => <LikeSvg {...props} />;
+const Additem: React.FC<SvgProps> = props => <AdditemSvg {...props} />;
+const Wishlist: React.FC<SvgProps> = props => <WishlistSvg {...props} />;
+const HeartCart: React.FC<SvgProps> = props => <HeartCartSvg {...props} />;
 
 const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
-  arrowleft: ArrowLeft,
+  arrow_left: ArrowLeft,
+  arrow_right: ArrowRightSvg,
   close: Close,
   download: Download,
   error_network: ErrorNetwork,
@@ -56,6 +68,11 @@ const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   warning: Warning,
   placeholder: Placeholder,
   emailicon: EmailIcon,
+  share_icon: ShareIcon,
+  like: Like,
+  additem: Additem,
+  wishlist: Wishlist,
+  heart_cart: HeartCart,
 };
 
 type Props = {

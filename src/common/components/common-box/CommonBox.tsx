@@ -8,6 +8,8 @@ type Props = {
   loaderStatus?: boolean;
   moreStyles?: {};
   isModal?: boolean;
+  statusBarColor?: string;
+  translucent?: boolean;
 };
 
 export const CommonBox: React.FC<Props> = ({
@@ -15,6 +17,8 @@ export const CommonBox: React.FC<Props> = ({
   loaderStatus = false,
   moreStyles,
   isModal,
+  statusBarColor = 'transparent',
+  translucent = true,
 }): React.JSX.Element => {
   const { theme, currentThemeName } = useTheme();
   const Colors = theme.colors;
@@ -30,8 +34,8 @@ export const CommonBox: React.FC<Props> = ({
         barStyle={
           currentThemeName === 'light' ? 'dark-content' : 'light-content'
         }
-        backgroundColor={Colors.transparent0}
-        translucent
+        backgroundColor={statusBarColor || Colors.transparent0}
+        translucent={translucent}
       />
       <ScrollView
         showsVerticalScrollIndicator={false}

@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Text } from 'react-native';
+import { Text, TextComponent } from 'react-native';
 import type { FontTypes } from '@fonts';
 //import {} from 'react-i18next';
 import * as Fonts from '@fonts';
@@ -11,8 +11,10 @@ type Props = {
   size?: number;
   lineHeight?: number;
   fontType?: FontTypes;
+  numberOfLines?: number;
+  ellipsizeMode?: 'tail' | 'head' | 'middle' | 'clip' | undefined;
   moreStyle?: {};
-  otherProps?: any;
+  otherProps?: TextComponent;
   children?: React.ReactNode;
 };
 
@@ -22,6 +24,8 @@ export const CommonText: React.FC<Props> = ({
   size = 14, // Default size
   lineHeight = size + 5, // Default line height
   fontType = Fonts.Inter_18ptBold, // Default to VelaSans_Medium
+  numberOfLines,
+  ellipsizeMode = 'tail',
   moreStyle = {},
   otherProps,
   children = null,
@@ -47,6 +51,8 @@ export const CommonText: React.FC<Props> = ({
         { fontFamily: Fonts[fontType as keyof typeof Fonts] || fontType },
         moreStyle,
       ]}
+      numberOfLines={numberOfLines}
+      ellipsizeMode={ellipsizeMode}
       {...otherProps}>
       {content}
       {children}

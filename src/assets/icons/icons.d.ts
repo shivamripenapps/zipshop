@@ -1,5 +1,6 @@
 export type IconTypes =
-  | 'arrowleft'
+  | 'arrow_left'
+  | 'arrow_right'
   | 'close'
   | 'download'
   | 'error_network'
@@ -10,4 +11,9 @@ export type IconTypes =
   | 'tick'
   | 'warning'
   | 'emailicon'
-  | 'placeholder';
+  | 'placeholder'
+  | 'share_icon'
+  | 'like'
+  | 'additem'
+  | 'heart_cart'
+  | 'wishlist';
