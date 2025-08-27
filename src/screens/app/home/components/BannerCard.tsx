@@ -1,10 +1,9 @@
 import React from 'react';
 import { View, TouchableOpacity, Pressable } from 'react-native';
 import { CommonImage, CommonText } from '@components';
-import { useAuthStyles } from '../../Styles';
+import { useAppStyles } from '../Home_styles';
 import { useTheme } from '@themes';
 import { responsiveFontSize } from '@utils';
-
 
 type Props2 = {
   url: string;
@@ -21,7 +20,7 @@ export const BannerCard: React.FC<Props2> = ({
   subtext = '',
   subtext2 = '',
 }) => {
-  const styles = useAuthStyles();
+  const styles = useAppStyles();
   const { theme } = useTheme();
 
   return (

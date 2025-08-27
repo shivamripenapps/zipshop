@@ -2,15 +2,15 @@ import React from 'react';
 import { View } from 'react-native';
 import { CommonImage, CommonText } from '@components';
 import { useTheme } from '@themes';
-import { useAuthStyles } from '../../Styles';
+import { useBevStyles } from './bevarage';
 
 type Props2 = {
   url: string;
   name: string;
 };
 
-export const BeverageCard: React.FC<Props2> = ({ url = '', name = '' }) => {
-  const styles = useAuthStyles();
+export const BevarageCard: React.FC<Props2> = ({ url = '', name = '' }) => {
+  const styles = useBevStyles();
   const { theme } = useTheme();
 
   return (

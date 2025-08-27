@@ -39,6 +39,7 @@ import Like from './list/like.svg';
 import Additem from './list/additem.svg';
 import Wishlist from './list/wishlist.svg';
 import HeartCart from './list/heart_cart.svg';
+import Heart_focused from './list/heart_focused.svg';
 
 export {
   IconTypes,
@@ -80,4 +81,5 @@ export {
   EmailIcon,
   ShareIcon,
   HeartCart,
+  Heart_focused,
 };

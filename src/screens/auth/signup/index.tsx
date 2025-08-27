@@ -2,7 +2,7 @@ import { CommonButton, CommonInput, CommonText, CommonBox } from '@components';
 import { View, Text, TouchableOpacity } from 'react-native';
 import React, { useState } from 'react';
 
-import { useAuthStyles } from '../Styles';
+import { useAuthStyles } from '../Auth_Styles';
 import { useTheme } from '@themes';
 import {
   responsiveFontSize,

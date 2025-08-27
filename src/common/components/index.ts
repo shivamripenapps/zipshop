@@ -16,6 +16,8 @@ import { OtpInput } from './custom-linear-gradient-otp-input/CustomOtpInput';
 import { CommonDropDown } from './common-drop-down';
 import { CommonImagePickerModal } from './common-modals/image-picker-modal';
 import { CommonTopTabs } from './common-top-tabs';
+import { ProductCard } from './product-cart/ProductCard';
+import { BevarageCard } from './bevarage-box/BevarageCard';
 
 export {
   CommonBox,
@@ -36,4 +38,6 @@ export {
   CommonDropDown,
   CommonImagePickerModal,
   CommonTopTabs,
+  ProductCard,
+  BevarageCard,
 };

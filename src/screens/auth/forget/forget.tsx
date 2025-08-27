@@ -1,7 +1,7 @@
 import React from 'react';
 import { CommonBox, CommonText, CommonInput, CommonButton } from '@components';
 import { useTheme } from '@themes';
-import { useAuthStyles } from '../Styles';
+import { useAuthStyles } from '../Auth_Styles';
 import { Pressable, View, ScrollView } from 'react-native';
 import { useNavs } from '@hooks';
 import { ArrowLeft } from '@icons';
@@ -86,7 +86,6 @@ export const Forget = () => {
         <CommonButton
           label={'Send Code'}
           textColor={theme.colors.primary}
-          fontWeight="bold"
           moreButtonStyle={[
             styles.button,
             { opacity: handleForget(states.emailorPhone) ? 1 : 0.4 },

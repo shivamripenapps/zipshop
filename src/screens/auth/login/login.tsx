@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, View, ScrollView } from 'react-native';
 import { CommonBox, CommonButton, CommonText, CommonInput } from '@components';
-import { useAuthStyles } from '../Styles';
+import { useAuthStyles } from '../Auth_Styles';
 import { useTheme } from '@themes';
 import { useNavs } from '@hooks';
 import Svg, {
@@ -141,7 +141,6 @@ export const Login = () => {
       <CommonButton
         label={'Login'}
         textColor={theme.colors.primary}
-        fontWeight="bold"
         textSize={17}
         width={342}
         height={56}

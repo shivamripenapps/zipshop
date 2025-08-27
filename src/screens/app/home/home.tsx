@@ -1,27 +1,105 @@
 import React from 'react';
-import { CommonText, CommonBox, CommonInput, CommonImage } from '@components';
-import { useAuthStyles } from '../Styles';
-import { Notify_bell } from '@icons';
 import {
-  View,
-  ScrollView,
-  FlatList,
-  TouchableOpacity,
-  StatusBar,
-  Platform,
-} from 'react-native';
+  CommonText,
+  CommonBox,
+  CommonInput,
+  ProductCard,
+  BevarageCard,
+} from '@components';
+import { useAppStyles } from 'src/screens/app/home/Home_styles';
+import { useAuthStyles } from 'src/screens/auth/Auth_Styles';
+import { Notify_bell } from '@icons';
+import { View, ScrollView, FlatList, StatusBar, Platform } from 'react-native';
 import { useTheme } from '@themes';
 import { BannerCard } from './components/BannerCard';
-import { ProductCard } from './components/ProductCard';
-import { BeverageCard } from './components/BevarageCard';
-import { SnackProductCard } from './components/SnackProductCard';
+// import { BevarageCard } from 'src/common/components/bevarage-box/BevarageCard';
+// import { BeverageCard } from './components/BevarageCard';
+// import { ProductCard } from './components/ProductCard';
+// import { BeverageCard } from './components/BevarageCard';
+// import { SnackProductCard } from './components/SnackProductCard';
 
+const product_card = [
+  {
+    url: 'https://picsum.photos/id/1/200/300',
+    label: 'abc',
+    price: 100,
+    originalPrice: 200,
+    weight: '1 Kg',
+    discountedPrice: '20% Off',
+  },
+  {
+    url: 'https://picsum.photos/id/1/200/300',
+    label: 'abc',
+    price: 100,
+    originalPrice: 200,
+    weight: '1 Kg',
+    discountedPrice: '20% Off',
+  },
+  {
+    url: 'https://picsum.photos/id/1/200/300',
+    label: 'abc',
+    price: 100,
+    originalPrice: 200,
+    weight: '1 Kg',
+    discountedPrice: '20% Off',
+  },
+  {
+    url: 'https://picsum.photos/id/1/200/300',
+    label: 'abc',
+    price: 100,
+    originalPrice: 200,
+    weight: '1 Kg',
+    discountedPrice: '20% Off',
+  },
+  {
+    url: 'https://picsum.photos/id/1/200/300',
+    label: 'abc',
+    price: 100,
+    originalPrice: 200,
+    weight: '1 Kg',
+    discountedPrice: '20% Off',
+  },
+];
+
+const snack_card = [
+  {
+    url: 'https://picsum.photos/id/1/200/300',
+    label: 'abc',
+    price: 100,
+    weight: '1 Kg',
+  },
+  {
+    url: 'https://picsum.photos/id/1/200/300',
+    label: 'abc',
+    price: 100,
+    weight: '1 Kg',
+  },
+  {
+    url: 'https://picsum.photos/id/1/200/300',
+    label: 'abc',
+    price: 100,
+    weight: '1 Kg',
+  },
+  {
+    url: 'https://picsum.photos/id/1/200/300',
+    label: 'abc',
+    price: 100,
+    weight: '1 Kg',
+  },
+  {
+    url: 'https://picsum.photos/id/1/200/300',
+    label: 'abc',
+    price: 100,
+    weight: '1 Kg',
+  },
+];
 export const Home = () => {
   const [states, setStates] = React.useState({
     product: '',
   });
 
-  const styles = useAuthStyles();
+  const styles = useAppStyles();
+  const authstyles = useAuthStyles();
   const { theme } = useTheme();
   return (
     <CommonBox>
@@ -29,7 +107,7 @@ export const Home = () => {
         style={{
           marginTop:
             Platform.OS === 'android'
-              ? Number(StatusBar.currentHeight) + 5
+              ? Number(StatusBar.currentHeight) + 10
               : 60,
           marginHorizontal: 25,
         }}>
@@ -42,7 +120,7 @@ export const Home = () => {
           <CommonText
             content="ZIPSHOP"
             size={24}
-            moreStyle={styles.zip_heading}
+            moreStyle={authstyles.zip_heading}
           />
           <Notify_bell height={20} width={20} />
         </View>
@@ -60,25 +138,6 @@ export const Home = () => {
         />
       </View>
       <ScrollView>
-        {/* <ScrollView
-          showsHorizontalScrollIndicator={false}
-          horizontal={true}
-          contentContainerStyle={{ paddingHorizontal: 15 }}
-          style={{ marginTop: 20 }}>
-          {[1, 2, 3, 4, 5].map((item, index) => {
-            return (
-              <BannerCard
-                key={index}
-                url="https://picsum.photos/id/1/200/300"
-                label="Shop Dairy Now!"
-                text="Fresh Dairy at 25% Off!"
-                subtext="Milk, Butter, Cheese & More - "
-                subtext2="Limited Time Offer"
-              />
-            );
-          })}
-        </ScrollView> */}
-
         <FlatList
           data={[1, 2, 3, 4, 5]}
           horizontal
@@ -104,16 +163,21 @@ export const Home = () => {
             moreStyle={styles.most_loved}
           />
           <FlatList
-            data={[1, 2, 3, 4, 5]}
+            // data={[1, 2, 3, 4, 5]}
+            data={product_card.slice(0, 5)}
             horizontal
             keyExtractor={(item, index) => index.toString()}
             showsHorizontalScrollIndicator={false}
             contentContainerStyle={{ paddingHorizontal: 15 }}
             renderItem={({ item, index }) => (
               <ProductCard
-                key={index?.toString()}
-                url="https://picsum.photos/id/1/200/300"
-                label="Lays magic masala chips"
+                key={index.toString()}
+                url={item.url}
+                label={item.label}
+                price={item.price}
+                weight={item.weight}
+                discountedPrice={item.discountedPrice}
+                type="default"
               />
             )}
           />
@@ -124,22 +188,25 @@ export const Home = () => {
             content="Snack Attack! Anytime Munchies"
             moreStyle={styles.most_loved}
           />
-          {/* <View style={{ marginTop: 20 }}> */}
+
           <FlatList
-            data={[1, 2, 3, 4, 5]}
+            // data={[1, 2, 3, 4, 5]}
+            data={snack_card}
             horizontal
             keyExtractor={(item, index) => index.toString()}
             showsHorizontalScrollIndicator={false}
             contentContainerStyle={{ paddingHorizontal: 15 }}
             renderItem={({ item, index }) => (
-              <SnackProductCard
-                key={index?.toString()}
-                url="https://picsum.photos/id/1/200/300"
-                label="apple"
+              <ProductCard
+                key={index.toString()}
+                url={item.url}
+                label={item.label}
+                price={item.price}
+                weight={item.weight}
+                type="snack"
               />
             )}
           />
-          {/* </View> */}
         </View>
 
         <View style={{ marginTop: 20 }}>
@@ -151,7 +218,7 @@ export const Home = () => {
             data={[1, 2, 3, 4, 5]}
             renderItem={({ item, index }) => {
               return (
-                <BeverageCard
+                <BevarageCard
                   key={index?.toString()}
                   url="https://picsum.photos/id/1/200/300"
                   name="Beverages"
@@ -167,7 +234,7 @@ export const Home = () => {
             data={[1, 2, 3, 4, 5]}
             renderItem={({ item, index }) => {
               return (
-                <BeverageCard
+                <BevarageCard
                   key={index?.toString()}
                   url="https://picsum.photos/id/1/200/300"
                   name="Beverages"
@@ -177,9 +244,6 @@ export const Home = () => {
           />
         </View>
       </ScrollView>
-      {/* <View>
-        <MyTabs />
-      </View> */}
     </CommonBox>
   );
 };

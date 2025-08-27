@@ -48,6 +48,7 @@ import HeartSvg from '../../../assets/icons/list/heart.svg';
 import EmailIconSvg from '../../../assets/icons/list/emailicon.svg';
 import ShareSvg from '../../../assets/icons/list/share_icon.svg';
 import HeartCartSvg from '../../../assets/icons/list/heart_cart.svg';
+import Heart_focusedSvg from '../../../assets/icons/list/heart_focused.svg';
 
 type SvgProps = SvgNativeProps & {
   width?: string | number;
@@ -107,6 +108,9 @@ const Heart: React.FC<SvgProps> = props => <HeartSvg {...props} />;
 const EmailIcon: React.FC<SvgProps> = props => <EmailIconSvg {...props} />;
 const ShareIcon: React.FC<SvgProps> = props => <ShareSvg {...props} />;
 const HeartCart: React.FC<SvgProps> = props => <HeartCartSvg {...props} />;
+const Heart_focused: React.FC<SvgProps> = props => (
+  <Heart_focusedSvg {...props} />
+);
 
 const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   arrow_left: ArrowLeft,
@@ -149,6 +153,7 @@ const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   emailicon: EmailIcon,
   share_icon: ShareIcon,
   heart_cart: HeartCart,
+  heart_focused: Heart_focused,
 };
 
 type Props = {

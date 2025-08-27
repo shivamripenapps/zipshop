@@ -1,6 +1,6 @@
 import { CommonText, CommonBox, CommonButton } from '@components';
 import { View, Pressable, TextInput } from 'react-native';
-import { useAuthStyles } from '../Styles';
+import { useAuthStyles } from '../Auth_Styles';
 import { ArrowLeft } from '@icons';
 import { useNavs } from '@hooks';
 import { Pixelate, responsiveHeight, responsiveWidth } from '@utils';

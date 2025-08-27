@@ -2,16 +2,16 @@ import { Splash } from './splash';
 import { Login } from './auth/login/login';
 import { Forget } from './auth/forget/forget';
 import { Reset } from './auth/reset/reset';
-import { Home } from './auth/home/home';
-import { Categories } from './auth/categories/categories';
-import { Favourite } from './auth/favourites/favourites';
-import { MyCart } from './auth/mycart/MyCart';
-import { Profile } from './auth/profile/profile';
 import { SignUp } from './auth/signup';
 import { VerifyOtp } from './auth/verifyOtp';
 import { CreatePassword } from './auth/create-password';
 import { CreateAccount } from './auth/create-account';
 import { AddAddress } from './auth/add-address';
+import { Home } from './app/home/home';
+import { Categories } from './app/categories/categories';
+import { Favourite } from './app/favourites/favourites';
+import { MyCart } from './app/mycart/MyCart';
+import { Profile } from './app/profile/profile';
 
 export {
   Splash,

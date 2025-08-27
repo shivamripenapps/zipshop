@@ -1,7 +1,7 @@
 import React from 'react';
 import { CommonBox, CommonText, CommonInput, CommonButton } from '@components';
 import { useTheme } from '@themes';
-import { useAuthStyles } from '../Styles';
+import { useAuthStyles } from '../Auth_Styles';
 import { ArrowLeft } from '@icons';
 import { View, Pressable } from 'react-native';
 import { useNavs } from '@hooks';

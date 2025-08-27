@@ -1,20 +1,25 @@
-import { StyleSheet } from 'react-native';
+import { StyleSheet, Platform, StatusBar } from 'react-native';
 import { useTheme } from '@themes';
-import {
-  responsiveHeight,
-  responsiveWidth,
-  SCREEN_HEIGHT,
-  SCREEN_WIDTH,
-  Pixelate,
-  responsiveFontSize,
-} from '@utils';
+import { responsiveHeight, responsiveWidth } from '@utils';
 
 export const useprofileStyles = () => {
-  const { theme } = useTheme();
+  // const { theme } = useTheme();
 
   return StyleSheet.create({
+    status_bar: {
+      marginTop:
+        Platform.OS === 'android' ? Number(StatusBar.currentHeight) + 5 : 60,
+      // marginHorizontal: 25,
+    },
+
+    myProfile: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+    },
+
     profile_container: {
-    //   backgroundColor: '#fff',
+      //   backgroundColor: '#fff',
       paddingHorizontal: responsiveWidth(5),
     },
 
@@ -22,7 +27,8 @@ export const useprofileStyles = () => {
       borderWidth: 1,
       borderColor: '#00AEEF',
       borderRadius: 20,
-      padding: 12,
+      paddingHorizontal: 25,
+      paddingVertical: 15,
       marginVertical: responsiveHeight(2),
       //   margin: 10,
       //   width : SCREEN_WIDTH * 0.9
@@ -82,6 +88,19 @@ export const useprofileStyles = () => {
     emailText: {
       color: '#888',
       marginTop: 4,
+    },
+    zip_heading: {
+      fontWeight: 'bold',
+      fontSize: 25,
+    },
+
+    delete_box: {
+      flexDirection: 'row',
+      // alignItems: 'center',
+      marginTop: 10,
+      alignContent: 'center',
+      alignSelf: 'center',
+      gap: responsiveWidth(1),
     },
   });
 };

@@ -8,7 +8,7 @@ import {
 } from 'react-native';
 import { CommonBox, CommonText } from '@components';
 import { useprofileStyles } from '../profile/component/style_profile';
-import { useAuthStyles } from '../Styles';
+// import { useAppStyles } from '';
 import { Delete } from '@icons';
 import { useTheme } from '@themes';
 import { AccInformation } from '../profile/component/acc_information';
@@ -18,7 +18,7 @@ import { responsiveFontSize } from '@utils';
 
 export const Profile = () => {
   const styles_profile = useprofileStyles();
-  const styles = useAuthStyles();
+  // const styles = useAuthStyles();
   const { theme } = useTheme();
 
   const menuItems = [
@@ -39,37 +39,14 @@ export const Profile = () => {
 
   return (
     <CommonBox moreStyles={styles_profile.profile_container}>
-      <View
-        style={{
-          marginTop:
-            Platform.OS === 'android'
-              ? Number(StatusBar.currentHeight) + 5
-              : 60,
-          // marginHorizontal: 25,
-        }}>
-        <View
-          style={{
-            flexDirection: 'row',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-          }}>
+      <View style={styles_profile.status_bar}>
+        <View style={styles_profile.myProfile}>
           <CommonText
             content="My Profile"
             size={24}
-            moreStyle={styles.zip_heading}
+            moreStyle={styles_profile.zip_heading}
           />
         </View>
-        {/* Email  */}
-        {/* {email_item.map(({ name, email, url }, index) => {
-          return (
-            <Email
-              key={index?.toString()}
-              name={name}
-              email={email}
-              url={url}
-            />
-          );
-        })} */}
         return (
         <Email
           name={email_item.name}
@@ -89,7 +66,7 @@ export const Profile = () => {
         return <AccInformation key={index?.toString()} item={item} />;
       })}
       <TouchableOpacity>
-        <View style={styles.delete_box}>
+        <View style={styles_profile.delete_box}>
           <Delete />
           <CommonText
             content="Delete your Account"

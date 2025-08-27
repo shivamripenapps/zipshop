@@ -1,13 +1,14 @@
 import React from 'react';
 import { View, Platform, StatusBar, FlatList } from 'react-native';
-import { CommonText, CommonBox } from '@components';
-import { useAuthStyles } from '../Styles';
+import { CommonText, CommonBox, BevarageCard } from '@components';
+import { useAppStyles } from '../home/Home_styles';
+import { useAuthStyles } from 'src/screens/auth/Auth_Styles';
 import { useTheme } from '@themes';
 import { Search } from '@icons';
-import { BeverageCard } from '../home/components/BevarageCard';
-import { Text } from 'react-native';
+
 export const Categories = () => {
-  const styles = useAuthStyles();
+  const styles = useAppStyles();
+  const authstyles = useAuthStyles();
   const { theme } = useTheme();
 
   return (
@@ -29,7 +30,7 @@ export const Categories = () => {
           <CommonText
             content="Categories"
             size={24}
-            moreStyle={styles.zip_heading}
+            moreStyle={authstyles.zip_heading}
           />
           <Search height={20} width={20} />
         </View>
@@ -46,7 +47,7 @@ export const Categories = () => {
           data={[1, 2, 3, 4, 5]}
           renderItem={({ item, index }) => {
             return (
-              <BeverageCard
+              <BevarageCard
                 key={index?.toString()}
                 url="https://picsum.photos/id/1/200/300"
                 name="Beverages"
@@ -61,7 +62,7 @@ export const Categories = () => {
           data={[1, 2, 3, 4, 5]}
           renderItem={({ item, index }) => {
             return (
-              <BeverageCard
+              <BevarageCard
                 key={index?.toString()}
                 url="https://picsum.photos/id/1/200/300"
                 name="Beverages"
@@ -80,7 +81,7 @@ export const Categories = () => {
           data={[1, 2, 3, 4, 5]}
           renderItem={({ item, index }) => {
             return (
-              <BeverageCard
+              <BevarageCard
                 key={index?.toString()}
                 url="https://picsum.photos/id/1/200/300"
                 name="Beverages"
@@ -95,7 +96,7 @@ export const Categories = () => {
           data={[1, 2, 3, 4, 5]}
           renderItem={({ item, index }) => {
             return (
-              <BeverageCard
+              <BevarageCard
                 key={index?.toString()}
                 url="https://picsum.photos/id/1/200/300"
                 name="Beverages"

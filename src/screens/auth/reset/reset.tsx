@@ -1,7 +1,7 @@
 import React from 'react';
 import { CommonBox, CommonText, CommonInput, CommonButton } from '@components';
 import { useTheme } from '@themes';
-import { useAuthStyles } from '../Styles';
+import { useAuthStyles } from '../Auth_Styles';
 import { ArrowLeft } from '@icons';
 import { View, Pressable, ScrollView } from 'react-native';
 import { useNavs } from '@hooks';
@@ -17,9 +17,8 @@ export const Reset = () => {
     isPassmatch: false,
   });
 
- const regex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/;
+  const regex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/;
   const handlepass = (new_password: string, confirm_password: string) => {
-   
     const isValidFormat = regex.test(new_password);
     const isMatch = new_password === confirm_password;
     return isValidFormat && isMatch;
@@ -59,7 +58,8 @@ export const Reset = () => {
         />
 
         <CommonText
-          content={'Create a new password for your \n ZipShop account with atleast 8\ncharacters. It should be a combination \n of Alphabets and Numbers.'
+          content={
+            'Create a new password for your \n ZipShop account with atleast 8\ncharacters. It should be a combination \n of Alphabets and Numbers.'
           }
           moreStyle={styles.forget_subheading}
         />
@@ -111,7 +111,6 @@ export const Reset = () => {
           label={'Set Password'}
           disabled={!isValid}
           textColor={theme.colors.primary}
-          fontWeight="bold"
           moreButtonStyle={[styles.button, { opacity: isValid ? 1 : 0.4 }]}
           textSize={17}
           width={342}

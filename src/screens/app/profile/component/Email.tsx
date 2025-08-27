@@ -24,7 +24,7 @@ export const Email: React.FC<Props> = ({ name, email, url }) => {
         {/* Name & Email */}
         <View style={styles.textContainer}>
           <View style={{ flexDirection: 'row' }}>
-            <CommonText content={name} size={16} />
+            <CommonText content={name} size={16} numberOfLines={1} />
             <ArrowRight width={20} height={20} />
           </View>
           <CommonText content={email} size={14} moreStyle={styles.emailText} />
