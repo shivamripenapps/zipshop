@@ -2,8 +2,8 @@ import { StyleSheet, Platform, StatusBar } from 'react-native';
 import { useTheme } from '@themes';
 import { responsiveHeight, responsiveWidth } from '@utils';
 
-export const useprofileStyles = () => {
-  // const { theme } = useTheme();
+export const useProfileStyles = () => {
+  const { theme } = useTheme();
 
   return StyleSheet.create({
     status_bar: {
@@ -19,19 +19,16 @@ export const useprofileStyles = () => {
     },
 
     profile_container: {
-      //   backgroundColor: '#fff',
       paddingHorizontal: responsiveWidth(5),
     },
 
     cardContainer: {
       borderWidth: 1,
-      borderColor: '#00AEEF',
+      borderColor: theme.colors.card_container,
       borderRadius: 20,
       paddingHorizontal: 25,
       paddingVertical: 15,
       marginVertical: responsiveHeight(2),
-      //   margin: 10,
-      //   width : SCREEN_WIDTH * 0.9
     },
 
     email_profile: {
@@ -41,17 +38,15 @@ export const useprofileStyles = () => {
 
     divider: {
       height: 1,
-      backgroundColor: '#E0E0E0',
+      backgroundColor: theme.colors.divider,
       marginHorizontal: responsiveHeight(0.5),
       marginVertical: 5,
       marginBottom: 10,
     },
 
     container: {
-      //   flex: 1,
-      //   backgroundColor: 'green',
       paddingHorizontal: 3,
-      paddingVertical: responsiveWidth(2), // optional for top/bottom spacing
+      paddingVertical: responsiveWidth(2),
     },
 
     main_profile: {
@@ -60,13 +55,11 @@ export const useprofileStyles = () => {
       alignItems: 'center',
       marginTop: 10,
       marginBottom: 10,
-      //   backgroundColor: 'skyblue',
     },
 
     iconLabelRow: {
       flexDirection: 'row',
       alignItems: 'center',
-      //   backgroundColor: 'yellow',
     },
 
     labelText: {
@@ -78,7 +71,6 @@ export const useprofileStyles = () => {
       height: 50,
       borderRadius: 25,
       marginRight: 12,
-      backgroundColor: 'red',
     },
 
     textContainer: {
@@ -86,7 +78,7 @@ export const useprofileStyles = () => {
     },
 
     emailText: {
-      color: '#888',
+      color: theme.colors.email,
       marginTop: 4,
     },
     zip_heading: {

@@ -1,4 +1,4 @@
-import { Wishlist } from "@icons";
+import { Wishlist } from '@icons';
 
 // themes/lightTheme.ts
 export const lightTheme = {
@@ -44,6 +44,9 @@ export const lightTheme = {
     subheading: '#758698',
     optinput: '#CFD3D7',
     productDescription: '#737B8B',
-    wishlist : '#FBA823'
+    wishlist: '#FBA823',
+    card_container: '#00AEEF',
+    divider: '#E0E0E0',
+    email : '#888'
   },
 };

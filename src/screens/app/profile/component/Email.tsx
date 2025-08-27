@@ -1,7 +1,7 @@
 import React from 'react';
 import { TouchableOpacity, Pressable, View, Image } from 'react-native';
 import { CommonText } from '@components';
-import { useprofileStyles } from './style_profile';
+import { useProfileStyles } from './style_profile';
 import { ArrowRight } from '@icons';
 
 type Props = {
@@ -11,7 +11,7 @@ type Props = {
 };
 
 export const Email: React.FC<Props> = ({ name, email, url }) => {
-  const styles = useprofileStyles();
+  const styles = useProfileStyles();
 
   return (
     <Pressable

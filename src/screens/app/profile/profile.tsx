@@ -7,7 +7,7 @@ import {
   Pressable,
 } from 'react-native';
 import { CommonBox, CommonText } from '@components';
-import { useprofileStyles } from '../profile/component/style_profile';
+import { useProfileStyles } from '../profile/component/style_profile';
 // import { useAppStyles } from '';
 import { Delete } from '@icons';
 import { useTheme } from '@themes';
@@ -17,7 +17,7 @@ import { Booking, Location, Help, Lock, Privacy, Terms, Heart } from '@icons';
 import { responsiveFontSize } from '@utils';
 
 export const Profile = () => {
-  const styles_profile = useprofileStyles();
+  const styles_profile = useProfileStyles();
   // const styles = useAuthStyles();
   const { theme } = useTheme();
 
