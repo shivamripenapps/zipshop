@@ -1,28 +1,15 @@
 import { CommonBox, CommonButton, CommonImage, CommonText } from '@components';
 import { ArrowLeft, ArrowRight, HeartCart, ShareIcon } from '@icons';
-import {
-  Text,
-  View,
-  Platform,
-  StatusBar,
-  Pressable,
-  SafeAreaView,
-} from 'react-native';
-import { useAppStyles } from './Styles';
-import {
-  Pixelate,
-  responsiveFontSize,
-  responsiveHeight,
-  responsiveWidth,
-} from '@utils';
+import { Text, View, Platform, StatusBar, Pressable } from 'react-native';
+import { responsiveFontSize, responsiveHeight, responsiveWidth } from '@utils';
 import { useTheme } from '@themes';
 import { useState } from 'react';
-import { ProductCard } from './components/ProductCard';
+import { ProductCard } from '../components/ProductCard';
 import { FlatList } from 'react-native-gesture-handler';
-import { useNavs } from '@hooks';
+import { ProductDetailsStyles } from './style';
 
 export const ProdductDetails = () => {
-  const styles = useAppStyles();
+  const styles = ProductDetailsStyles();
 
   const { theme } = useTheme();
 
@@ -60,7 +47,7 @@ export const ProdductDetails = () => {
           </View>
           <CommonImage
             sourceType="localNonSvg"
-            source={require('../../assets/images/product_pic.png')}
+            source={require('../../../assets/images/product_pic.png')}
             width={responsiveWidth(50)}
             height={responsiveWidth(50)}
             moreStyles={styles.productImage}

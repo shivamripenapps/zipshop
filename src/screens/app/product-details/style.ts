@@ -11,7 +11,7 @@ import {
 
 import type { FontTypes } from '@fonts';
 
-export const useAppStyles = () => {
+export const ProductDetailsStyles = () => {
   const { theme } = useTheme();
 
   return StyleSheet.create({

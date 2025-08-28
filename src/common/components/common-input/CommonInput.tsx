@@ -201,7 +201,8 @@ export const CommonInput: React.FC<Props> = ({
                 )}
           </Pressable>
         )}
-        {Boolean(!editable) && <View style={inputStyles.disabledContainer} />}
+        {/* {Boolean(!editable) && <View style={inputStyles.disabledContainer} />} */}
+        {Boolean(!editable) && null}
       </View>
       {!disableError && msgError && (
         <CommonText

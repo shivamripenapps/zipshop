@@ -141,7 +141,6 @@ export const Login = () => {
       <CommonButton
         label={'Login'}
         textColor={theme.colors.primary}
-        fontWeight="bold"
         textSize={17}
         width={342}
         height={56}

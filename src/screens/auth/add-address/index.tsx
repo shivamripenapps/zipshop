@@ -1,7 +1,7 @@
 import React from 'react';
 import { CommonBox, CommonText, CommonInput, CommonButton } from '@components';
 import { useTheme } from '@themes';
-import { useAuthStyles } from '../Styles';
+import { AddAddressStyles } from './style';
 import { ArrowLeft } from '@icons';
 import { View, Pressable } from 'react-native';
 import { useNavs } from '@hooks';
@@ -13,7 +13,7 @@ import { Dropdown } from 'react-native-element-dropdown';
 
 export const AddAddress = () => {
   const { theme } = useTheme();
-  const styles = useAuthStyles();
+  const styles = AddAddressStyles();
   const [states, setStates] = React.useState({
     address: '',
     value: '',
@@ -94,7 +94,7 @@ export const AddAddress = () => {
       />
 
       <CommonInput
-        placeholder="Your Pincode"
+        placeholder="PINCode"
         placeholderTextColor={theme.colors.subheading}
         value={states.pincode}
         onChangeText={(val: string) =>
@@ -102,6 +102,7 @@ export const AddAddress = () => {
         }
         moreContainerStyle={[styles.input, { marginTop: responsiveHeight(3) }]}
         inputStyle={styles.inputTitle}
+        keyboardType="numeric"
       />
 
       <CommonButton

@@ -1,4 +1,5 @@
 // themes/lightTheme.ts
+
 export const lightTheme = {
   name: 'light',
   colors: {
@@ -41,7 +42,7 @@ export const lightTheme = {
     logoHeading: '#4386FE',
     subheading: '#758698',
     optinput: '#CFD3D7',
-    weight: '#E3F6FF',
+    // weight: '#E3F6FF',
     productDescription: '#737B8B',
   },
 };
