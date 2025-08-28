@@ -1,7 +1,7 @@
 import React from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import { CommonText } from '@components';
-import { useprofileStyles } from './style_profile';
+import { useProfileStyles } from './style_profile';
 import { ArrowRight } from '@icons';
 
 type Props = {
@@ -9,7 +9,7 @@ type Props = {
 };
 
 export const AccInformation: React.FC<Props> = ({ item }) => {
-  const styles = useprofileStyles();
+  const styles = useProfileStyles();
 
   return (
     <TouchableOpacity onPress={() => console.log('Pressed')}>

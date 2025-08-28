@@ -81,7 +81,7 @@ export const useAuthStyles = () => {
       width: SCREEN_WIDTH / 1.12,
       height: responsiveHeight(6),
       columnGap: 10,
-      borderRadius: 12,
+      borderRadius: 27,
       marginTop: responsiveHeight(5),
     },
 
@@ -97,10 +97,11 @@ export const useAuthStyles = () => {
 
     text: {
       fontWeight: 'bold',
+      // fontFamily: 'Poppins_600SemiBold',
       fontSize: 25,
       lineHeight: 40,
       letterSpacing: -0.23,
-      textAlign: 'center',
+      // textAlign: 'center',
       marginTop: responsiveHeight(5),
     },
 

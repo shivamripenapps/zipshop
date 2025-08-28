@@ -40,6 +40,8 @@ import Additem from './list/additem.svg';
 import Wishlist from './list/wishlist.svg';
 import HeartCart from './list/heart_cart.svg';
 import Heart_focused from './list/heart_focused.svg';
+import Phone from './list/phone.svg';
+import { Email } from 'src/screens/app/profile/component/Email';
 
 export {
   IconTypes,
@@ -82,4 +84,6 @@ export {
   ShareIcon,
   HeartCart,
   Heart_focused,
+  Phone,
+  Email,
 };

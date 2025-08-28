@@ -40,4 +40,6 @@ export type IconTypes =
   | 'additem'
   | 'heart_cart'
   | 'wishlist'
-  | 'heart_focused';
+  | 'heart_focused'
+  | 'phone'
+  | 'email';

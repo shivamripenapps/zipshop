@@ -12,45 +12,26 @@ import Svg, {
 } from 'react-native-svg';
 import { responsiveHeight, Pixelate } from '@utils';
 import {} from 'react-native';
+import {
+  validateEmail,
+  validatePhone,
+  validatePassword,
+} from 'src/common/components/auth-validation/AuthValidation';
 
 export const Login = () => {
   const [states, setStates] = React.useState({
-    emailorPhone: '',
+    email: '',
     password: '',
     isPasswordVisible: false,
     isHidden: true,
+    phone: '',
   });
   const { theme } = useTheme();
 
   const styles = useAuthStyles();
-  const emailregex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  const phoneRegex = /^[0-9]{10}$/;
-  const passwordregex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/;
-
-  const handleEmail = (emailorPhone: string) => {
-    if (emailregex.test(emailorPhone) || phoneRegex.test(emailorPhone)) {
-      return true;
-    } else {
-      return false;
-    }
-  };
-
-  const handlePassword = (password: string) => {
-    if (passwordregex.test(password) && password.length > 8) {
-      return true;
-    } else {
-      return false;
-    }
-  };
 
   return (
     <CommonBox moreStyles={styles.container}>
-      {/* <ScrollView
-        contentContainerStyle={{
-          flexGrow: 1,
-          justifyContent: 'flex-start',
-        }}
-        keyboardShouldPersistTaps="handled"> */}
       <Svg
         height={responsiveHeight(5)}
         width="100%"
@@ -77,39 +58,56 @@ export const Login = () => {
           y="50%"
           textAnchor="middle"
           alignmentBaseline="middle">
-          Zip Shop
+          ZipShop
         </SvgText>
       </Svg>
 
-      <CommonText moreStyle={styles.text} content="Login to Your Account" />
-
       <CommonText
-        content={
-          'Provide your registered Email Address\nor mobile number to login to your\n ZipShop Account'
-        }
-        moreStyle={styles.subtext}
+        moreStyle={styles.text}
+        content={'What is \n your phone number ?'}
       />
-
+      {/* 
       <CommonInput
-        placeholder="Enter Email or Mobile"
-        value={states.emailorPhone}
+        placeholder="Enter Email address"
+        value={states.email}
         onChangeText={(val: string) =>
-          setStates(prev => ({ ...prev, emailorPhone: val }))
+          setStates(prev => ({ ...prev, email: val }))
         }
-        leftIcon="emailinput"
+        leftIcon="email"
         leftIconHeight={5}
         leftIconWidth={5}
         moreContainerStyle={styles.inputContainer}
       />
 
-      {states.emailorPhone && !handleEmail(states.emailorPhone) && (
+      {states.email && !validateEmail(states.email) && (
         <CommonText
-          content={'email or phone is invalid'}
+          content={'email is invalid'}
+          moreStyle={{ color: 'red', marginBottom: 10 }}
+        />
+      )} */}
+
+      <CommonInput
+        placeholder="Phone Number"
+        value={states.phone}
+        onChangeText={(val: string) =>
+          setStates(prev => ({ ...prev, phone: val }))
+        }
+        leftIcon="phone"
+        leftIconHeight={5}
+        leftIconWidth={5}
+        maxLength={10}
+        keyboardType="numeric"
+        moreContainerStyle={styles.inputContainer}
+      />
+
+      {states.phone && !validatePhone(states.phone) && (
+        <CommonText
+          content={'Phone is invalid'}
           moreStyle={{ color: 'red', marginBottom: 10 }}
         />
       )}
 
-      <CommonInput
+      {/* <CommonInput
         placeholder="Account Password"
         value={states.password}
         onChangeText={(val: string) =>
@@ -127,7 +125,7 @@ export const Login = () => {
         rightIconWidth={5}
         moreContainerStyle={styles.inputContainer}
       />
-      {states.password && !handlePassword(states.password) && (
+      {states.password && !validatePassword(states.password) && (
         <CommonText
           content={'password is invalid'}
           moreStyle={{ color: 'red', marginBottom: 10 }}
@@ -136,10 +134,10 @@ export const Login = () => {
 
       <Pressable onPress={() => useNavs.navigate('Forget')}>
         <CommonText moreStyle={styles.forget} content="Forget Password?" />
-      </Pressable>
+      </Pressable> */}
 
       <CommonButton
-        label={'Login'}
+        label={'Send Code'}
         textColor={theme.colors.primary}
         textSize={17}
         width={342}
@@ -149,8 +147,7 @@ export const Login = () => {
           styles.button,
           {
             opacity:
-              handleEmail(states.emailorPhone) &&
-              handlePassword(states.password)
+              validateEmail(states.email) && validatePassword(states.password)
                 ? 1
                 : 0.4,
           },
