@@ -1,7 +1,7 @@
 import React from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import { CommonImage, CommonText } from '@components';
-import { useAppStyles } from '../Styles';
+import { ProductDetailsStyles } from '../product-details/style';
 import { useTheme } from '@themes';
 import { responsiveHeight } from '@utils';
 import { Like, Additem, Wishlist } from '@icons';
@@ -23,7 +23,7 @@ export const ProductCard: React.FC<Props> = ({
   originalPrice = 0,
   weight = '1 Kg',
 }) => {
-  const styles = useAppStyles();
+  const styles = ProductDetailsStyles();
   const { theme } = useTheme();
 
   return (

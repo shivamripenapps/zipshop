@@ -1,4 +1,4 @@
-/* eslint-disable prettier/prettier */
+
 import { Platform, StyleSheet } from 'react-native';
 import { useTheme } from '@themes';
 import {

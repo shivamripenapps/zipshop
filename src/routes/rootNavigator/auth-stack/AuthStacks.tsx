@@ -1,7 +1,5 @@
 import * as React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
-import { NavigationContainer } from '@react-navigation/native';
-import { BottomTabNavigator } from '../app-stack/bottom-stack/BottomNavigator';
 import {
   Login,
   Forget,
@@ -17,7 +15,9 @@ const AuthStack = createStackNavigator();
 
 export const AuthStacks: React.FC = () => {
   return (
-    <AuthStack.Navigator initialRouteName="Login">
+    <AuthStack.Navigator
+      initialRouteName="SignUp"
+      screenOptions={{ headerShown: false }}>
       <AuthStack.Screen
         name="Login"
         component={Login}

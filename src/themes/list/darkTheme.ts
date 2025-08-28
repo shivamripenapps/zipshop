@@ -1,6 +1,7 @@
 import { LinearGradient } from 'react-native-svg';
 
 // themes/darkTheme.ts
+
 export const darkTheme = {
   name: 'dark',
   // Define your dark theme colors, typography, spacing, etc.
@@ -8,11 +9,11 @@ export const darkTheme = {
     primary: '#FFFFFF',
     text2: '#141448',
     secondary: '#001326',
-    tertiary: '#F0F0F0',
+    tertiary: '#F5F5F5',
     quaternary: '#FF0000',
     quinary: '#00FF00',
-    senary: '#0962BC',
     septenary: '#F5B642',
+    senary: '#0962BC',
     octonary: '#000D1A',
     nonary: '#00FFFF',
     denary: '#808081',
@@ -32,9 +33,10 @@ export const darkTheme = {
     borderColor1: '#F5F5F5',
     discountedPrice: '#F2534A',
     weight: '#e3f6ff',
+    delete_acc: '#FF4747',
     // text1: '#5A6F85',
     // borderColor1: '#E5E5E5',
-    grey1: '#F7F8FA',
+    grey1: '#4B5E70',
     grey2: '#E8E8E8',
     lightText: '#627280',
     headerButtons: '#1B446E',
@@ -42,5 +44,8 @@ export const darkTheme = {
     cellLine: '#E8E8E8',
     logoHeading: '#4386FE',
     subheading: '#758698',
+    optinput: '#CFD3D7',
+    // weight: '#E3F6FF',
+    productDescription: '#737B8B',
   },
 };

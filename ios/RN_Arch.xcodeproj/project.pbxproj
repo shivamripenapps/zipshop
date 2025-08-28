@@ -8,7 +8,6 @@
 
 /* Begin PBXBuildFile section */
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
-		25655864F25F4FE1D2C9787B /* libPods-RN_Arch.a in Frameworks */ = {isa = PBXBuildFile; fileRef = D2E2553ADD3C312F6DB94E7C /* libPods-RN_Arch.a */; };
 		435DD36B079F4A5F85DA1DBC /* Inter_18pt-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2BD6E74F2AB54B488DC54DE3 /* Inter_18pt-Bold.ttf */; };
 		46C2903882FE4258B576D390 /* Inter_24pt-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 05C0E38A7C32491FA4471750 /* Inter_24pt-ExtraLight.ttf */; };
 		74E44CCD46A7478ABC29E039 /* Inter_18pt-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 79583160351746B8B15C35FE /* Inter_18pt-Light.ttf */; };
@@ -309,8 +308,13 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = RN_Arch;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Debug;
@@ -337,7 +341,12 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = RN_Arch;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Release;

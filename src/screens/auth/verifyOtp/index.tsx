@@ -1,30 +1,34 @@
 import { CommonText, CommonBox, CommonButton } from '@components';
 import { View, Pressable, TextInput } from 'react-native';
-import { useAuthStyles } from '../Styles';
+import { VerifyOtpStyles } from './style';
 import { ArrowLeft } from '@icons';
 import { useNavs } from '@hooks';
 import { Pixelate, responsiveHeight, responsiveWidth } from '@utils';
 import { useTheme } from '@themes';
 import { useRoute } from '@react-navigation/native';
 import React, { useRef, useState, useEffect } from 'react';
+import LinearGradient from 'react-native-linear-gradient';
 
 export const VerifyOtp = () => {
-  const styles = useAuthStyles();
+  const styles = VerifyOtpStyles();
 
   const { theme } = useTheme();
 
   const route = useRoute();
-  // const { email } = route.params as { email: string };
-  const email =
-    (route.params as { email?: string })?.email ?? 'shivam@gmail.com';
+  const emailOrPhone =
+    (route.params as { emailOrPhone?: string })?.emailOrPhone ??
+    'shivam@gmail.com';
+  // const { emailOrPhone } = route.params as { emailOrPhone: string };
 
-  const [otp, setOtp] = useState(['', '', '', '', '', '']);
+  const [states, setStates] = React.useState({
+    otp: ['', '', '', '', '', ''],
+  });
   const inputRefs = useRef<TextInput[]>([]);
 
   const handleChange = (val: string, index: number) => {
-    const newOtp = [...otp];
+    const newOtp = [...states.otp];
     newOtp[index] = val;
-    setOtp(newOtp);
+    setStates({ ...states, otp: newOtp });
 
     if (val && index < 5) {
       inputRefs.current[index + 1].focus();
@@ -32,12 +36,16 @@ export const VerifyOtp = () => {
   };
 
   const handleKeyPress = (e: any, index: number) => {
-    if (e.nativeEvent.key === 'Backspace' && otp[index] === '' && index > 0) {
+    if (
+      e.nativeEvent.key === 'Backspace' &&
+      states.otp[index] === '' &&
+      index > 0
+    ) {
       inputRefs.current[index - 1].focus();
     }
   };
 
-  const [secondsLeft, setSecondsLeft] = useState(120);
+  const [secondsLeft, setSecondsLeft] = useState(60);
 
   useEffect(() => {
     if (secondsLeft === 0) return;
@@ -58,7 +66,7 @@ export const VerifyOtp = () => {
   };
 
   const handleResend = () => {
-    setSecondsLeft(120);
+    setSecondsLeft(60);
   };
 
   return (
@@ -79,25 +87,35 @@ export const VerifyOtp = () => {
         lineHeight={responsiveHeight(5)}
       />
       <CommonText
-        content={`A code has been sent to \n ${email}`}
+        content={`A code has been sent to \n ${emailOrPhone}`}
         lineHeight={responsiveHeight(3)}
         moreStyle={styles.text}
       />
 
       <View style={styles.otpInputContainer}>
-        {otp.map((digit, index) => (
-          <TextInput
+        {states.otp.map((digit, index) => (
+          <LinearGradient
             key={index}
-            ref={ref => {
-              if (ref) inputRefs.current[index] = ref;
-            }}
-            value={digit}
-            onChangeText={val => handleChange(val, index)}
-            onKeyPress={e => handleKeyPress(e, index)}
-            maxLength={1}
-            style={styles.otpInput}
-            keyboardType="number-pad"
-          />
+            colors={
+              digit
+                ? [theme.colors.gradient1, theme.colors.gradient2]
+                : [theme.colors.optinput, theme.colors.optinput]
+            }
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 0 }}
+            style={styles.gradientBox}>
+            <TextInput
+              ref={ref => {
+                if (ref) inputRefs.current[index] = ref;
+              }}
+              value={digit}
+              onChangeText={val => handleChange(val, index)}
+              onKeyPress={e => handleKeyPress(e, index)}
+              maxLength={1}
+              style={styles.otpInput}
+              keyboardType="number-pad"
+            />
+          </LinearGradient>
         ))}
       </View>
 
@@ -123,7 +141,7 @@ export const VerifyOtp = () => {
       </View>
 
       <CommonButton
-        label={'Verify'}
+        label={'Verify OTP'}
         width={responsiveWidth(85)}
         height={responsiveHeight(6)}
         textSize={Pixelate.fontPixel(17)}
@@ -133,9 +151,9 @@ export const VerifyOtp = () => {
         }}
         moreButtonStyle={[
           styles.button,
-          { opacity: otp.every(digit => digit !== '') ? 1 : 0.5 },
+          { opacity: states.otp.every(digit => digit !== '') ? 1 : 0.5 },
         ]}
-        disabled={!otp.every(digit => digit !== '')}
+        disabled={!states.otp.every(digit => digit !== '')}
       />
     </CommonBox>
   );

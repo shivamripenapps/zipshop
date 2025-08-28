@@ -1,18 +1,18 @@
 import React from 'react';
 import { CommonBox, CommonText, CommonInput, CommonButton } from '@components';
 import { useTheme } from '@themes';
-import { useAuthStyles } from '../Styles';
 import { ArrowLeft } from '@icons';
 import { View, Pressable } from 'react-native';
 import { useNavs } from '@hooks';
 import { Pixelate, responsiveHeight, responsiveWidth } from '@utils';
 import { countryCodes } from '../CountryCode';
+import { CreateAccountStyles } from './style';
 
 import { Dropdown } from 'react-native-element-dropdown';
 
 export const CreateAccount = () => {
   const { theme } = useTheme();
-  const styles = useAuthStyles();
+  const styles = CreateAccountStyles();
   const [states, setStates] = React.useState({
     name: '',
     value: '+91',
@@ -72,9 +72,11 @@ export const CreateAccount = () => {
         placeholderTextColor={theme.colors.subheading}
         moreContainerStyle={[
           styles.input,
-          { marginTop: responsiveHeight(3.2) },
+          {
+            marginTop: responsiveHeight(3.2),
+          },
         ]}
-        inputStyle={styles.inputTitle}
+        editable={false}
       />
 
       <View style={styles.mobileContainer}>
@@ -100,6 +102,7 @@ export const CreateAccount = () => {
           }
           placeholderTextColor={theme.colors.subheading}
           moreContainerStyle={styles.phoneinput}
+          keyboardType="numeric"
         />
       </View>
 
@@ -107,7 +110,7 @@ export const CreateAccount = () => {
         label={'Continue'}
         disabled={!isValid}
         textColor={theme.colors.primary}
-        moreButtonStyle={styles.button}
+        moreButtonStyle={[styles.button, { opacity: !isValid ? 0.5 : 1 }]}
         width={responsiveWidth(85)}
         height={responsiveHeight(6)}
         textSize={Pixelate.fontPixel(17)}

@@ -12,6 +12,7 @@ import { VerifyOtp } from './auth/verifyOtp';
 import { CreatePassword } from './auth/create-password';
 import { CreateAccount } from './auth/create-account';
 import { AddAddress } from './auth/add-address';
+import { ProdductDetails } from './app/product-details';
 
 export {
   Splash,
@@ -28,4 +29,5 @@ export {
   CreatePassword,
   CreateAccount,
   AddAddress,
+  ProdductDetails,
 };
