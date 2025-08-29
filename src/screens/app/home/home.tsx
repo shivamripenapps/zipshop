@@ -12,16 +12,12 @@ import { Notify_bell } from '@icons';
 import { View, ScrollView, FlatList, StatusBar, Platform } from 'react-native';
 import { useTheme } from '@themes';
 import { BannerCard } from './components/BannerCard';
-// import { BevarageCard } from 'src/common/components/bevarage-box/BevarageCard';
-// import { BeverageCard } from './components/BevarageCard';
-// import { ProductCard } from './components/ProductCard';
-// import { BeverageCard } from './components/BevarageCard';
-// import { SnackProductCard } from './components/SnackProductCard';
+import Uploadfile from 'src/screens/app/home/components/DocumentPicker';
 
 const product_card = [
   {
     url: 'https://picsum.photos/id/1/200/300',
-    label: 'abc',
+    label: 'India Gate Rozzana Lite',
     price: 100,
     originalPrice: 200,
     weight: '1 Kg',
@@ -29,7 +25,7 @@ const product_card = [
   },
   {
     url: 'https://picsum.photos/id/1/200/300',
-    label: 'abc',
+    label: 'India Gate Rozzana Lite',
     price: 100,
     originalPrice: 200,
     weight: '1 Kg',
@@ -37,7 +33,7 @@ const product_card = [
   },
   {
     url: 'https://picsum.photos/id/1/200/300',
-    label: 'abc',
+    label: 'India Gate Rozzana Lite',
     price: 100,
     originalPrice: 200,
     weight: '1 Kg',
@@ -45,7 +41,7 @@ const product_card = [
   },
   {
     url: 'https://picsum.photos/id/1/200/300',
-    label: 'abc',
+    label: 'India Gate Rozzana Lite',
     price: 100,
     originalPrice: 200,
     weight: '1 Kg',
@@ -53,7 +49,7 @@ const product_card = [
   },
   {
     url: 'https://picsum.photos/id/1/200/300',
-    label: 'abc',
+    label: 'India Gate Rozzana Lite',
     price: 100,
     originalPrice: 200,
     weight: '1 Kg',
@@ -101,6 +97,7 @@ export const Home = () => {
   const styles = useAppStyles();
   const authstyles = useAuthStyles();
   const { theme } = useTheme();
+
   return (
     <CommonBox>
       <View
@@ -125,36 +122,26 @@ export const Home = () => {
           <Notify_bell height={20} width={20} />
         </View>
         <CommonInput
-          placeholder="Search for Product..."
+          placeholder="Search for Grocery..."
           value={states.product}
           onChangeText={(val: string) =>
             setStates(prev => ({ ...prev, product: val }))
           }
           placeholderTextColor={theme.colors.subtext}
-          rightIcon="search"
-          rightIconHeight={4}
-          rightIconWidth={4}
+          rightIcon="search_new"
+          rightIconHeight={5}
+          rightIconWidth={5}
           moreContainerStyle={styles.search}
         />
+        <View style={{ backgroundColor: 'red', height: '20%' }}>
+          <Uploadfile />
+        </View>
       </View>
       <ScrollView>
-        <FlatList
-          data={[1, 2, 3, 4, 5]}
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={{ paddingHorizontal: 15 }}
-          style={{ marginTop: 20 }}
-          keyExtractor={(item, index) => index.toString()}
-          renderItem={({ item, index }) => (
-            <BannerCard
-              key={index}
-              url="https://picsum.photos/id/1/200/300"
-              label="Shop Dairy Now!"
-              text="Fresh Dairy at 25% Off!"
-              subtext="Milk, Butter, Cheese & More - "
-              subtext2="Limited Time Offer"
-            />
-          )}
+        <BannerCard
+          // key={index}
+          url="https://picsum.photos/id/1/200/300"
+          label="Shop Dairy Now!"
         />
 
         <View style={{ marginTop: 20 }}>
@@ -176,14 +163,14 @@ export const Home = () => {
                 label={item.label}
                 price={item.price}
                 weight={item.weight}
-                discountedPrice={item.discountedPrice}
-                type="default"
+                // discountedPrice={item.discountedPrice}
+                // type="default"
               />
             )}
           />
         </View>
 
-        <View style={{ marginTop: 20 }}>
+        {/* <View style={{ marginTop: 20 }}>
           <CommonText
             content="Snack Attack! Anytime Munchies"
             moreStyle={styles.most_loved}
@@ -207,7 +194,7 @@ export const Home = () => {
               />
             )}
           />
-        </View>
+        </View> */}
 
         <View style={{ marginTop: 20 }}>
           <CommonText content="BEVERAGES" moreStyle={styles.most_loved} />

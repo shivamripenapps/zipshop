@@ -9,31 +9,55 @@ export const useProfileStyles = () => {
     status_bar: {
       marginTop:
         Platform.OS === 'android' ? Number(StatusBar.currentHeight) + 5 : 60,
-      // marginHorizontal: 25,
+      marginHorizontal: 25,
+    },
+
+    order_list: {
+      flexDirection: 'row',
+      width: '100%',
+      gap: 10,
     },
 
     myProfile: {
-      flexDirection: 'row',
-      justifyContent: 'space-between',
-      alignItems: 'center',
+      // flexDirection: 'row',
+      // justifyContent: 'space-between',
+      // alignItems: 'center',
+      top: 30,
+      // fontWeight: 'bold',
+      paddingVertical: responsiveHeight(4),
     },
 
     profile_container: {
       paddingHorizontal: responsiveWidth(5),
+      // marginTops: responsiveHeight(1.5),
+    },
+
+    header: {
+      // marginTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
+      height: responsiveHeight(11.6),
+      // borderBottomLeftRadius: 10,
+      // borderBottomRightRadius: 20,
+      justifyContent: 'center',
+      alignItems: 'center',
+      marginBottom: responsiveHeight(1),
     },
 
     cardContainer: {
       borderWidth: 1,
-      borderColor: theme.colors.card_container,
+      borderColor: theme.colors.profile,
       borderRadius: 20,
       paddingHorizontal: 25,
       paddingVertical: 15,
       marginVertical: responsiveHeight(2),
+      // backgroundColor : 'green'
     },
 
     email_profile: {
       flexDirection: 'row',
       alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: 'green',
+      width: '100%',
     },
 
     divider: {
@@ -67,19 +91,24 @@ export const useProfileStyles = () => {
     },
 
     avatar: {
-      width: 50,
-      height: 50,
+      width: 55,
+      height: 55,
       borderRadius: 25,
       marginRight: 12,
     },
 
     textContainer: {
-      flex: 1,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      // backgroundColor: 'skyblue',
+      width: '100%',
     },
 
-    emailText: {
+    phoneText: {
       color: theme.colors.email,
-      marginTop: 4,
+      
+      // marginTop: 4,
     },
     zip_heading: {
       fontWeight: 'bold',
@@ -93,6 +122,18 @@ export const useProfileStyles = () => {
       alignContent: 'center',
       alignSelf: 'center',
       gap: responsiveWidth(1),
+    },
+
+    list_style: {
+      borderWidth: 1,
+      borderColor: theme.colors.profile,
+      borderRadius: 12,
+      paddingHorizontal: 25,
+      paddingVertical: 17,
+      // marginVertical: responsiveHeight(1.5),
+      marginBottom: responsiveHeight(1.5),
+      width: '49%',
+      alignItems: 'center',
     },
   });
 };

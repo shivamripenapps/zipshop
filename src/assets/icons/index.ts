@@ -1,7 +1,7 @@
 import type { IconTypes } from './icons.d';
 
 import ArrowLeft from './list/arrow_left.svg';
-import ArrowRight from './list/arrow_right.svg';
+import Arrow_Right from './list/arrow_right.svg';
 import Close from './list/close.svg';
 import Download from './list/download.svg';
 import ErrorNetwork from './list/error_network.svg';
@@ -41,12 +41,29 @@ import Wishlist from './list/wishlist.svg';
 import HeartCart from './list/heart_cart.svg';
 import Heart_focused from './list/heart_focused.svg';
 import Phone from './list/phone.svg';
-import { Email } from 'src/screens/app/profile/component/Email';
+import Email from './list/email.svg';
+import Refer from './list/refer.svg';
+import Product from './list/product.svg';
+import Referfocused from './list/referfocused.svg';
+import Search_new from './list/search_new.svg';
+import Privacy_gradient from './list/privacy_gradient.svg';
+import Privacy_red from './list/privacy_red.svg';
+import Terms_condn from './list/terms_condn.svg';
+import Contact from './list/contact.svg';
+import Address from './list/address.svg';
+import Myorder from './list/myorder.svg';
+import Mylist from './list/mylist.svg';
+import ArrowRight from './list/arrow_right.svg';
+import Acc_arrow from './list/acc_arrow.svg';
+import Home_focused from './list/home_focused.svg';
+import Product_focused from './list/product_focused.svg';
+import Home_unfocused from './list/home_unfocused.svg';
+import Edit_square from './list/edit_square.svg';
 
 export {
   IconTypes,
   ArrowLeft,
-  ArrowRight,
+  Arrow_Right,
   Close,
   Download,
   ErrorNetwork,
@@ -86,4 +103,21 @@ export {
   Heart_focused,
   Phone,
   Email,
+  Refer,
+  Product,
+  Referfocused,
+  Search_new,
+  Privacy_gradient,
+  Mylist,
+  Myorder,
+  Address,
+  Contact,
+  Privacy_red,
+  Terms_condn,
+  ArrowRight,
+  Acc_arrow,
+  Home_focused,
+  Product_focused,
+  Home_unfocused,
+  Edit_square,
 };

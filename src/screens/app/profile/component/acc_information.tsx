@@ -2,12 +2,15 @@ import React from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import { CommonText } from '@components';
 import { useProfileStyles } from './style_profile';
-import { ArrowRight } from '@icons';
+import { Acc_arrow } from '@icons';
+import { IconBackground } from 'src/common/components/icon-background/IconBack';
 
 type Props = {
-  item: any;
+  item: {
+    label: string;
+    icon: React.ComponentType<any>;
+  };
 };
-
 export const AccInformation: React.FC<Props> = ({ item }) => {
   const styles = useProfileStyles();
 
@@ -15,14 +18,14 @@ export const AccInformation: React.FC<Props> = ({ item }) => {
     <TouchableOpacity onPress={() => console.log('Pressed')}>
       <View style={styles.main_profile}>
         <View style={styles.iconLabelRow}>
-          <item.Icon width={24} height={24} />
+          <IconBackground source={item.icon} />
           <CommonText
             content={item.label}
             size={16}
             moreStyle={styles.labelText}
           />
         </View>
-        <ArrowRight width={24} height={24} />
+        <Acc_arrow width={24} height={24} />
       </View>
       <View style={styles.divider} />
     </TouchableOpacity>

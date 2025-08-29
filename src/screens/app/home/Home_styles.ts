@@ -36,18 +36,19 @@ export const useAppStyles = () => {
 
     search: {
       marginTop: responsiveHeight(2),
-      borderRadius: 30,
+      borderRadius: 12,
       width: SCREEN_WIDTH / 1.1,
       marginBottom: responsiveHeight(1),
+      paddingHorizontal: responsiveWidth(3),
     },
 
     //box styles
 
     box: {
-      width: responsiveWidth(60),
+      width: responsiveWidth(90),
       height: responsiveHeight(16),
       backgroundColor: '#ccc',
-      marginHorizontal: 10,
+      marginHorizontal: 20,
       justifyContent: 'center',
       alignItems: 'center',
       borderRadius: 20,

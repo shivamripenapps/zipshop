@@ -17,6 +17,7 @@ type Props = {
   moreStyle?: {};
   otherProps?: TextComponent;
   children?: React.ReactNode;
+  content2?: number;
   // leftIcon?: IconTypes;
   // leftIconWidth?: number;
   // leftIconHeight?: number;
@@ -36,6 +37,7 @@ export const CommonText: React.FC<Props> = ({
   moreStyle = {},
   otherProps,
   children = null,
+  content2,
   //   leftIcon,
   // leftIconWidth = 3.5,
   // leftIconHeight = 3.5,
@@ -68,6 +70,7 @@ export const CommonText: React.FC<Props> = ({
       ellipsizeMode={ellipsizeMode}
       {...otherProps}>
       {content}
+      {content2}
       {children}
     </Text>
   );

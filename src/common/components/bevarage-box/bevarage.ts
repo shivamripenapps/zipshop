@@ -33,16 +33,19 @@ export const useBevStyles = () => {
       alignItems: 'center',
       overflow: 'hidden',
       marginBottom: responsiveHeight(2),
+      // backgroundColor: theme.colors.gradient1,
+      borderRadius : 10
     },
 
     beverageImageBox: {
-      width: responsiveWidth(25),
-      height: responsiveHeight(10),
-      backgroundColor: theme.colors.borderColor1,
+      // width: responsiveWidth(25),
+      // height: responsiveHeight(10),
+      backgroundColor: theme.colors.transparent0,
       borderRadius: 5,
       overflow: 'hidden',
       alignItems: 'center',
       justifyContent: 'center',
+
     },
 
     beverageNameText: {
@@ -51,7 +54,5 @@ export const useBevStyles = () => {
       textAlign: 'center',
       fontSize: responsiveFontSize(1.7),
     },
-
-
   });
 };
