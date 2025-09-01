@@ -14,40 +14,14 @@ export const VerifyOtpStyles = () => {
 
   return StyleSheet.create({
     main: {
-      fontFamily: 'Poppins',
-      alignItems: 'center',
       paddingHorizontal: responsiveWidth(5),
-    },
-    heading: {
-      fontSize: responsiveFontSize(3),
-      fontWeight: 'bold',
-      marginTop: responsiveHeight(4),
-    },
-    text: {
-      fontSize: responsiveFontSize(2.1),
-      width: responsiveWidth(70),
-      marginTop: responsiveHeight(1),
-      fontWeight: 500,
-      textAlign: 'center',
-      color: theme.colors.subheading,
-    },
-    linkText: {
-      textDecorationLine: 'underline',
-      color: theme.colors.logoHeading,
-    },
-    button: {
-      backgroundColor: theme.colors.text1,
-      opacity: 0.4,
-      height: responsiveHeight(6),
-      borderRadius: 12,
-      marginTop: responsiveHeight(5),
     },
     headerContainer: {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
       width: SCREEN_WIDTH,
-      marginTop: responsiveHeight(11),
+      marginTop: responsiveHeight(8),
     },
     backButton: {
       position: 'absolute',
@@ -58,13 +32,40 @@ export const VerifyOtpStyles = () => {
       justifyContent: 'center',
     },
 
+    borderLine: {
+      borderWidth: 1,
+      borderColor: theme.colors.borderLine1,
+      width: '100%',
+      marginTop: responsiveHeight(2),
+    },
+    gradientBorderLine: {
+      borderWidth: 1,
+      width: '50%',
+      alignSelf: 'flex-start',
+    },
+    heading: {
+      //   fontSize: responsiveFontSize(3.9),
+      fontSize: Pixelate.fontPixel(30),
+      fontWeight: 'bold',
+      marginTop: responsiveHeight(2.7),
+      alignSelf: 'flex-start',
+      color: theme.colors.textMain,
+    },
     otpInputContainer: {
       flexDirection: 'row',
       justifyContent: 'space-between',
       marginTop: responsiveHeight(3),
-      width: responsiveWidth(85),
+      width: '100%',
       alignSelf: 'center',
     },
+    gradientBox: {
+      height: responsiveHeight(6),
+      width: responsiveWidth(11),
+      borderRadius: 8,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+
     otpInput: {
       height: responsiveHeight(5.7),
       width: responsiveWidth(10.5),
@@ -77,19 +78,21 @@ export const VerifyOtpStyles = () => {
       fontWeight: 'bold',
       backgroundColor: theme.colors.primary,
     },
-    gradientBox: {
-      height: responsiveHeight(6),
-      width: responsiveWidth(11),
-      borderRadius: 8,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
 
-    otpTimerContainer: {
-      flexDirection: 'row',
-      width: responsiveWidth(85),
-      justifyContent: 'space-between',
-      marginTop: 50,
+    text: {
+      fontSize: responsiveFontSize(2.1),
+      marginTop: responsiveHeight(1.5),
+      alignItems: 'flex-start',
+      color: theme.colors.textMain,
+      width: '100%',
+    },
+    boldPhone: {
+      fontWeight: 'bold',
+    },
+    button: {
+      fontWeight: 600,
+      marginTop: responsiveHeight(3.5),
+      borderRadius: 27,
     },
   });
 };

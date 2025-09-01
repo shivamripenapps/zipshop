@@ -1,4 +1,4 @@
-import * as React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   TextInput,
@@ -14,6 +14,7 @@ import { useInpuptStyles } from './Styles';
 import { responsiveFontSize, responsiveHeight, responsiveWidth } from '@utils';
 import type { IconTypes } from '@icons';
 import type { FontTypes } from '@fonts';
+import LinearGradient from 'react-native-linear-gradient';
 
 // type LangListType = {
 //   [key: string]: string[];
@@ -25,7 +26,7 @@ type Props = {
   placeholderTextColor?: string;
   value: string;
   inputColor?: string;
-  onChangeText: (text: string) => void;
+  onChangeText?: (text: string) => void;
   moreInputStyle?: StyleProp<ViewStyle>;
   moreRightContainerStyle?: StyleProp<ViewStyle>;
   secureTextEntry?: boolean;
@@ -52,6 +53,7 @@ type Props = {
   onPressRightIcon?: (text: string) => void;
   msgError?: string;
   onFocus?: () => void;
+  onBlur?: () => void;
   // Customization props
   inputStyle?: StyleProp<TextStyle>;
   errorTextStyle?: StyleProp<TextStyle>;
@@ -101,6 +103,7 @@ export const CommonInput: React.FC<Props> = ({
   onPressRightIcon,
   msgError = '',
   onFocus,
+  onBlur,
   inputStyle,
   errorTextStyle,
   disableError = false,
@@ -117,22 +120,48 @@ export const CommonInput: React.FC<Props> = ({
   const { theme } = useTheme();
   const inputStyles = useInpuptStyles();
 
+  const defaultBorder = [theme.colors.gradient150, theme.colors.gradient250];
+  const activeBorder = [theme.colors.gradient1, theme.colors.gradient2];
+
+  const [focused, setFocused] = useState(false);
+  const [blured, setBlured] = useState(false);
+
+  const onInputFocus = () => {
+    setFocused(true);
+    setBlured(false);
+    onFocus && onFocus();
+  };
+  const onInputBlur = () => {
+    setBlured(true);
+    setFocused(false);
+    onBlur && onBlur();
+  };
+  const borderColors =
+    focused || value?.length > 0
+      ? activeBorder
+      : blured
+      ? defaultBorder
+      : defaultBorder;
   return (
     <>
-      <View
+      <LinearGradient
         style={[
           inputStyles.container,
           {
-            borderColor:
+            opacity:
               !disableError && msgError?.length > 0
-                ? theme.colors.error
+                ? 0.5
                 : value?.length > 0
-                ? theme.colors.senary
-                : theme?.colors.black,
+                ? 1
+                : 1,
             backgroundColor: theme.colors.primary,
           },
           moreContainerStyle,
-        ]}>
+        ]}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 0 }}
+        // colors={focused ? activeBorder : defaultBorder}
+        colors={borderColors}>
         <View style={[inputStyles.leftContainer, moreInputStyle]}>
           {renderLeftIcon ? (
             renderLeftIcon()
@@ -177,33 +206,36 @@ export const CommonInput: React.FC<Props> = ({
               },
               inputStyle,
             ]}
-            onFocus={onFocus}
+            onFocus={onInputFocus}
+            onBlur={onInputBlur}
           />
+
+          {(renderRightIcon || rightIcon) && (
+            <Pressable
+              style={[inputStyles.rightContainer, moreRightContainerStyle]}
+              onPress={() => {
+                onPressRightIcon &&
+                  rightIcon &&
+                  onPressRightIcon(rightIcon.toString());
+              }}>
+              {renderRightIcon
+                ? renderRightIcon()
+                : rightIcon && (
+                    <CommonImage
+                      sourceType="localSvg"
+                      svgSource={rightIcon}
+                      width={responsiveWidth(rightIconWidth)}
+                      height={responsiveWidth(rightIconHeight)}
+                      color={theme.colors.secondary}
+                      moreStyles={inputStyles.rightIconContainer}
+                    />
+                  )}
+            </Pressable>
+          )}
         </View>
-        {(renderRightIcon || rightIcon) && (
-          <Pressable
-            style={[inputStyles.rightContainer, moreRightContainerStyle]}
-            onPress={() => {
-              onPressRightIcon &&
-                rightIcon &&
-                onPressRightIcon(rightIcon.toString());
-            }}>
-            {renderRightIcon
-              ? renderRightIcon()
-              : rightIcon && (
-                  <CommonImage
-                    sourceType="localSvg"
-                    svgSource={rightIcon}
-                    width={responsiveWidth(rightIconWidth)}
-                    height={responsiveWidth(rightIconHeight)}
-                    color={theme.colors.secondary}
-                  />
-                )}
-          </Pressable>
-        )}
         {/* {Boolean(!editable) && <View style={inputStyles.disabledContainer} />} */}
         {Boolean(!editable) && null}
-      </View>
+      </LinearGradient>
       {!disableError && msgError && (
         <CommonText
           content={msgError}

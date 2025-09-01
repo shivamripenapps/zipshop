@@ -39,6 +39,11 @@ import Like from './list/like.svg';
 import Additem from './list/additem.svg';
 import Wishlist from './list/wishlist.svg';
 import HeartCart from './list/heart_cart.svg';
+import Phone from './list/phone.svg';
+import User from './list/user.svg';
+import ReferralCode from './list/referral_code.svg';
+import Verified from './list/verified.svg';
+import AllowLocation from './list/allow_location.svg';
 
 export {
   IconTypes,
@@ -80,4 +85,9 @@ export {
   EmailIcon,
   ShareIcon,
   HeartCart,
+  Phone,
+  User,
+  ReferralCode,
+  Verified,
+  AllowLocation,
 };

@@ -9,6 +9,8 @@ import {
   CreatePassword,
   VerifyOtp,
   AddAddress,
+  TermsAndCondition,
+  PrivacyPolicy,
 } from '@screens';
 
 const AuthStack = createStackNavigator();
@@ -21,9 +23,21 @@ export const AuthStacks: React.FC = () => {
       <AuthStack.Screen
         name="Login"
         component={Login}
-        options={{ headerShown: false }}
+        // options={{ headerShown: false }}
       />
+      <AuthStack.Screen name="VerifyOtp" component={VerifyOtp} />
+      <AuthStack.Screen name="CreateAccount" component={CreateAccount} />
+      <AuthStack.Screen
+        name="TermsAndCondition"
+        component={TermsAndCondition}
+      />
+      <AuthStack.Screen name="PrivacyPolicy" component={PrivacyPolicy} />
 
+      {/* dfcgvhbjnklfdnkjksgbfjdkbkgjknklml;kdlgbksjhgbkfnlgm; */}
+
+      <AuthStack.Screen name="SignUp" component={SignUp} />
+
+      {/* 
       <AuthStack.Screen
         name="Forget"
         component={Forget}
@@ -34,16 +48,12 @@ export const AuthStacks: React.FC = () => {
         name="Reset"
         component={Reset}
         options={{ headerShown: false }}
-      />
-      <AuthStack.Screen
-        name="SignUp"
-        component={SignUp}
-        // options={{ headerShown: false }}
-      />
-      <AuthStack.Screen name="VerifyOtp" component={VerifyOtp} />
+      /> 
+      */}
+
+      {/*
       <AuthStack.Screen name="CreatePassword" component={CreatePassword} />
-      <AuthStack.Screen name="CreateAccount" component={CreateAccount} />
-      <AuthStack.Screen name="AddAddress" component={AddAddress} />
+      <AuthStack.Screen name="AddAddress" component={AddAddress} /> */}
     </AuthStack.Navigator>
   );
 };

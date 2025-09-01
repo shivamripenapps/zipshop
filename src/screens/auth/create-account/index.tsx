@@ -1,121 +1,155 @@
-import React from 'react';
-import { CommonBox, CommonText, CommonInput, CommonButton } from '@components';
-import { useTheme } from '@themes';
-import { ArrowLeft } from '@icons';
-import { View, Pressable } from 'react-native';
-import { useNavs } from '@hooks';
-import { Pixelate, responsiveHeight, responsiveWidth } from '@utils';
-import { countryCodes } from '../CountryCode';
-import { CreateAccountStyles } from './style';
+import {
+  AppBottom,
+  CommonBox,
+  CommonButton,
+  CommonInput,
+  CommonText,
+  GradientProgressBar,
+} from '@components';
 
-import { Dropdown } from 'react-native-element-dropdown';
+import { useCreateAccountStyles } from './style';
+import { useTheme } from '@themes';
+import {
+  responsiveHeight,
+  Pixelate,
+  responsiveFontSize,
+  validatePhone,
+  validateEmail,
+} from '@utils';
+
+import Svg, {
+  Defs,
+  LinearGradient as SvgLinearGradient,
+  Stop,
+  Text as SvgText,
+} from 'react-native-svg';
+import { Pressable, Text, View } from 'react-native';
+import { useState } from 'react';
+import { useNavs } from '@hooks';
+import { ArrowLeft, ReferralCode } from '@icons';
 
 export const CreateAccount = () => {
+  const styles = useCreateAccountStyles();
   const { theme } = useTheme();
-  const styles = CreateAccountStyles();
-  const [states, setStates] = React.useState({
+  const [states, setStates] = useState({
     name: '',
-    value: '+91',
-    number: '',
+    email: '',
+    referralCode: '',
   });
 
-  const countryDropdownData = countryCodes.map(item => ({
-    ...item,
-    label: `${item.emoji} ${item.dial_code}`,
-  }));
-
-  const isValid =
-    states.name.trim() !== '' && states.number.trim().length >= 10;
+  const isEmailValid = validateEmail(states.email) && states.name.length > 0;
 
   return (
     <CommonBox moreStyles={styles.main}>
       <View style={styles.headerContainer}>
         <Pressable
           onPress={() => {
-            useNavs.navigate('CreatePassword');
+            useNavs.navigate('VerifyOtp');
           }}
           style={styles.backButton}>
-          <ArrowLeft height={20} width={20} />
+          <ArrowLeft width={20} height={20} />
         </Pressable>
-        <CommonText size={20} content={'Create Your Account'} />
+
+        <Svg pointerEvents="none" height={responsiveHeight(5)} width="100%">
+          <Defs>
+            <SvgLinearGradient id="grad" x1="0" y1="0" x2="100%" y2="0">
+              <Stop
+                offset="0"
+                stopColor={theme.colors.gradient1}
+                stopOpacity="1"
+              />
+              <Stop
+                offset="1"
+                stopColor={theme.colors.gradient2}
+                stopOpacity="1"
+              />
+            </SvgLinearGradient>
+          </Defs>
+          <SvgText
+            fill="url(#grad)"
+            fontSize={Pixelate.fontPixel(30)}
+            fontWeight="bold"
+            x="50%"
+            y="50%"
+            textAnchor="middle"
+            alignmentBaseline="middle">
+            ZipShop
+          </SvgText>
+        </Svg>
       </View>
 
+      <GradientProgressBar progress={1} />
       <CommonText
-        content={'Create Your Account'}
+        content={'Enter your personal\ninformation'}
         moreStyle={styles.heading}
-        lineHeight={responsiveHeight(5)}
+        lineHeight={responsiveHeight(4)}
       />
-
-      <CommonText
-        content={
-          'Please complete the following \n information to create your account'
-        }
-        moreStyle={styles.subHeading}
-        lineHeight={responsiveHeight(3)}
-      />
-
       <CommonInput
-        placeholder="Your Name"
-        placeholderTextColor={theme.colors.subheading}
+        placeholder="Enter Name"
+        placeholderTextColor={theme.colors.textMain}
         value={states.name}
         onChangeText={(val: string) =>
           setStates(prev => ({ ...prev, name: val }))
         }
+        moreContainerStyle={{ marginTop: responsiveHeight(3) }}
+        inputStyle={styles.inputTitle}
+        leftIcon="user"
+        leftIconHeight={7}
+        leftIconWidth={7}
+      />
+      <CommonInput
+        placeholder="Enter Email address"
+        placeholderTextColor={theme.colors.textMain}
+        value={states.email}
+        onChangeText={(val: string) =>
+          setStates(prev => ({ ...prev, email: val }))
+        }
         moreContainerStyle={styles.input}
         inputStyle={styles.inputTitle}
+        leftIcon="emailinput"
+        leftIconHeight={7}
+        leftIconWidth={7}
+        keyboardType="email-address"
       />
-
       <CommonInput
-        placeholder="shivam@gmail.com"
-        value=""
-        onChangeText={() => console.log('Hello')}
-        placeholderTextColor={theme.colors.subheading}
-        moreContainerStyle={[
-          styles.input,
-          {
-            marginTop: responsiveHeight(3.2),
-          },
-        ]}
-        editable={false}
+        placeholder="Enter Referral Code (Optional)"
+        placeholderTextColor={theme.colors.textMain}
+        value={states.referralCode}
+        onChangeText={(val: string) =>
+          setStates(prev => ({ ...prev, referralCode: val }))
+        }
+        moreContainerStyle={styles.input}
+        inputStyle={styles.inputTitle}
+        leftIcon="referral_code"
+        leftIconHeight={7}
+        leftIconWidth={7}
       />
-
-      <View style={styles.mobileContainer}>
-        <Dropdown
-          data={countryDropdownData}
-          labelField="label"
-          valueField="dial_code"
-          value={states.value}
-          onChange={(val: string) =>
-            setStates(prev => ({ ...prev, value: val }))
-          }
-          style={styles.dropdown}
-          renderItem={item => (
-            <CommonText content={`${item.emoji} (${item.dial_code})`} />
-          )}
-        />
-
-        <CommonInput
-          placeholder="Phone Number"
-          value={states.number}
-          onChangeText={(val: string) =>
-            setStates(prev => ({ ...prev, number: val }))
-          }
-          placeholderTextColor={theme.colors.subheading}
-          moreContainerStyle={styles.phoneinput}
-          keyboardType="numeric"
-        />
-      </View>
+      <CommonInput
+        value={'8595820357'}
+        editable={false}
+        moreContainerStyle={styles.input}
+        inputStyle={styles.inputTitle}
+        leftIcon="phone"
+        leftIconHeight={7}
+        leftIconWidth={7}
+        rightIcon="verified"
+        rightIconHeight={6}
+        rightIconWidth={6}
+      />
 
       <CommonButton
-        label={'Continue'}
-        disabled={!isValid}
+        label={'Send Code'}
+        height={54}
         textColor={theme.colors.primary}
-        moreButtonStyle={[styles.button, { opacity: !isValid ? 0.5 : 1 }]}
-        width={responsiveWidth(85)}
-        height={responsiveHeight(6)}
-        textSize={Pixelate.fontPixel(17)}
-        onPress={() => useNavs.navigate('AddAddress')}
+        textSize={responsiveFontSize(2.1)}
+        moreButtonStyle={[styles.button, { opacity: isEmailValid ? 1 : 0.4 }]}
+        onPress={() => {
+          if (isEmailValid) {
+            useNavs.navigate('Login');
+          }
+        }}
       />
+      <AppBottom />
     </CommonBox>
   );
 };

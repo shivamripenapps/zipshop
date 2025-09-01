@@ -1,21 +1,18 @@
-import { Platform, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { useTheme } from '@themes';
 import {
   responsiveHeight,
   responsiveWidth,
-  SCREEN_HEIGHT,
-  SCREEN_WIDTH,
   Pixelate,
   responsiveFontSize,
+  SCREEN_WIDTH,
 } from '@utils';
 
-export const CreateAccountStyles = () => {
+export const useCreateAccountStyles = () => {
   const { theme } = useTheme();
 
   return StyleSheet.create({
     main: {
-      fontFamily: 'Poppins',
-      alignItems: 'center',
       paddingHorizontal: responsiveWidth(5),
     },
     headerContainer: {
@@ -23,7 +20,7 @@ export const CreateAccountStyles = () => {
       alignItems: 'center',
       justifyContent: 'center',
       width: SCREEN_WIDTH,
-      marginTop: responsiveHeight(11),
+      marginTop: responsiveHeight(8),
     },
     backButton: {
       position: 'absolute',
@@ -33,57 +30,35 @@ export const CreateAccountStyles = () => {
       alignItems: 'flex-start',
       justifyContent: 'center',
     },
+    gradientLogo: {
+      marginTop: responsiveHeight(8),
+    },
+    borderLine: {
+      borderWidth: 1,
+      borderColor: theme.colors.borderLine1,
+      width: '100%',
+      marginTop: responsiveHeight(2),
+    },
     heading: {
-      fontSize: responsiveFontSize(3),
+      //   fontSize: responsiveFontSize(3.9),
+      fontSize: Pixelate.fontPixel(28),
       fontWeight: 'bold',
-      marginTop: responsiveHeight(4),
+      marginTop: responsiveHeight(2.7),
+      alignSelf: 'flex-start',
+      color: theme.colors.textMain,
     },
-    subHeading: {
-      fontSize: responsiveFontSize(2.1),
-      width: responsiveWidth(80),
-      marginTop: responsiveHeight(1),
-      fontWeight: 500,
-      textAlign: 'center',
-      color: theme.colors.subheading,
-    },
+
     input: {
-      borderRadius: 12,
-      marginTop: responsiveHeight(5),
-      width: responsiveWidth(85),
-      height: responsiveHeight(6.5),
+      marginTop: responsiveHeight(2.5),
     },
     inputTitle: {
       fontSize: responsiveFontSize(2.1),
     },
-    mobileContainer: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      width: SCREEN_WIDTH / 1.15,
-      paddingHorizontal: responsiveWidth(1),
-      marginTop: responsiveHeight(3.2),
-    },
 
-    dropdown: {
-      height: responsiveHeight(6.5),
-      paddingHorizontal: Pixelate.pixelSizeHorizontal(4),
-      width: responsiveWidth(Platform.OS === 'ios' ? 27 : 28),
-      fontSize: responsiveFontSize(2.1),
-      borderWidth: 1,
-      borderColor: theme.colors.optinput,
-      borderRadius: 10,
-    },
-    phoneinput: {
-      flex: 1,
-      marginLeft: responsiveWidth(2),
-      height: responsiveHeight(6.5),
-    },
     button: {
-      backgroundColor: theme.colors.text1,
-      opacity: 0.4,
-      height: responsiveHeight(6),
-      borderRadius: 12,
-      marginTop: responsiveHeight(5),
+      fontWeight: 600,
+      marginTop: responsiveHeight(3.5),
+      borderRadius: 27,
     },
   });
 };
