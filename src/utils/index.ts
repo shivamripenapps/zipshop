@@ -10,6 +10,11 @@ import {
   SCREEN_HEIGHT,
 } from './responsiveUtils/ResponsiveUtils';
 import { Pixelate } from './pixelate/Pixelate';
+import {
+  validateEmail,
+  validatePassword,
+  validatePhone,
+} from './validation/validInput';
 
 export {
   UtilsFunc,
@@ -22,4 +27,7 @@ export {
   Pixelate,
   SCREEN_WIDTH,
   SCREEN_HEIGHT,
+  validateEmail,
+  validatePassword,
+  validatePhone,
 };

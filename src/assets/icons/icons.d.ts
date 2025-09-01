@@ -39,4 +39,9 @@ export type IconTypes =
   | 'share_icon'
   | 'additem'
   | 'heart_cart'
-  | 'wishlist';
+  | 'phone'
+  | 'wishlist'
+  | 'user'
+  | 'referral_code'
+  | 'verified'
+  | 'allow_location';
