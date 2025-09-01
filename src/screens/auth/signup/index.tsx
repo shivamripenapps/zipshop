@@ -2,7 +2,11 @@ import { CommonButton, CommonInput, CommonText, CommonBox } from '@components';
 import { View, Text, TouchableOpacity } from 'react-native';
 import React, { useState } from 'react';
 
+<<<<<<< HEAD
 import { useAuthStyles } from '../Auth_Styles';
+=======
+import { SignUpStyles } from './style';
+>>>>>>> 1ba50e834987f0c738f2ff3d25ad830dde91ace1
 import { useTheme } from '@themes';
 import {
   responsiveFontSize,
@@ -10,7 +14,7 @@ import {
   responsiveWidth,
   SCREEN_WIDTH,
 } from '@utils';
-
+import LinearGradient from 'react-native-linear-gradient';
 import { useNavs } from '@hooks';
 import { Pixelate } from '@utils';
 
@@ -20,24 +24,34 @@ import Svg, {
   Stop,
   Text as SvgText,
 } from 'react-native-svg';
+import LocationPermissionModal from 'src/screens/app/components/location-permission-modal';
 
 export const SignUp = () => {
   const [states, setStates] = useState({
-    email: '',
+    emailorPhone: '',
     isChecked: false,
   });
 
-  const styles = useAuthStyles();
+  const styles = SignUpStyles();
   const { theme } = useTheme();
 
-  const isValidEmail = (email: string) => {
+  const isValidEmailOrPhone = (emailorPhone: string) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email);
+    const phoneRegex = /^[0-9]{10}$/;
+    return emailRegex.test(emailorPhone) || phoneRegex.test(emailorPhone);
   };
-  const isFormValid = isValidEmail(states.email) && states.isChecked;
 
+  const isFormValid =
+    isValidEmailOrPhone(states.emailorPhone) && states.isChecked;
+
+  const [showModal, setShowModal] = useState(true);
   return (
     <CommonBox moreStyles={styles.main}>
+      <LocationPermissionModal
+        visible={showModal}
+        onGranted={coords => console.log('Location:', coords)}
+        onDismiss={() => setShowModal(false)}
+      />
       <Svg
         height={responsiveHeight(5)}
         width="100%"
@@ -64,7 +78,7 @@ export const SignUp = () => {
           y="50%"
           textAnchor="middle"
           alignmentBaseline="middle">
-          Zip Shop
+          ZipShop
         </SvgText>
       </Svg>
       <CommonText
@@ -83,9 +97,9 @@ export const SignUp = () => {
       <CommonInput
         placeholder="Enter Email or Mobile"
         placeholderTextColor={theme.colors.subheading}
-        value={states.email}
+        value={states.emailorPhone}
         onChangeText={(val: string) =>
-          setStates(prev => ({ ...prev, email: val }))
+          setStates(prev => ({ ...prev, emailorPhone: val }))
         }
         moreContainerStyle={styles.input}
         leftIcon="emailicon"
@@ -93,22 +107,33 @@ export const SignUp = () => {
         leftIconWidth={5}
         inputStyle={styles.inputTitle}
       />
+
       <View style={styles.checkboxContainer}>
         <TouchableOpacity
-          style={[styles.checkbox, states.isChecked && styles.checkedBox]}
           onPress={() => {
             setStates(prev => ({ ...prev, isChecked: !prev.isChecked }));
           }}>
-          {states.isChecked && <Text style={styles.checkmark}>✓</Text>}
+          {states.isChecked ? (
+            <LinearGradient
+              colors={[theme.colors.gradient1, theme.colors.gradient2]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 0 }}
+              style={styles.gradientCheckbox}>
+              <Text style={styles.checkmark}>✓</Text>
+            </LinearGradient>
+          ) : (
+            <View style={styles.checkbox} />
+          )}
         </TouchableOpacity>
 
         <View style={{ width: SCREEN_WIDTH / 1.3 }}>
           <Text style={styles.normalText}>
-            By continuing, I agree to ebease’s{' '}
+            By continuing, I agree to zipshop’s{' '}
             <Text style={styles.linkText}>Terms of use and Privacy Policy</Text>
           </Text>
         </View>
       </View>
+
       <CommonButton
         label={'Verify'}
         disabled={!isFormValid}
@@ -119,7 +144,9 @@ export const SignUp = () => {
         moreButtonStyle={[styles.button, { opacity: isFormValid ? 1 : 0.4 }]}
         onPress={() => {
           if (isFormValid) {
-            useNavs.navigate('VerifyOtp', { email: states.email });
+            useNavs.navigate('VerifyOtp', {
+              emailOrPhone: states.emailorPhone,
+            });
           }
         }}
       />

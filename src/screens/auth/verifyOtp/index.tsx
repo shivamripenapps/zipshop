@@ -1,30 +1,44 @@
-import { CommonText, CommonBox, CommonButton } from '@components';
-import { View, Pressable, TextInput } from 'react-native';
-import { useAuthStyles } from '../Auth_Styles';
+import {
+  CommonText,
+  CommonBox,
+  CommonButton,
+  GradientProgressBar,
+  AppBottom,
+} from '@components';
+import { View, Pressable, TextInput, Text } from 'react-native';
+import { VerifyOtpStyles } from './style';
 import { ArrowLeft } from '@icons';
 import { useNavs } from '@hooks';
-import { Pixelate, responsiveHeight, responsiveWidth } from '@utils';
+import { Pixelate, responsiveFontSize, responsiveHeight } from '@utils';
 import { useTheme } from '@themes';
 import { useRoute } from '@react-navigation/native';
-import React, { useRef, useState, useEffect } from 'react';
+import { useRef, useState } from 'react';
+import LinearGradient from 'react-native-linear-gradient';
+import Svg, {
+  Defs,
+  LinearGradient as SvgLinearGradient,
+  Stop,
+  Text as SvgText,
+} from 'react-native-svg';
 
 export const VerifyOtp = () => {
-  const styles = useAuthStyles();
+  const styles = VerifyOtpStyles();
 
   const { theme } = useTheme();
 
   const route = useRoute();
-  // const { email } = route.params as { email: string };
-  const email =
-    (route.params as { email?: string })?.email ?? 'shivam@gmail.com';
 
-  const [otp, setOtp] = useState(['', '', '', '', '', '']);
+  const { phone } = (route.params ?? {}) as { phone?: string };
+
+  const [states, setStates] = useState({
+    otp: ['', '', '', '', '', ''],
+  });
   const inputRefs = useRef<TextInput[]>([]);
 
   const handleChange = (val: string, index: number) => {
-    const newOtp = [...otp];
+    const newOtp = [...states.otp];
     newOtp[index] = val;
-    setOtp(newOtp);
+    setStates({ ...states, otp: newOtp });
 
     if (val && index < 5) {
       inputRefs.current[index + 1].focus();
@@ -32,33 +46,13 @@ export const VerifyOtp = () => {
   };
 
   const handleKeyPress = (e: any, index: number) => {
-    if (e.nativeEvent.key === 'Backspace' && otp[index] === '' && index > 0) {
+    if (
+      e.nativeEvent.key === 'Backspace' &&
+      states.otp[index] === '' &&
+      index > 0
+    ) {
       inputRefs.current[index - 1].focus();
     }
-  };
-
-  const [secondsLeft, setSecondsLeft] = useState(120);
-
-  useEffect(() => {
-    if (secondsLeft === 0) return;
-
-    const timer = setInterval(() => {
-      setSecondsLeft(prevTime => prevTime - 1);
-    }, 1000);
-
-    return () => clearInterval(timer);
-  }, [secondsLeft]);
-
-  const formatTime = (secs: number): string => {
-    const minutes = Math.floor(secs / 60);
-    const seconds = secs % 60;
-    return `${minutes < 10 ? '0' : ''}${minutes}:${
-      seconds < 10 ? '0' : ''
-    }${seconds}`;
-  };
-
-  const handleResend = () => {
-    setSecondsLeft(120);
   };
 
   return (
@@ -66,77 +60,95 @@ export const VerifyOtp = () => {
       <View style={styles.headerContainer}>
         <Pressable
           onPress={() => {
-            useNavs.navigate('SignUp');
+            useNavs.navigate('Login');
+            console.log(phone);
           }}
           style={styles.backButton}>
           <ArrowLeft width={20} height={20} />
         </Pressable>
-        <CommonText content={'Verify Otp'} lineHeight={20} size={20} />
+
+        <Svg pointerEvents="none" height={responsiveHeight(5)} width="100%">
+          <Defs>
+            <SvgLinearGradient id="grad" x1="0" y1="0" x2="100%" y2="0">
+              <Stop
+                offset="0"
+                stopColor={theme.colors.gradient1}
+                stopOpacity="1"
+              />
+              <Stop
+                offset="1"
+                stopColor={theme.colors.gradient2}
+                stopOpacity="1"
+              />
+            </SvgLinearGradient>
+          </Defs>
+          <SvgText
+            fill="url(#grad)"
+            fontSize={Pixelate.fontPixel(30)}
+            fontWeight="bold"
+            x="50%"
+            y="50%"
+            textAnchor="middle"
+            alignmentBaseline="middle">
+            ZipShop
+          </SvgText>
+        </Svg>
       </View>
+
+      <GradientProgressBar progress={0.5} />
       <CommonText
-        content={'6 - Digit Code'}
+        content={'We just texted you\nwhat’s the code'}
         moreStyle={styles.heading}
-        lineHeight={responsiveHeight(5)}
-      />
-      <CommonText
-        content={`A code has been sent to \n ${email}`}
-        lineHeight={responsiveHeight(3)}
-        moreStyle={styles.text}
+        lineHeight={responsiveHeight(4)}
       />
 
       <View style={styles.otpInputContainer}>
-        {otp.map((digit, index) => (
-          <TextInput
+        {states.otp.map((digit, index) => (
+          <LinearGradient
             key={index}
-            ref={ref => {
-              if (ref) inputRefs.current[index] = ref;
-            }}
-            value={digit}
-            onChangeText={val => handleChange(val, index)}
-            onKeyPress={e => handleKeyPress(e, index)}
-            maxLength={1}
-            style={styles.otpInput}
-            keyboardType="number-pad"
-          />
+            colors={
+              digit
+                ? [theme.colors.gradient1, theme.colors.gradient2]
+                : [theme.colors.optinput, theme.colors.optinput]
+            }
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 0 }}
+            style={styles.gradientBox}>
+            <TextInput
+              ref={ref => {
+                if (ref) inputRefs.current[index] = ref;
+              }}
+              value={digit}
+              onChangeText={val => handleChange(val, index)}
+              onKeyPress={e => handleKeyPress(e, index)}
+              maxLength={1}
+              style={styles.otpInput}
+              keyboardType="number-pad"
+            />
+          </LinearGradient>
         ))}
       </View>
 
-      <View style={styles.otpTimerContainer}>
-        <View>
-          {secondsLeft > 0 ? (
-            <CommonText content={`Resent code in ${formatTime(secondsLeft)}`} />
-          ) : (
-            <CommonText content={`Resent code in ${formatTime(secondsLeft)}`} />
-          )}
-        </View>
-
-        <Pressable
-          onPress={handleResend}
-          disabled={secondsLeft > 0}
-          style={{ opacity: secondsLeft > 0 ? 0.4 : 1 }}>
-          <CommonText
-            content={'Resent'}
-            lineHeight={responsiveHeight(2)}
-            moreStyle={styles.linkText}
-          />
-        </Pressable>
-      </View>
+      <Text style={styles.text}>
+        We have sent the code <Text style={styles.boldPhone}>+91 {phone}</Text>
+      </Text>
 
       <CommonButton
-        label={'Verify'}
-        width={responsiveWidth(85)}
-        height={responsiveHeight(6)}
-        textSize={Pixelate.fontPixel(17)}
+        label={'Verify Code'}
+        height={54}
         textColor={theme.colors.primary}
+        textSize={responsiveFontSize(2.1)}
         onPress={() => {
-          useNavs.navigate('CreatePassword');
+          useNavs.navigate('CreateAccount');
         }}
         moreButtonStyle={[
           styles.button,
-          { opacity: otp.every(digit => digit !== '') ? 1 : 0.5 },
+          { opacity: states.otp.every(digit => digit !== '') ? 1 : 0.5 },
         ]}
-        disabled={!otp.every(digit => digit !== '')}
+        disabled={!states.otp.every(digit => digit !== '')}
       />
+
+      <AppBottom />
     </CommonBox>
   );
 };

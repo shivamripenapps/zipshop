@@ -1,0 +1,391 @@
+import { Platform, StyleSheet } from 'react-native';
+import { useTheme } from '@themes';
+import {
+  responsiveHeight,
+  responsiveWidth,
+  SCREEN_WIDTH,
+  SCREEN_HEIGHT,
+  responsiveFontSize,
+  Pixelate,
+} from '@utils';
+
+<<<<<<<< HEAD:src/screens/app/home/Home_styles.ts
+export const useAppStyles = () => {
+========
+import type { FontTypes } from '@fonts';
+
+export const ProductDetailsStyles = () => {
+>>>>>>>> 1ba50e834987f0c738f2ff3d25ad830dde91ace1:src/screens/app/product-details/style.ts
+  const { theme } = useTheme();
+
+  return StyleSheet.create({
+    main: {
+      flex: 1,
+    },
+
+    order_card: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      width: responsiveWidth(90.5),
+      height: responsiveHeight(9),
+      borderRadius: 16,
+      borderWidth: 1,
+      borderColor: theme.colors.gradient2,
+      paddingHorizontal: 15,
+      backgroundColor: theme.colors.primary,
+    },
+
+    headerContainer: {
+      width: '100%',
+      backgroundColor: theme.colors.tertiary,
+      height: responsiveHeight(48),
+      borderBottomLeftRadius: responsiveHeight(18),
+      borderBottomRightRadius: responsiveHeight(18),
+    },
+    header: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      width: SCREEN_WIDTH,
+      paddingHorizontal: responsiveWidth(5),
+    },
+
+    //search bar
+
+    search: {
+      borderRadius: 12,
+      width: SCREEN_WIDTH / 1.1,
+      marginBottom: responsiveHeight(1),
+      paddingHorizontal: responsiveWidth(3),
+    },
+
+    //box styles
+
+    box: {
+      width: responsiveWidth(90),
+      height: responsiveHeight(16),
+      backgroundColor: '#ccc',
+      marginHorizontal: 20,
+      marginVertical: 10,
+      justifyContent: 'center',
+      alignItems: 'center',
+      borderRadius: 20,
+      overflow: 'hidden',
+    },
+
+    // banner card styles
+
+    ban_card_text: {
+      fontSize: 10,
+    },
+
+    bannerImageContainer: {
+      width: responsiveWidth(65),
+      height: responsiveHeight(20),
+      backgroundColor: theme.colors.borderColor1,
+    },
+
+    text_ban_card: {
+      // bottom : responsiveHeight(),
+      marginRight: responsiveWidth(1),
+      position: 'absolute',
+      fontWeight: 'bold',
+      fontSize: 16,
+      color: theme.colors.primary,
+    },
+
+    subtext_ban_card: {
+      top: responsiveHeight(4),
+      marginRight: responsiveWidth(1),
+      position: 'absolute',
+      fontWeight: 'bold',
+      fontSize: 10,
+      color: theme.colors.primary,
+    },
+
+    subtext2_ban_card: {
+      top: responsiveHeight(6),
+      marginRight: responsiveWidth(1),
+      position: 'absolute',
+      fontWeight: 'bold',
+      fontSize: 10,
+      color: theme.colors.primary,
+    },
+
+    ban_card_box: {
+      position: 'absolute',
+      top: responsiveHeight(3),
+      bottom: 5,
+      // borderColor: 'red',
+      // borderWidth: 3,
+      // alignContent : 'flex-end',
+      alignSelf: 'center',
+      width: responsiveWidth(50),
+      height: responsiveHeight(13),
+      marginBottom: responsiveHeight(3),
+    },
+
+    ban_card_discount: {
+      position: 'absolute',
+      top: 80,
+      // bottom: 5,
+      // left: 5,
+      backgroundColor: theme.colors.primary, // red-ish
+      // backgroundColor: 'red',
+      paddingHorizontal: 6,
+      paddingVertical: 2,
+      borderRadius: 25,
+    },
+
+    //most loved heading
+
+    most_loved: {
+      fontWeight: 'bold',
+      fontSize: 16,
+      marginLeft: 20,
+      marginBottom: 20,
+    },
+
+    // product card styles
+
+    productImage: {
+      alignSelf: 'center',
+      marginTop: responsiveHeight(5),
+    },
+    productDetailsContainer: {
+      width: responsiveWidth(90),
+    },
+
+    productWeightContainer: {
+      width: responsiveWidth(25),
+      height: responsiveHeight(4),
+      marginTop: responsiveHeight(2),
+      alignSelf: 'flex-start',
+    },
+    productWeight: {
+      backgroundColor: theme.colors.weight,
+      paddingVertical: 1,
+      padding: responsiveWidth(2),
+      alignSelf: 'flex-start',
+    },
+    productName: {
+      // backgroundColor: 'skyblue',
+      fontWeight: 'bold',
+    },
+
+    pcPriceSection: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      // marginTop: responsiveHeight(1.5),
+      padding: responsiveWidth(0.5),
+    },
+
+    pcPrice: {
+      padding: responsiveWidth(1),
+    },
+    pcStrikePrice: {
+      textDecorationLine: 'line-through',
+    },
+    boderline: {
+      marginTop: responsiveHeight(1.5),
+      borderBottomWidth: 1,
+      borderBottomColor: theme.colors.borderColor1,
+    },
+    productDescription: {
+      marginTop: responsiveHeight(1.5),
+      color: theme.colors.productDescription,
+    },
+    readMore: {
+      color: theme.colors.gradient1,
+      fontWeight: '600',
+      marginTop: 4,
+    },
+
+    similarProductsHeading: {
+      marginTop: responsiveHeight(1.5),
+      marginBottom: responsiveHeight(1.5),
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      width: responsiveWidth(90),
+    },
+
+    pcContainer: {
+      borderRadius: responsiveWidth(4),
+      borderWidth: 1,
+      borderColor: theme.colors.borderColor1,
+      backgroundColor: theme.colors.primary,
+      overflow: 'hidden',
+      marginLeft: responsiveWidth(3),
+    },
+
+    pcImageContainer: {
+      width: responsiveWidth(35),
+      height: responsiveHeight(15),
+      backgroundColor: theme.colors.borderColor1,
+      paddingVertical: responsiveWidth(2),
+    },
+
+    // pcImageOverlay: {
+    //   position: 'absolute',
+    //   right: 1,
+    //   width: responsiveWidth(10),
+    //   height: responsiveWidth(10),
+    //   justifyContent: 'center',
+    //   alignItems: 'center',
+    //   backgroundColor: theme.colors.wishlist,
+    //   borderRadius: responsiveWidth(5),
+    // },
+
+    pcImageadditem: {
+      position: 'absolute',
+      bottom: 5,
+      right: 8,
+      backgroundColor: theme.colors.gradient1,
+      width: responsiveWidth(6),
+      height: responsiveWidth(6),
+      borderRadius: responsiveWidth(3),
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+
+    pcImageOverlay: {
+      position: 'absolute',
+      top: 10,
+      right: 10,
+      width: 32,
+      height: 32,
+      borderRadius: 16, // makes it a perfect circle
+      backgroundColor: theme.colors.wishlist, // or use your theme color
+      justifyContent: 'center',
+      alignItems: 'center',
+      // zIndex: 10,
+    },
+    heartBackground: {},
+
+    pcHeart: {
+      width: '100%',
+      height: '100%',
+      resizeMode: 'cover',
+      color: theme.colors.primary,
+      position: 'absolute',
+    },
+
+    // heartBackground: {
+    //   width: 30,
+    //   height: 30,
+    //   borderRadius: 15,
+    //   // backgroundColor: 'yellow',
+    //   justifyContent: 'center',
+    //   alignItems: 'center',
+    // },
+
+    pcWeightContainer: {
+      width: responsiveWidth(25),
+      height: responsiveHeight(4),
+
+      justifyContent: 'center',
+      // alignItems: 'flex-start',
+      // marginTop: 6,
+      padding: responsiveWidth(2),
+    },
+    pcTextContainer: {
+      width: responsiveWidth(25),
+      height: responsiveHeight(4),
+      // backgroundColor: 'green',
+      marginTop: responsiveHeight(1),
+    },
+
+    pcWeightItem: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      width: responsiveWidth(25),
+      height: responsiveHeight(5),
+      // backgroundColor: theme.colors.primary,
+    },
+
+    pcDiscountBadge: {
+      position: 'absolute',
+      bottom: 5,
+      left: 5,
+      backgroundColor: theme.colors.gradient1, // red-ish
+      paddingHorizontal: 6,
+      paddingVertical: 2,
+      borderRadius: 25,
+    },
+
+    pcWeight: {
+      backgroundColor: theme.colors.weight,
+      paddingVertical: 1,
+      marginRight: responsiveWidth(10),
+      // padding: responsiveWidth(3),
+      // alignSelf: 'center',
+      textAlign: 'center',
+    },
+
+    pcName: {
+      paddingLeft: responsiveWidth(1.7),
+      width: responsiveWidth(25),
+      fontSize: responsiveFontSize(1.7),
+    },
+
+    bottomContainer: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: theme.colors.primary,
+      shadowColor: '#000000',
+      shadowOffset: {
+        width: 0,
+        height: -2,
+      },
+      shadowOpacity: 0.05,
+      shadowRadius: 16,
+      elevation: 8,
+    },
+
+    bottomButtonsContainer: {
+      marginBottom: 24,
+      paddingTop: 20,
+      flexDirection: 'row',
+      alignItems: 'center',
+      width: responsiveWidth(90),
+    },
+
+    viewCartBtn: {
+      borderWidth: 1,
+      borderColor: theme.colors.error,
+      borderRadius: 12,
+      paddingVertical: responsiveHeight(1.8),
+      paddingHorizontal: responsiveWidth(5),
+      marginHorizontal: responsiveWidth(2),
+      width: responsiveWidth(37),
+      alignItems: 'center',
+    },
+    viewCartText: {
+      color: theme.colors.black,
+      fontSize: responsiveFontSize(2),
+    },
+    qtyContainer: {
+      flexDirection: 'row',
+      backgroundColor: theme.colors.error,
+      borderRadius: 12,
+      paddingHorizontal: responsiveWidth(3),
+      paddingVertical: responsiveHeight(1.6),
+      width: responsiveWidth(37),
+      alignItems: 'center',
+      justifyContent: 'space-between',
+    },
+    qtyControl: {
+      color: theme.colors.primary,
+      fontSize: responsiveFontSize(2.5),
+      fontWeight: '700',
+      marginHorizontal: responsiveWidth(2),
+    },
+    qtyText: {
+      color: theme.colors.primary,
+      fontSize: responsiveFontSize(2),
+      fontWeight: '600',
+    },
+  });
+};

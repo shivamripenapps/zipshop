@@ -39,7 +39,7 @@ import Additem from './list/additem.svg';
 import Wishlist from './list/wishlist.svg';
 import HeartCart from './list/heart_cart.svg';
 import Heart_focused from './list/heart_focused.svg';
-import Phone from './list/phone.svg';
+// import Phone from './list/phone.svg';
 import Email from './list/email.svg';
 import Refer from './list/refer.svg';
 import Product from './list/product.svg';
@@ -63,6 +63,11 @@ import Verify_user from './list/verify_user.svg';
 import Logout from './list/logout.svg';
 import DeliveryIcon from './list/delivery_icon.svg';
 import Upload_file from './list/upload_file.svg';
+import Phone from './list/phone.svg';
+import User from './list/user.svg';
+import ReferralCode from './list/referral_code.svg';
+import Verified from './list/verified.svg';
+import AllowLocation from './list/allow_location.svg';
 
 export {
   IconTypes,
@@ -105,7 +110,7 @@ export {
   ShareIcon,
   HeartCart,
   Heart_focused,
-  Phone,
+  // Phone,
   Email,
   Refer,
   Product,
@@ -129,4 +134,9 @@ export {
   Logout,
   DeliveryIcon,
   Upload_file,
+  Phone,
+  User,
+  ReferralCode,
+  Verified,
+  AllowLocation,
 };

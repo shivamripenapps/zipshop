@@ -29,7 +29,6 @@ export type IconTypes =
   | 'delete'
   | 'booking'
   | 'location'
-  // | 'arrowRight'
   | 'privacy'
   | 'terms'
   | 'help'
@@ -39,7 +38,6 @@ export type IconTypes =
   | 'share_icon'
   | 'additem'
   | 'heart_cart'
-  | 'wishlist'
   | 'heart_focused'
   | 'phone'
   | 'email'
@@ -64,4 +62,10 @@ export type IconTypes =
   | 'delivery_icon'
   | 'verify_user'
   | 'logout'
-  | 'upload_file';
+  | 'upload_file'
+  
+  | 'wishlist'
+  | 'user'
+  | 'referral_code'
+  | 'verified'
+  | 'allow_location';

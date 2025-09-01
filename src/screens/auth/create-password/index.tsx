@@ -6,10 +6,11 @@ import { ArrowLeft } from '@icons';
 import { View, Pressable } from 'react-native';
 import { useNavs } from '@hooks';
 import { responsiveHeight, responsiveWidth, Pixelate } from '@utils';
+import { CreatePasswordStyles } from './style';
 
 export const CreatePassword = () => {
   const { theme } = useTheme();
-  const styles = useAuthStyles();
+  const styles = CreatePasswordStyles();
   const [states, setStates] = React.useState({
     new_password: '',
     confirm_password: '',
@@ -71,7 +72,7 @@ export const CreatePassword = () => {
       />
 
       <CommonInput
-        placeholder="NewPassword"
+        placeholder="ConfirmNewPassword"
         placeholderTextColor={theme.colors.subheading}
         value={states.confirm_password}
         onChangeText={(val: string) =>

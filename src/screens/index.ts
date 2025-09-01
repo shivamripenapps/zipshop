@@ -1,5 +1,5 @@
 import { Splash } from './splash';
-import { Login } from './auth/login/login';
+import { Login } from './auth/login';
 import { Forget } from './auth/forget/forget';
 import { Reset } from './auth/reset/reset';
 import { SignUp } from './auth/signup';
@@ -13,6 +13,9 @@ import { Favourite } from './app/favourites/favourites';
 import { MyCart } from './app/mycart/MyCart';
 import { Profile } from './app/profile/profile';
 import { MyProfile } from './app/my-profile/MyProfile';
+import { ProductDetails } from './app/product-details';
+import { TermsAndCondition } from './auth/terms&condition';
+import { PrivacyPolicy } from './auth/privacy-policy';
 
 export {
   Splash,
@@ -30,4 +33,7 @@ export {
   CreateAccount,
   AddAddress,
   MyProfile,
+  ProductDetails,
+  TermsAndCondition,
+  PrivacyPolicy,
 };

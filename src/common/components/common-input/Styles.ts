@@ -1,6 +1,11 @@
 import { useTheme } from '@themes';
 import { StyleSheet } from 'react-native';
-import { responsiveHeight, Pixelate } from '@utils';
+import {
+  responsiveHeight,
+  Pixelate,
+  SCREEN_WIDTH,
+  responsiveWidth,
+} from '@utils';
 
 export const useInpuptStyles = () => {
   const { theme } = useTheme();
@@ -10,21 +15,24 @@ export const useInpuptStyles = () => {
     container: {
       flexDirection: 'row',
       alignItems: 'center',
-      justifyContent: 'space-between',
-      borderWidth: 1,
-      borderRadius: 8,
-      borderColor: colors.black,
-      height: Pixelate.heightNormalizer(45),
-      width: '90%',
+      justifyContent: 'center',
+      //borderWidth: 1,
+      borderRadius: Pixelate.widthNormalizer(8),
+      //borderColor: colors.black,
+      width: SCREEN_WIDTH / 1.12,
+      height: Pixelate.heightNormalizer(58),
       alignSelf: 'center',
       overflow: 'hidden',
       backgroundColor: colors.transparent0,
     },
     leftContainer: {
-      flex: 1,
+      width: SCREEN_WIDTH / 1.128,
+      height: Pixelate.heightNormalizer(56),
+      borderRadius: Pixelate.heightNormalizer(7),
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'flex-start',
+      backgroundColor: colors.primary,
     },
     textInputContainer: {
       flex: 1,
@@ -57,8 +65,9 @@ export const useInpuptStyles = () => {
     leftIconContainer: {
       marginHorizontal: 10,
     },
-
-
+    rightIconContainer: {
+      marginRight: responsiveWidth(7),
+    },
 
     // CommonOtpInput.tsx
     otpContainer1: {

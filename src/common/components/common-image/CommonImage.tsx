@@ -49,7 +49,7 @@ import EmailIconSvg from '../../../assets/icons/list/emailicon.svg';
 import ShareSvg from '../../../assets/icons/list/share_icon.svg';
 import HeartCartSvg from '../../../assets/icons/list/heart_cart.svg';
 import Heart_focusedSvg from '../../../assets/icons/list/heart_focused.svg';
-import PhoneSvg from '../../../assets/icons/list/phone.svg';
+// import PhoneSvg from '../../../assets/icons/list/phone.svg';
 import EmailSvg from '../../../assets/icons/list/email.svg';
 import ReferSvg from '../../../assets/icons/list/refer.svg';
 import ProductSvg from '../../../assets/icons/list/product.svg';
@@ -72,6 +72,11 @@ import Verify_userSvg from '../../../assets/icons/list/verify_user.svg';
 import LogoutSvg from '../../../assets/icons/list/logout.svg';
 import DeliveryIconSvg from '../../../assets/icons/list/delivery_icon.svg';
 import Upload_fileSvg from '../../../assets/icons/list/upload_file.svg';
+import PhoneSvg from '../../../assets/icons/list/phone.svg';
+import UserSvg from '../../../assets/icons/list/user.svg';
+import ReferralCodeSvg from '../../../assets/icons/list/referral_code.svg';
+import VerifiedSvg from '../../../assets/icons/list/verified.svg';
+import AllowLocationSvg from '../../../assets/icons/list/allow_location.svg';
 
 type SvgProps = SvgNativeProps & {
   width?: string | number;
@@ -134,7 +139,7 @@ const HeartCart: React.FC<SvgProps> = props => <HeartCartSvg {...props} />;
 const Heart_focused: React.FC<SvgProps> = props => (
   <Heart_focusedSvg {...props} />
 );
-const Phone: React.FC<SvgProps> = props => <PhoneSvg {...props} />;
+// const Phone: React.FC<SvgProps> = props => <PhoneSvg {...props} />;
 const Email: React.FC<SvgProps> = props => <EmailSvg {...props} />;
 const Refer: React.FC<SvgProps> = props => <ReferSvg {...props} />;
 const Product: React.FC<SvgProps> = props => <ProductSvg {...props} />;
@@ -171,6 +176,15 @@ const DeliveryIcon: React.FC<SvgProps> = props => (
   <DeliveryIconSvg {...props} />
 );
 const Upload_file: React.FC<SvgProps> = props => <Upload_fileSvg {...props} />;
+const Phone: React.FC<SvgProps> = props => <PhoneSvg {...props} />;
+const User: React.FC<SvgProps> = props => <UserSvg {...props} />;
+const ReferralCode: React.FC<SvgProps> = props => (
+  <ReferralCodeSvg {...props} />
+);
+const Verified: React.FC<SvgProps> = props => <VerifiedSvg {...props} />;
+const AllowLocation: React.FC<SvgProps> = props => (
+  <AllowLocationSvg {...props} />
+);
 
 const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   arrow_left: ArrowLeft,
@@ -237,6 +251,11 @@ const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   logout: Logout,
   delivery_icon: DeliveryIcon,
   upload_file: Upload_file,
+  // phone: Phone,
+  user: User,
+  referral_code: ReferralCode,
+  verified: Verified,
+  allow_location: AllowLocation,
 };
 
 type Props = {
