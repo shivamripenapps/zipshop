@@ -67,6 +67,11 @@ import Product_focusedSvg from '../../../assets/icons/list/product_focused.svg';
 import Home_focusedSvg from '../../../assets/icons/list/home_focused.svg';
 import Home_unfocusedSvg from '../../../assets/icons/list/home_unfocused.svg';
 import Edit_squareSvg from '../../../assets/icons/list/edit_square.svg';
+import Delete_whiteSvg from '../../../assets/icons/list/delete_white.svg';
+import Verify_userSvg from '../../../assets/icons/list/verify_user.svg';
+import LogoutSvg from '../../../assets/icons/list/logout.svg';
+import DeliveryIconSvg from '../../../assets/icons/list/delivery_icon.svg';
+import Upload_fileSvg from '../../../assets/icons/list/upload_file.svg';
 
 type SvgProps = SvgNativeProps & {
   width?: string | number;
@@ -157,12 +162,20 @@ const Product_focused: React.FC<SvgProps> = props => (
   <Product_focusedSvg {...props} />
 );
 const Edit_square: React.FC<SvgProps> = props => <Edit_squareSvg {...props} />;
+const Delete_white: React.FC<SvgProps> = props => (
+  <Delete_whiteSvg {...props} />
+);
+const Verify_user: React.FC<SvgProps> = props => <Verify_userSvg {...props} />;
+const Logout: React.FC<SvgProps> = props => <LogoutSvg {...props} />;
+const DeliveryIcon: React.FC<SvgProps> = props => (
+  <DeliveryIconSvg {...props} />
+);
+const Upload_file: React.FC<SvgProps> = props => <Upload_fileSvg {...props} />;
 
 const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   arrow_left: ArrowLeft,
   arrow_right: Arrow_right,
   arrowRight: Arrow_right,
-
   close: Close,
   download: Download,
   error_network: ErrorNetwork,
@@ -219,6 +232,11 @@ const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   home_unfocused: Home_unfocused,
   product_focused: Product_focused,
   edit_square: Edit_square,
+  delete_white: Delete_white,
+  verify_user: Verify_user,
+  logout: Logout,
+  delivery_icon: DeliveryIcon,
+  upload_file: Upload_file,
 };
 
 type Props = {

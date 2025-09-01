@@ -12,6 +12,7 @@ import { Categories } from './app/categories/categories';
 import { Favourite } from './app/favourites/favourites';
 import { MyCart } from './app/mycart/MyCart';
 import { Profile } from './app/profile/profile';
+import { MyProfile } from './app/my-profile/MyProfile';
 
 export {
   Splash,
@@ -28,4 +29,5 @@ export {
   CreatePassword,
   CreateAccount,
   AddAddress,
+  MyProfile,
 };

@@ -16,15 +16,16 @@ export const useProfileStyles = () => {
       flexDirection: 'row',
       width: '100%',
       gap: 10,
+      // backgroundColor: 'green',
     },
 
     myProfile: {
-      // flexDirection: 'row',
-      // justifyContent: 'space-between',
-      // alignItems: 'center',
+      //   flexDirection: 'row',
+      //   justifyContent: 'space-between',
+      alignItems: 'center',
       top: 30,
       // fontWeight: 'bold',
-      paddingVertical: responsiveHeight(4),
+      // paddingVertical: responsiveHeight(4),
     },
 
     profile_container: {
@@ -107,7 +108,7 @@ export const useProfileStyles = () => {
 
     phoneText: {
       color: theme.colors.email,
-      
+
       // marginTop: 4,
     },
     zip_heading: {
@@ -128,7 +129,7 @@ export const useProfileStyles = () => {
       borderWidth: 1,
       borderColor: theme.colors.profile,
       borderRadius: 12,
-      paddingHorizontal: 25,
+      // paddingHorizontal: 25,
       paddingVertical: 17,
       // marginVertical: responsiveHeight(1.5),
       marginBottom: responsiveHeight(1.5),

@@ -1,8 +1,9 @@
 import React from 'react';
-import { View, Text } from 'react-native';
+import { View } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { createStackNavigator } from '@react-navigation/stack';
 import { UtilsFunc } from '@utils';
-import { Home, Categories, Favourite, MyCart, Profile } from '@screens';
+import { Home, Categories, Favourite, Profile, MyProfile } from '@screens';
 import {
   myProfile,
   Home_unfocused,
@@ -16,6 +17,16 @@ import {
 import { useTheme } from '@themes';
 
 const BottomTab = createBottomTabNavigator();
+
+const Stack = createStackNavigator();
+
+function ProfileStack() {
+  return (
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="ProfileHome" component={Profile} />
+    </Stack.Navigator>
+  );
+}
 
 export const BottomTabNavigator = () => {
   const { theme } = useTheme();
@@ -37,6 +48,7 @@ export const BottomTabNavigator = () => {
             width: 48,
             height: 3,
             backgroundColor: theme.colors.primary,
+            // backgroundColor: 'red',
             borderBottomStartRadius: 5,
             borderBottomEndRadius: 5,
             marginBottom: 9,
@@ -68,7 +80,7 @@ export const BottomTabNavigator = () => {
         tabBarStyle: {
           height: UtilsFunc?.isIos() ? 80 : 75,
           backgroundColor: theme.colors.primary,
-          // backgroundColor:'red',
+          // backgroundColor: 'red',
           borderTopColor: theme.colors.primary,
           borderTopWidth: 0.5,
           shadowColor: theme.colors.borderColor1,
@@ -93,7 +105,6 @@ export const BottomTabNavigator = () => {
         },
         tabBarLabelStyle: {
           fontSize: 12,
-
           marginTop: 10,
         },
         tabBarActiveTintColor: theme.colors.gradient1,
@@ -103,7 +114,7 @@ export const BottomTabNavigator = () => {
       <BottomTab.Screen name="Home" component={Home} />
       <BottomTab.Screen name="Products" component={Categories} />
       <BottomTab.Screen name="Refer & Earn" component={Favourite} />
-      <BottomTab.Screen name="Profile" component={Profile} />
+      <BottomTab.Screen name="Profile" component={ProfileStack} />
     </BottomTab.Navigator>
   );
 };

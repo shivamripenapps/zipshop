@@ -16,7 +16,6 @@ import Emailinput from './list/emailinput.svg';
 import Notify_bell from './list/notify_bell.svg';
 import Search from './list/search.svg';
 import Home_icon from './list/home_icon.svg';
-
 import Cart from './list/cart.svg';
 import myProfile from './list/myprofile.svg';
 import myCategories from './list/mycategories.svg';
@@ -59,6 +58,11 @@ import Home_focused from './list/home_focused.svg';
 import Product_focused from './list/product_focused.svg';
 import Home_unfocused from './list/home_unfocused.svg';
 import Edit_square from './list/edit_square.svg';
+import Delete_white from './list/delete_white.svg';
+import Verify_user from './list/verify_user.svg';
+import Logout from './list/logout.svg';
+import DeliveryIcon from './list/delivery_icon.svg';
+import Upload_file from './list/upload_file.svg';
 
 export {
   IconTypes,
@@ -120,4 +124,9 @@ export {
   Product_focused,
   Home_unfocused,
   Edit_square,
+  Delete_white,
+  Verify_user,
+  Logout,
+  DeliveryIcon,
+  Upload_file,
 };

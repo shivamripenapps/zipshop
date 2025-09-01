@@ -1,8 +1,7 @@
 import * as React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
-import { Login, Forget, Reset, Home } from '@screens';
+import { Home, MyProfile, Profile } from '@screens';
 import { BottomTabNavigator } from '../bottom-stack/BottomNavigator';
-import { AuthStacks } from '../../auth-stack/AuthStacks';
 
 const AppStack = createStackNavigator();
 
@@ -17,6 +16,16 @@ export const AppStacks: React.FC = () => {
       <AppStack.Screen
         name="Home"
         component={Home}
+        options={{ headerShown: false }}
+      />
+      <AppStack.Screen
+        name="MyProfile"
+        component={MyProfile}
+        options={{ headerShown: false }}
+      />
+      <AppStack.Screen
+        name="Profile"
+        component={Profile}
         options={{ headerShown: false }}
       />
     </AppStack.Navigator>

@@ -7,7 +7,7 @@ import { IconTypes } from '@icons';
 //import { useTheme } from '@themes';
 
 type Props = {
-  content: string;
+  content?: string;
   color?: string;
   size?: number;
   lineHeight?: number;

@@ -59,4 +59,9 @@ export type IconTypes =
   | 'home_focused'
   | 'product_focused'
   | 'home_unfocused'
-  | 'edit_square';
+  | 'edit_square'
+  | 'delete_white'
+  | 'delivery_icon'
+  | 'verify_user'
+  | 'logout'
+  | 'upload_file';

@@ -28,13 +28,13 @@ export const useBevStyles = () => {
 
     //BeverageCard.tsx
     beverageCardContainer: {
-      marginHorizontal: 10,
+      marginHorizontal: 7,
       justifyContent: 'center',
       alignItems: 'center',
       overflow: 'hidden',
-      marginBottom: responsiveHeight(2),
-      // backgroundColor: theme.colors.gradient1,
-      borderRadius : 10
+      marginBottom: responsiveHeight(1),
+      borderRadius: 10,
+      marginVertical: responsiveHeight(0.5),
     },
 
     beverageImageBox: {
@@ -45,7 +45,6 @@ export const useBevStyles = () => {
       overflow: 'hidden',
       alignItems: 'center',
       justifyContent: 'center',
-
     },
 
     beverageNameText: {

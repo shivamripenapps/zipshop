@@ -53,5 +53,6 @@ export const lightTheme = {
     productcard: '#F6F6F6',
     logout: '#F2534A14',
     profile: '#EFEFEF',
+    yesbutton: '#ddd',
   },
 };

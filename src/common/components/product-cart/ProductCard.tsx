@@ -42,7 +42,7 @@ export const ProductCard: React.FC<Props> = ({
         sourceType="url"
         source={url}
         width={'100%'}
-        height={'45%'}
+        height={'35%'}
         resizeMode="contain"
         moreStyles={{ backgroundColor: theme.colors.transparent0 }}
       />
@@ -99,11 +99,7 @@ export const ProductCard: React.FC<Props> = ({
             marginTop: 6,
           }}>
           <Pressable style={styles.pcAddButton}>
-            <Svg
-              height={responsiveHeight(2)}
-              width="100%"
-              // style={styles.gradientheading}
-            >
+            <Svg height={responsiveHeight(2)} width="100%">
               <Defs>
                 <SvgLinearGradient id="grad" x1="0" y1="0" x2="100%" y2="0">
                   <Stop

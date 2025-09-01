@@ -1,9 +1,9 @@
 import React from 'react';
-import { View } from 'react-native';
+import { Pressable, TouchableOpacity, View } from 'react-native';
 import { CommonBox, CommonText } from '@components';
 import { useProfileStyles } from '../profile/component/style_profile';
 import { useTheme } from '@themes';
-import { AccInformation } from '../profile/component/acc_information';
+import { AccInformation } from './component/Acc_information';
 import { Phone } from './component/Phone';
 import {
   Address,
@@ -15,19 +15,22 @@ import {
   Myorder,
   Privacy_red,
 } from '@icons';
+import { CommonHeader } from 'src/common/components/common-header/Commonheader';
 import { LinearGradient } from 'react-native-linear-gradient';
 import { responsiveHeight, responsiveWidth } from '@utils';
 import { IconBackground } from 'src/common/components/icon-background/IconBack';
+import { DialogBox } from './component/dialog-box/DialogBox';
+import { useState } from 'react';
 
 export const Profile = () => {
   const styles_profile = useProfileStyles();
   const { theme } = useTheme();
-
+  const [visible, setVisible] = useState(false);
   const menuItems = [
-    { label: 'My Address', icon: Address },
-    { label: 'Contact Us', icon: Contact },
-    { label: 'Terms & Condition', icon: Terms_condn },
-    { label: 'Privacy Policy', icon: Privacy_gradient },
+    { label: 'My Address', icon: 'address' },
+    { label: 'Contact Us', icon: 'contact' },
+    { label: 'Terms & Condition', icon: 'terms_condn' },
+    { label: 'Privacy Policy', icon: 'privacy_gradient' },
   ];
 
   const Profile_item = {
@@ -39,52 +42,37 @@ export const Profile = () => {
 
   return (
     <CommonBox>
-      <LinearGradient
-        colors={[theme.colors.gradient1, theme.colors.gradient2]} // change as per theme
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 0 }}
-        style={styles_profile.header}>
-        <CommonText
-          content="My Profile"
-          size={22}
-          color={theme.colors.primary}
-          moreStyle={styles_profile.myProfile}
-        />
-      </LinearGradient>
+      <CommonHeader title="My Profile" />
 
       <View style={styles_profile.profile_container}>
         <Phone item={Profile_item} />
 
         <View style={styles_profile.order_list}>
-          <View style={styles_profile.list_style}>
-            <IconBackground source={Mylist} />
+          <TouchableOpacity style={styles_profile.list_style}>
+            <IconBackground source={'mylist'} />
             <CommonText
               content="My Order List"
               size={16}
               moreStyle={{ marginTop: 10 }}
             />
-          </View>
-          <View style={styles_profile.list_style}>
-            <IconBackground source={Myorder} />
+          </TouchableOpacity>
+          <TouchableOpacity style={styles_profile.list_style}>
+            <IconBackground source={'myorder'} />
             <CommonText
               content="My Order"
               size={16}
               moreStyle={{ marginTop: 10 }}
             />
-          </View>
+          </TouchableOpacity>
         </View>
 
         {menuItems.map(item => (
           <AccInformation key={item.label} item={item} />
         ))}
 
-        <View
-          style={{
-            flexDirection: 'row',
-            alignItems: 'center',
-            gap: 10,
-            marginVertical: responsiveHeight(1),
-          }}>
+        <Pressable
+          style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}
+          onPress={() => setVisible(true)}>
           <LinearGradient
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 0 }}
@@ -104,7 +92,15 @@ export const Profile = () => {
             size={16}
             color={theme.colors.discountedPrice}
           />
-        </View>
+        </Pressable>
+        <DialogBox
+          visible={visible}
+          setVisible={setVisible}
+          onConfirm={() => {
+            setVisible(false);
+            console.log('User logged out ✅');
+          }}
+        />
       </View>
     </CommonBox>
   );

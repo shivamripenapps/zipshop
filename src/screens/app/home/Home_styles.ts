@@ -17,6 +17,18 @@ export const useAppStyles = () => {
       flex: 1,
     },
 
+    order_card: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      width: responsiveWidth(90.5),
+      height: responsiveHeight(9),
+      borderRadius: 16,
+      borderWidth: 1,
+      borderColor: theme.colors.gradient2,
+      paddingHorizontal: 15,
+      backgroundColor: theme.colors.primary,
+    },
+
     headerContainer: {
       width: '100%',
       backgroundColor: theme.colors.tertiary,
@@ -35,7 +47,6 @@ export const useAppStyles = () => {
     //search bar
 
     search: {
-      marginTop: responsiveHeight(2),
       borderRadius: 12,
       width: SCREEN_WIDTH / 1.1,
       marginBottom: responsiveHeight(1),
@@ -49,6 +60,7 @@ export const useAppStyles = () => {
       height: responsiveHeight(16),
       backgroundColor: '#ccc',
       marginHorizontal: 20,
+      marginVertical: 10,
       justifyContent: 'center',
       alignItems: 'center',
       borderRadius: 20,

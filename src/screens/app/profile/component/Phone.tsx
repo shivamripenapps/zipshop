@@ -1,9 +1,10 @@
 import React from 'react';
-import { TouchableOpacity, Pressable, View, Image } from 'react-native';
+import { Pressable, View, Image } from 'react-native';
 import { CommonText } from '@components';
 import { useProfileStyles } from './style_profile';
 import { responsiveHeight, responsiveWidth } from '@utils';
 import { Edit_square } from '@icons';
+import { useNavs } from '@hooks';
 
 type Props = {
   item: {
@@ -36,23 +37,23 @@ export const Phone: React.FC<Props> = ({ item }) => {
               content2={item.phone}
               size={14}
               moreStyle={styles.phoneText}
-              // content={item.phone.toString()}
             />
           </View>
         </View>
-        <Pressable>
-          <View
-            style={{
-              width: responsiveWidth(8.5),
-              height: responsiveWidth(8.5),
-              borderRadius: responsiveWidth(5),
-              backgroundColor: 'red',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}>
+        {/* <Pressable> */}
+        <View
+          style={{
+            width: responsiveWidth(8.5),
+            height: responsiveWidth(8.5),
+            borderRadius: responsiveWidth(5),
+            backgroundColor: 'red',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}>
+          <Pressable onPress={() => useNavs.navigate('MyProfile')}>
             <Edit_square color="red" height={17} width={17} />
-          </View>
-        </Pressable>
+          </Pressable>
+        </View>
       </View>
     </View>
   );
