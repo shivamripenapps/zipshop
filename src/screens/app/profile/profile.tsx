@@ -1,6 +1,6 @@
 import React from 'react';
 import { Pressable, TouchableOpacity, View } from 'react-native';
-import { CommonBox, CommonText } from '@components';
+import { CommonBox, CommonText, CommonImage } from '@components';
 import { useProfileStyles } from '../profile/component/style_profile';
 import { useTheme } from '@themes';
 import { AccInformation } from './component/Acc_information';
@@ -85,7 +85,13 @@ export const Profile = () => {
               alignItems: 'center',
               justifyContent: 'center',
             }}>
-            <Privacy_red width={20} height={20} />
+            {/* <Privacy_red width={20} height={20} /> */}
+            <CommonImage
+              sourceType="localSvg"
+              svgSource="privacy_red"
+              width={20}
+              height={20}
+            />
           </LinearGradient>
           <CommonText
             content="Logout"

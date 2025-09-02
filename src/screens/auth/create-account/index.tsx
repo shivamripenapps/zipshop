@@ -7,24 +7,11 @@ import { View, Pressable } from 'react-native';
 import { useNavs } from '@hooks';
 import { Pixelate, responsiveHeight, responsiveWidth } from '@utils';
 import { countryCodes } from '../CountryCode';
-import {
-  AppBottom,
-  CommonBox,
-  CommonButton,
-  CommonInput,
-  CommonText,
-  GradientProgressBar,
-} from '@components';
+import { AppBottom, GradientProgressBar } from '@components';
 
 import { useCreateAccountStyles } from './style';
-import { useTheme } from '@themes';
-import {
-  responsiveHeight,
-  Pixelate,
-  responsiveFontSize,
-  validatePhone,
-  validateEmail,
-} from '@utils';
+
+import { responsiveFontSize, validatePhone, validateEmail } from '@utils';
 
 import Svg, {
   Defs,
@@ -32,10 +19,10 @@ import Svg, {
   Stop,
   Text as SvgText,
 } from 'react-native-svg';
-import { Pressable, Text, View } from 'react-native';
 import { useState } from 'react';
-import { useNavs } from '@hooks';
-import { ArrowLeft, ReferralCode } from '@icons';
+
+import { ReferralCode } from '@icons';
+import { useRoute } from '@react-navigation/native';
 
 export const CreateAccount = () => {
   const styles = useCreateAccountStyles();
@@ -48,12 +35,16 @@ export const CreateAccount = () => {
 
   const isEmailValid = validateEmail(states.email) && states.name.length > 0;
 
+  const route = useRoute();
+
+  const { phone } = (route.params ?? {}) as { phone?: string };
+
   return (
     <CommonBox moreStyles={styles.main}>
       <View style={styles.headerContainer}>
         <Pressable
           onPress={() => {
-            useNavs.navigate('VerifyOtp');
+            useNavs.goback();
           }}
           style={styles.backButton}>
           <ArrowLeft width={20} height={20} />
@@ -134,7 +125,7 @@ export const CreateAccount = () => {
         leftIconWidth={7}
       />
       <CommonInput
-        value={'8595820357'}
+        value={phone}
         editable={false}
         moreContainerStyle={styles.input}
         inputStyle={styles.inputTitle}

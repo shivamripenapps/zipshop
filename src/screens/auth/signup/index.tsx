@@ -2,11 +2,7 @@ import { CommonButton, CommonInput, CommonText, CommonBox } from '@components';
 import { View, Text, TouchableOpacity } from 'react-native';
 import React, { useState } from 'react';
 
-<<<<<<< HEAD
-import { useAuthStyles } from '../Auth_Styles';
-=======
 import { SignUpStyles } from './style';
->>>>>>> 1ba50e834987f0c738f2ff3d25ad830dde91ace1
 import { useTheme } from '@themes';
 import {
   responsiveFontSize,
@@ -47,11 +43,11 @@ export const SignUp = () => {
   const [showModal, setShowModal] = useState(true);
   return (
     <CommonBox moreStyles={styles.main}>
-      <LocationPermissionModal
+      {/* <LocationPermissionModal
         visible={showModal}
         onGranted={coords => console.log('Location:', coords)}
         onDismiss={() => setShowModal(false)}
-      />
+      /> */}
       <Svg
         height={responsiveHeight(5)}
         width="100%"

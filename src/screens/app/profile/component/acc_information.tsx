@@ -2,7 +2,7 @@ import React from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import { CommonText } from '@components';
 import { useProfileStyles } from './style_profile';
-import { Acc_arrow } from '@icons';
+import { CommonImage } from '@components';
 import { IconBackground } from 'src/common/components/icon-background/IconBack';
 
 type Props = {
@@ -25,7 +25,13 @@ export const AccInformation: React.FC<Props> = ({ item }) => {
             moreStyle={styles.labelText}
           />
         </View>
-        <Acc_arrow width={24} height={24} />
+        {/* <Acc_arrow width={24} height={24} /> */}
+        <CommonImage
+          sourceType="localSvg"
+          svgSource="acc_arrow"
+          width={24}
+          height={24}
+        />
       </View>
       <View style={styles.divider} />
     </TouchableOpacity>

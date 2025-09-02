@@ -4,7 +4,6 @@ export const usePrivacyPolicyStyles = () => {
   return {
     main: {
       paddingHorizontal: responsiveWidth(5),
-      marginTop: responsiveHeight(10),
     },
     heading: {
       fonweight: 'bold',

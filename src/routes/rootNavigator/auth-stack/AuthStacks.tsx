@@ -18,7 +18,7 @@ const AuthStack = createStackNavigator();
 export const AuthStacks: React.FC = () => {
   return (
     <AuthStack.Navigator
-      initialRouteName="SignUp"
+      initialRouteName="Login"
       screenOptions={{ headerShown: false }}>
       <AuthStack.Screen
         name="Login"

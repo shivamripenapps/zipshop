@@ -18,6 +18,7 @@ import { CommonImagePickerModal } from './common-modals/image-picker-modal';
 import { CommonTopTabs } from './common-top-tabs';
 import { ProductCard } from './product-cart/ProductCard';
 import { BevarageCard } from './bevarage-box/BevarageCard';
+import { CommonHeader } from './common-header/Commonheader';
 import { GradientProgressBar } from './gradient-progress-bar';
 import { AppBottom } from './app-bottom';
 
@@ -42,6 +43,7 @@ export {
   CommonTopTabs,
   ProductCard,
   BevarageCard,
+  CommonHeader,
   GradientProgressBar,
   AppBottom,
 };

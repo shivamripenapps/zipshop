@@ -60,8 +60,7 @@ export const VerifyOtp = () => {
       <View style={styles.headerContainer}>
         <Pressable
           onPress={() => {
-            useNavs.navigate('Login');
-            console.log(phone);
+            useNavs.goback();
           }}
           style={styles.backButton}>
           <ArrowLeft width={20} height={20} />
@@ -139,7 +138,7 @@ export const VerifyOtp = () => {
         textColor={theme.colors.primary}
         textSize={responsiveFontSize(2.1)}
         onPress={() => {
-          useNavs.navigate('CreateAccount');
+          useNavs.navigate('CreateAccount', { phone });
         }}
         moreButtonStyle={[
           styles.button,

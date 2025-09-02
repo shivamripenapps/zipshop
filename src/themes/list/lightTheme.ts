@@ -56,5 +56,6 @@ export const lightTheme = {
     yesbutton: '#ddd',
     borderLine1: '#BBE8FF75',
     textMain: '#172839',
+    weight: '#E3F6FF',
   },
 };

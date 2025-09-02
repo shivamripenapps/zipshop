@@ -9,13 +9,7 @@ import {
   Pixelate,
 } from '@utils';
 
-<<<<<<<< HEAD:src/screens/app/home/Home_styles.ts
-export const useAppStyles = () => {
-========
-import type { FontTypes } from '@fonts';
-
 export const ProductDetailsStyles = () => {
->>>>>>>> 1ba50e834987f0c738f2ff3d25ad830dde91ace1:src/screens/app/product-details/style.ts
   const { theme } = useTheme();
 
   return StyleSheet.create({
@@ -163,7 +157,7 @@ export const ProductDetailsStyles = () => {
       alignSelf: 'flex-start',
     },
     productWeight: {
-      backgroundColor: theme.colors.weight,
+      // backgroundColor: theme.colors.weight,
       paddingVertical: 1,
       padding: responsiveWidth(2),
       alignSelf: 'flex-start',
@@ -316,7 +310,7 @@ export const ProductDetailsStyles = () => {
     },
 
     pcWeight: {
-      backgroundColor: theme.colors.weight,
+      // backgroundColor: theme.colors.weight,
       paddingVertical: 1,
       marginRight: responsiveWidth(10),
       // padding: responsiveWidth(3),

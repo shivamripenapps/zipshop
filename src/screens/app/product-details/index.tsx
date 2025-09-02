@@ -4,7 +4,7 @@ import { Text, View, Platform, StatusBar, Pressable } from 'react-native';
 import { responsiveFontSize, responsiveHeight, responsiveWidth } from '@utils';
 import { useTheme } from '@themes';
 import { useState } from 'react';
-import { ProductCard } from '../components/ProductCard';
+import { ProductCard } from '@components';
 import { FlatList } from 'react-native-gesture-handler';
 import { ProductDetailsStyles } from './style';
 

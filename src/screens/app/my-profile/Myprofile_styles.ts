@@ -55,6 +55,7 @@ export const useMyProfileStyles = () => {
       // marginTops: responsiveHeight(1.5),
       marginTop: 30,
       paddingHorizontal: 20,
+      backgroundColor: 'red',
     },
   });
 };
