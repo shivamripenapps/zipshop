@@ -9,14 +9,24 @@ import {
   Pixelate,
 } from '@utils';
 
-import type { FontTypes } from '@fonts';
-
 export const ProductDetailsStyles = () => {
   const { theme } = useTheme();
 
   return StyleSheet.create({
     main: {
       flex: 1,
+    },
+
+    order_card: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      width: responsiveWidth(90.5),
+      height: responsiveHeight(9),
+      borderRadius: 16,
+      borderWidth: 1,
+      borderColor: theme.colors.gradient2,
+      paddingHorizontal: 15,
+      backgroundColor: theme.colors.primary,
     },
 
     headerContainer: {
@@ -33,6 +43,105 @@ export const ProductDetailsStyles = () => {
       width: SCREEN_WIDTH,
       paddingHorizontal: responsiveWidth(5),
     },
+
+    //search bar
+
+    search: {
+      borderRadius: 12,
+      width: SCREEN_WIDTH / 1.1,
+      marginBottom: responsiveHeight(1),
+      paddingHorizontal: responsiveWidth(3),
+    },
+
+    //box styles
+
+    box: {
+      width: responsiveWidth(90),
+      height: responsiveHeight(16),
+      backgroundColor: '#ccc',
+      marginHorizontal: 20,
+      marginVertical: 10,
+      justifyContent: 'center',
+      alignItems: 'center',
+      borderRadius: 20,
+      overflow: 'hidden',
+    },
+
+    // banner card styles
+
+    ban_card_text: {
+      fontSize: 10,
+    },
+
+    bannerImageContainer: {
+      width: responsiveWidth(65),
+      height: responsiveHeight(20),
+      backgroundColor: theme.colors.borderColor1,
+    },
+
+    text_ban_card: {
+      // bottom : responsiveHeight(),
+      marginRight: responsiveWidth(1),
+      position: 'absolute',
+      fontWeight: 'bold',
+      fontSize: 16,
+      color: theme.colors.primary,
+    },
+
+    subtext_ban_card: {
+      top: responsiveHeight(4),
+      marginRight: responsiveWidth(1),
+      position: 'absolute',
+      fontWeight: 'bold',
+      fontSize: 10,
+      color: theme.colors.primary,
+    },
+
+    subtext2_ban_card: {
+      top: responsiveHeight(6),
+      marginRight: responsiveWidth(1),
+      position: 'absolute',
+      fontWeight: 'bold',
+      fontSize: 10,
+      color: theme.colors.primary,
+    },
+
+    ban_card_box: {
+      position: 'absolute',
+      top: responsiveHeight(3),
+      bottom: 5,
+      // borderColor: 'red',
+      // borderWidth: 3,
+      // alignContent : 'flex-end',
+      alignSelf: 'center',
+      width: responsiveWidth(50),
+      height: responsiveHeight(13),
+      marginBottom: responsiveHeight(3),
+    },
+
+    ban_card_discount: {
+      position: 'absolute',
+      top: 80,
+      // bottom: 5,
+      // left: 5,
+      backgroundColor: theme.colors.primary, // red-ish
+      // backgroundColor: 'red',
+      paddingHorizontal: 6,
+      paddingVertical: 2,
+      borderRadius: 25,
+    },
+
+    //most loved heading
+
+    most_loved: {
+      fontWeight: 'bold',
+      fontSize: 16,
+      marginLeft: 20,
+      marginBottom: 20,
+    },
+
+    // product card styles
+
     productImage: {
       alignSelf: 'center',
       marginTop: responsiveHeight(5),
@@ -48,9 +157,9 @@ export const ProductDetailsStyles = () => {
       alignSelf: 'flex-start',
     },
     productWeight: {
-      backgroundColor: theme.colors.weight,
+      // backgroundColor: theme.colors.weight,
       paddingVertical: 1,
-      padding: responsiveWidth(1.5),
+      padding: responsiveWidth(2),
       alignSelf: 'flex-start',
     },
     productName: {
@@ -61,7 +170,8 @@ export const ProductDetailsStyles = () => {
     pcPriceSection: {
       flexDirection: 'row',
       alignItems: 'center',
-      marginTop: responsiveHeight(1.5),
+      // marginTop: responsiveHeight(1.5),
+      padding: responsiveWidth(0.5),
     },
 
     pcPrice: {
@@ -110,14 +220,16 @@ export const ProductDetailsStyles = () => {
       paddingVertical: responsiveWidth(2),
     },
 
-    pcImageOverlay: {
-      position: 'absolute',
-      right: 1,
-      width: responsiveWidth(10),
-      height: responsiveWidth(10),
-      justifyContent: 'center',
-      alignItems: 'center',
-    },
+    // pcImageOverlay: {
+    //   position: 'absolute',
+    //   right: 1,
+    //   width: responsiveWidth(10),
+    //   height: responsiveWidth(10),
+    //   justifyContent: 'center',
+    //   alignItems: 'center',
+    //   backgroundColor: theme.colors.wishlist,
+    //   borderRadius: responsiveWidth(5),
+    // },
 
     pcImageadditem: {
       position: 'absolute',
@@ -130,6 +242,37 @@ export const ProductDetailsStyles = () => {
       justifyContent: 'center',
       alignItems: 'center',
     },
+
+    pcImageOverlay: {
+      position: 'absolute',
+      top: 10,
+      right: 10,
+      width: 32,
+      height: 32,
+      borderRadius: 16, // makes it a perfect circle
+      backgroundColor: theme.colors.wishlist, // or use your theme color
+      justifyContent: 'center',
+      alignItems: 'center',
+      // zIndex: 10,
+    },
+    heartBackground: {},
+
+    pcHeart: {
+      width: '100%',
+      height: '100%',
+      resizeMode: 'cover',
+      color: theme.colors.primary,
+      position: 'absolute',
+    },
+
+    // heartBackground: {
+    //   width: 30,
+    //   height: 30,
+    //   borderRadius: 15,
+    //   // backgroundColor: 'yellow',
+    //   justifyContent: 'center',
+    //   alignItems: 'center',
+    // },
 
     pcWeightContainer: {
       width: responsiveWidth(25),
@@ -167,11 +310,12 @@ export const ProductDetailsStyles = () => {
     },
 
     pcWeight: {
-      backgroundColor: theme.colors.weight,
+      // backgroundColor: theme.colors.weight,
       paddingVertical: 1,
       marginRight: responsiveWidth(10),
-      padding: responsiveWidth(3),
-      alignSelf: 'center',
+      // padding: responsiveWidth(3),
+      // alignSelf: 'center',
+      textAlign: 'center',
     },
 
     pcName: {

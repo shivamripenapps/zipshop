@@ -43,11 +43,11 @@ export const SignUp = () => {
   const [showModal, setShowModal] = useState(true);
   return (
     <CommonBox moreStyles={styles.main}>
-      <LocationPermissionModal
+      {/* <LocationPermissionModal
         visible={showModal}
         onGranted={coords => console.log('Location:', coords)}
         onDismiss={() => setShowModal(false)}
-      />
+      /> */}
       <Svg
         height={responsiveHeight(5)}
         width="100%"

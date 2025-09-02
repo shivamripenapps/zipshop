@@ -38,7 +38,7 @@ export const Tab: React.FC<Props> = ({
       <CommonText
         content={item}
         size={activeTab ? 15 : 14}
-        fontType={activeTab ? 'VelaSans_Bold' : 'VelaSans_Light'}
+        fontType = {activeTab ? 'VelaSans_Bold' : 'VelaSans_Light'}
         moreStyle={activeTab ? styles.activeText : styles.inactiveText}
       />
     </Pressable>

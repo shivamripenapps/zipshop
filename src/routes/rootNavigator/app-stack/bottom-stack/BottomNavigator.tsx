@@ -1,23 +1,32 @@
 import React from 'react';
-import { View, Text } from 'react-native';
+import { View } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { responsiveFontSize, UtilsFunc } from '@utils';
-import { Home, Categories, Favourite, MyCart, Profile } from '@screens';
+import { createStackNavigator } from '@react-navigation/stack';
+import { UtilsFunc } from '@utils';
+import { Home, Categories, Favourite, Profile, MyProfile } from '@screens';
 import {
-  Home_icon,
-  Like,
-  Cart,
   myProfile,
-  myCategories,
-  Mycategoryfocused,
-  Homeunfocused,
+  Home_unfocused,
   Myprofilefocused,
-  Cartfocused,
-  Favouritefocused,
+  Refer,
+  Referfocused,
+  Product,
+  Home_focused,
+  Product_focused,
 } from '@icons';
 import { useTheme } from '@themes';
 
 const BottomTab = createBottomTabNavigator();
+
+const Stack = createStackNavigator();
+
+function ProfileStack() {
+  return (
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="ProfileHome" component={Profile} />
+    </Stack.Navigator>
+  );
+}
 
 export const BottomTabNavigator = () => {
   const { theme } = useTheme();
@@ -39,6 +48,7 @@ export const BottomTabNavigator = () => {
             width: 48,
             height: 3,
             backgroundColor: theme.colors.primary,
+            // backgroundColor: 'red',
             borderBottomStartRadius: 5,
             borderBottomEndRadius: 5,
             marginBottom: 9,
@@ -52,6 +62,7 @@ export const BottomTabNavigator = () => {
           marginTop: !focused ? 10 : 0,
           width: iconSize.width,
           height: iconSize.height,
+          // backgroundColor: 'red',
         }}>
         {focused ? (
           <FocusedIcon width={iconSize.width} height={iconSize.height} />
@@ -69,6 +80,7 @@ export const BottomTabNavigator = () => {
         tabBarStyle: {
           height: UtilsFunc?.isIos() ? 80 : 75,
           backgroundColor: theme.colors.primary,
+          // backgroundColor: 'red',
           borderTopColor: theme.colors.primary,
           borderTopWidth: 0.5,
           shadowColor: theme.colors.borderColor1,
@@ -80,13 +92,11 @@ export const BottomTabNavigator = () => {
         },
         tabBarIcon: ({ focused }) => {
           if (route.name === 'Home') {
-            return renderTabIcon(focused, Homeunfocused, Home_icon);
-          } else if (route.name === 'Categories') {
-            return renderTabIcon(focused, myCategories, Mycategoryfocused);
-          } else if (route.name === 'Favourite') {
-            return renderTabIcon(focused, Like, Favouritefocused);
-          } else if (route.name === 'MyCart') {
-            return renderTabIcon(focused, Cart, Cartfocused);
+            return renderTabIcon(focused, Home_unfocused, Home_focused);
+          } else if (route.name === 'Products') {
+            return renderTabIcon(focused, Product, Product_focused);
+          } else if (route.name === 'Refer & Earn') {
+            return renderTabIcon(focused, Refer, Referfocused);
           } else if (route.name === 'Profile') {
             return renderTabIcon(focused, myProfile, Myprofilefocused);
           } else {
@@ -95,7 +105,6 @@ export const BottomTabNavigator = () => {
         },
         tabBarLabelStyle: {
           fontSize: 12,
-          // fontFamily: FONTS.Poppins_Regular,
           marginTop: 10,
         },
         tabBarActiveTintColor: theme.colors.gradient1,
@@ -103,10 +112,9 @@ export const BottomTabNavigator = () => {
       })}
       initialRouteName="Home">
       <BottomTab.Screen name="Home" component={Home} />
-      <BottomTab.Screen name="Categories" component={Categories} />
-      <BottomTab.Screen name="Favourite" component={Favourite} />
-      <BottomTab.Screen name="MyCart" component={MyCart} />
-      <BottomTab.Screen name="Profile" component={Profile} />
+      <BottomTab.Screen name="Products" component={Categories} />
+      <BottomTab.Screen name="Refer & Earn" component={Favourite} />
+      <BottomTab.Screen name="Profile" component={ProfileStack} />
     </BottomTab.Navigator>
   );
 };

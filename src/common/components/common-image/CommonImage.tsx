@@ -40,7 +40,7 @@ import FavouritefocusedSvg from '../../../assets/icons/list/favouritefocused.svg
 import DeleteSvg from '../../../assets/icons/list/delete.svg';
 import BookingSvg from '../../../assets/icons/list/booking.svg';
 import LocationSvg from '../../../assets/icons/list/location.svg';
-import ArrowRightSvg from '../../../assets/icons/list/arrowRight.svg';
+import ArrowRightSvg from '../../assets/icons/list/arrow_right.svg';
 import PrivacySvg from '../../../assets/icons/list/privacy.svg';
 import TermsSvg from '../../../assets/icons/list/terms.svg';
 import HelpSvg from '../../../assets/icons/list/help.svg';
@@ -48,6 +48,30 @@ import HeartSvg from '../../../assets/icons/list/heart.svg';
 import EmailIconSvg from '../../../assets/icons/list/emailicon.svg';
 import ShareSvg from '../../../assets/icons/list/share_icon.svg';
 import HeartCartSvg from '../../../assets/icons/list/heart_cart.svg';
+import Heart_focusedSvg from '../../../assets/icons/list/heart_focused.svg';
+// import PhoneSvg from '../../../assets/icons/list/phone.svg';
+import EmailSvg from '../../../assets/icons/list/email.svg';
+import ReferSvg from '../../../assets/icons/list/refer.svg';
+import ProductSvg from '../../../assets/icons/list/product.svg';
+import ReferfocusedSvg from '../../../assets/icons/list/referfocused.svg';
+import Search_newSvg from '../../../assets/icons/list/search_new.svg';
+import Privacy_gradientSvg from '../../../assets/icons/list/privacy_gradient.svg';
+import Privacy_redSvg from '../../../assets/icons/list/privacy_red.svg';
+import Terms_condnSvg from '../../../assets/icons/list/terms_condn.svg';
+import ContactSvg from '../../../assets/icons/list/contact.svg';
+import AddressSvg from '../../../assets/icons/list/address.svg';
+import MyorderSvg from '../../../assets/icons/list/myorder.svg';
+import MylistSvg from '../../../assets/icons/list/mylist.svg';
+import Acc_arrowSvg from '../../../assets/icons/list/acc_arrow.svg';
+import Product_focusedSvg from '../../../assets/icons/list/product_focused.svg';
+import Home_focusedSvg from '../../../assets/icons/list/home_focused.svg';
+import Home_unfocusedSvg from '../../../assets/icons/list/home_unfocused.svg';
+import Edit_squareSvg from '../../../assets/icons/list/edit_square.svg';
+import Delete_whiteSvg from '../../../assets/icons/list/delete_white.svg';
+import Verify_userSvg from '../../../assets/icons/list/verify_user.svg';
+import LogoutSvg from '../../../assets/icons/list/logout.svg';
+import DeliveryIconSvg from '../../../assets/icons/list/delivery_icon.svg';
+import Upload_fileSvg from '../../../assets/icons/list/upload_file.svg';
 import PhoneSvg from '../../../assets/icons/list/phone.svg';
 import UserSvg from '../../../assets/icons/list/user.svg';
 import ReferralCodeSvg from '../../../assets/icons/list/referral_code.svg';
@@ -104,7 +128,7 @@ const Favouritefocused: React.FC<SvgProps> = props => (
 const Delete: React.FC<SvgProps> = props => <DeleteSvg {...props} />;
 const Booking: React.FC<SvgProps> = props => <BookingSvg {...props} />;
 const Location: React.FC<SvgProps> = props => <LocationSvg {...props} />;
-const ArrowRight: React.FC<SvgProps> = props => <ArrowRightSvg {...props} />;
+const Arrow_right: React.FC<SvgProps> = props => <Arrow_right {...props} />;
 const Privacy: React.FC<SvgProps> = props => <PrivacySvg {...props} />;
 const Terms: React.FC<SvgProps> = props => <TermsSvg {...props} />;
 const Help: React.FC<SvgProps> = props => <HelpSvg {...props} />;
@@ -112,6 +136,46 @@ const Heart: React.FC<SvgProps> = props => <HeartSvg {...props} />;
 const EmailIcon: React.FC<SvgProps> = props => <EmailIconSvg {...props} />;
 const ShareIcon: React.FC<SvgProps> = props => <ShareSvg {...props} />;
 const HeartCart: React.FC<SvgProps> = props => <HeartCartSvg {...props} />;
+const Heart_focused: React.FC<SvgProps> = props => (
+  <Heart_focusedSvg {...props} />
+);
+// const Phone: React.FC<SvgProps> = props => <PhoneSvg {...props} />;
+const Email: React.FC<SvgProps> = props => <EmailSvg {...props} />;
+const Refer: React.FC<SvgProps> = props => <ReferSvg {...props} />;
+const Product: React.FC<SvgProps> = props => <ProductSvg {...props} />;
+const Referfocused: React.FC<SvgProps> = props => (
+  <ReferfocusedSvg {...props} />
+);
+const Search_new: React.FC<SvgProps> = props => <Search_newSvg {...props} />;
+const Privacy_gradient: React.FC<SvgProps> = props => (
+  <Privacy_gradientSvg {...props} />
+);
+const Privacy_red: React.FC<SvgProps> = props => <Privacy_redSvg {...props} />;
+const Terms_condn: React.FC<SvgProps> = props => <Terms_condnSvg {...props} />;
+const Contact: React.FC<SvgProps> = props => <ContactSvg {...props} />;
+const Address: React.FC<SvgProps> = props => <AddressSvg {...props} />;
+const Myorder: React.FC<SvgProps> = props => <MyorderSvg {...props} />;
+const Mylist: React.FC<SvgProps> = props => <MylistSvg {...props} />;
+const Acc_arrow: React.FC<SvgProps> = props => <Acc_arrowSvg {...props} />;
+const Home_focused: React.FC<SvgProps> = props => (
+  <Home_focusedSvg {...props} />
+);
+const Home_unfocused: React.FC<SvgProps> = props => (
+  <Home_unfocusedSvg {...props} />
+);
+const Product_focused: React.FC<SvgProps> = props => (
+  <Product_focusedSvg {...props} />
+);
+const Edit_square: React.FC<SvgProps> = props => <Edit_squareSvg {...props} />;
+const Delete_white: React.FC<SvgProps> = props => (
+  <Delete_whiteSvg {...props} />
+);
+const Verify_user: React.FC<SvgProps> = props => <Verify_userSvg {...props} />;
+const Logout: React.FC<SvgProps> = props => <LogoutSvg {...props} />;
+const DeliveryIcon: React.FC<SvgProps> = props => (
+  <DeliveryIconSvg {...props} />
+);
+const Upload_file: React.FC<SvgProps> = props => <Upload_fileSvg {...props} />;
 const Phone: React.FC<SvgProps> = props => <PhoneSvg {...props} />;
 const User: React.FC<SvgProps> = props => <UserSvg {...props} />;
 const ReferralCode: React.FC<SvgProps> = props => (
@@ -124,7 +188,8 @@ const AllowLocation: React.FC<SvgProps> = props => (
 
 const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   arrow_left: ArrowLeft,
-  arrow_right: ArrowRightSvg,
+  arrow_right: Arrow_right,
+  arrowRight: Arrow_right,
   close: Close,
   download: Download,
   error_network: ErrorNetwork,
@@ -155,7 +220,6 @@ const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   delete: Delete,
   booking: Booking,
   location: Location,
-  arrowRight: ArrowRight,
   privacy: Privacy,
   terms: Terms,
   help: Help,
@@ -163,7 +227,31 @@ const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   emailicon: EmailIcon,
   share_icon: ShareIcon,
   heart_cart: HeartCart,
+  heart_focused: Heart_focused,
   phone: Phone,
+  email: Email,
+  refer: Refer,
+  product: Product,
+  referfocused: Referfocused,
+  search_new: Search_new,
+  privacy_gradient: Privacy_gradient,
+  privacy_red: Privacy_red,
+  terms_condn: Terms_condn,
+  contact: Contact,
+  address: Address,
+  myorder: Myorder,
+  mylist: Mylist,
+  acc_arrow: Acc_arrow,
+  home_focused: Home_focused,
+  home_unfocused: Home_unfocused,
+  product_focused: Product_focused,
+  edit_square: Edit_square,
+  delete_white: Delete_white,
+  verify_user: Verify_user,
+  logout: Logout,
+  delivery_icon: DeliveryIcon,
+  upload_file: Upload_file,
+  // phone: Phone,
   user: User,
   referral_code: ReferralCode,
   verified: Verified,

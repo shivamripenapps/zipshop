@@ -1,3 +1,5 @@
+import { Wishlist } from '@icons';
+
 // themes/lightTheme.ts
 
 export const lightTheme = {
@@ -25,7 +27,9 @@ export const lightTheme = {
     subtext: '#758698',
     account: '#4B5E70',
     gradient1: '#4386FE',
+    gradient11: '#4384fe12',
     gradient2: '#13BDFF',
+    gradient22: '#13bcff12',
     gradient150: '#4385fe40',
     gradient250: '#4385fe40',
     borderColor1: '#F5F5F5',
@@ -41,9 +45,17 @@ export const lightTheme = {
     cellLine: '#E8E8E8',
     subheading: '#758698',
     optinput: '#CFD3D7',
-    weight: '#E3F6FF',
     productDescription: '#737B8B',
+    wishlist: '#FBA823',
+    card_container: '#00AEEF',
+    divider: '#E0E0E0',
+    email: '#888',
+    productcard: '#F6F6F6',
+    logout: '#F2534A14',
+    profile: '#EFEFEF',
+    yesbutton: '#ddd',
     borderLine1: '#BBE8FF75',
     textMain: '#172839',
+    weight: '#E3F6FF',
   },
 };

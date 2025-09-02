@@ -58,6 +58,7 @@ export const useCommonTabStyles = () => {
     activeText: {
       textAlign: 'center',
       color: theme.colors.octonary,
+      marginTop: responsiveHeight(10),
     },
     inactiveText: {
       textAlign: 'center',
