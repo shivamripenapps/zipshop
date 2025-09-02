@@ -5,32 +5,33 @@ import { useProfileStyles } from '../profile/component/style_profile';
 import { useTheme } from '@themes';
 import { AccInformation } from './component/Acc_information';
 import { Phone } from './component/Phone';
-import {
-  Address,
-  Contact,
-  Privacy_gradient,
-  Terms_condn,
-  Edit_square,
-  Mylist,
-  Myorder,
-  Privacy_red,
-} from '@icons';
+import { Edit_square } from '@icons';
 import { CommonHeader } from 'src/common/components/common-header/Commonheader';
 import { LinearGradient } from 'react-native-linear-gradient';
-import { responsiveHeight, responsiveWidth } from '@utils';
+import { responsiveWidth } from '@utils';
 import { IconBackground } from 'src/common/components/icon-background/IconBack';
 import { DialogBox } from './component/dialog-box/DialogBox';
 import { useState } from 'react';
+import { useNavs } from '@hooks';
 
 export const Profile = () => {
   const styles_profile = useProfileStyles();
   const { theme } = useTheme();
   const [visible, setVisible] = useState(false);
+
   const menuItems = [
     { label: 'My Address', icon: 'address' },
     { label: 'Contact Us', icon: 'contact' },
-    { label: 'Terms & Condition', icon: 'terms_condn' },
-    { label: 'Privacy Policy', icon: 'privacy_gradient' },
+    {
+      label: 'Terms & Condition',
+      icon: 'terms_condn',
+      navScreen: 'TermsAndCondition',
+    },
+    {
+      label: 'Privacy Policy',
+      icon: 'privacy_gradient',
+      navScreen: 'PrivacyPolicy',
+    },
   ];
 
   const Profile_item = {
@@ -67,7 +68,11 @@ export const Profile = () => {
         </View>
 
         {menuItems.map(item => (
-          <AccInformation key={item.label} item={item} />
+          <AccInformation
+            label={item.label}
+            icon={item.icon}
+            navScreen={item.navScreen}
+          />
         ))}
 
         <Pressable
@@ -85,7 +90,6 @@ export const Profile = () => {
               alignItems: 'center',
               justifyContent: 'center',
             }}>
-            {/* <Privacy_red width={20} height={20} /> */}
             <CommonImage
               sourceType="localSvg"
               svgSource="privacy_red"

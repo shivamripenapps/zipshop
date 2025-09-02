@@ -23,12 +23,6 @@ import Uploadfile from 'src/screens/app/home/components/DocumentPicker';
 import { TouchableOpacity } from 'react-native';
 import { CommonHeader } from 'src/common/components/common-header/Commonheader';
 import LinearGradient from 'react-native-linear-gradient';
-import Svg, {
-  Defs,
-  LinearGradient as SvgLinearGradient,
-  Stop,
-  Text as SvgText,
-} from 'react-native-svg';
 import { responsiveHeight, responsiveWidth } from '@utils';
 
 const product_card = [
@@ -197,8 +191,18 @@ export const Home = () => {
                 justifyContent: 'center',
                 alignItems: 'center',
               }}>
-              {/* Replace with your scooter/delivery icon */}
-              <CommonImage sourceType="localSvg " svgSource="delivery_icon" />
+              {/* <CommonImage
+                sourceType="localSvg"
+                svgSource="privacy_gradient"
+                width={20}
+                height={20}
+              /> */}
+              <CommonImage
+                sourceType="localSvg"
+                svgSource="delivery_new"
+                width={24}
+                height={24}
+              />
             </LinearGradient>
 
             <View style={{ flex: 1, marginLeft: 12 }}>

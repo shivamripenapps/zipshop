@@ -26,7 +26,7 @@ export const useMyProfileStyles = () => {
       alignItems: 'center',
       justifyContent: 'center',
       marginTop: responsiveHeight(2),
-      //   backgroundColor: 'green',
+      // backgroundColor: 'green',
     },
     myprofile_avatar: {
       width: 100,
@@ -51,11 +51,12 @@ export const useMyProfileStyles = () => {
       marginVertical: responsiveHeight(2),
     },
     profile_container: {
-      // paddingHorizontal: responsiveWidth(5),
-      // marginTops: responsiveHeight(1.5),
-      marginTop: 30,
-      paddingHorizontal: 20,
-      backgroundColor: 'red',
+      paddingHorizontal: responsiveWidth(5),
+      marginTop: responsiveHeight(4),
+      // marginTop: 30,
+      // paddingHorizontal: 90,
+      // backgroundColor: 'red',
+      width: '100%',
     },
   });
 };

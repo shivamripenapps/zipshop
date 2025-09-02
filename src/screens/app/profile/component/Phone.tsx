@@ -1,6 +1,6 @@
 import React from 'react';
 import { Pressable, View, Image } from 'react-native';
-import { CommonText } from '@components';
+import { CommonImage, CommonText } from '@components';
 import { useProfileStyles } from './style_profile';
 import { responsiveHeight, responsiveWidth } from '@utils';
 import { Edit_square } from '@icons';
@@ -51,7 +51,12 @@ export const Phone: React.FC<Props> = ({ item }) => {
             justifyContent: 'center',
           }}>
           <Pressable onPress={() => useNavs.navigate('MyProfile')}>
-            <Edit_square color="red" height={17} width={17} />
+            <CommonImage
+              sourceType="localSvg"
+              svgSource="edit_square"
+              width={20}
+              height={20}
+            />
           </Pressable>
         </View>
       </View>

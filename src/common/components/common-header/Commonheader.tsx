@@ -27,9 +27,9 @@ export const CommonHeader: React.FC<Props> = ({
   //   const navigation = useNavs();
   const handleBackPress = () => {
     if (backTo) {
-      useNavs.navigate(backTo); // navigate to given page
+      useNavs.navigate(backTo);
     } else {
-      useNavs.goback(); // default back
+      useNavs.goback();
     }
   };
 

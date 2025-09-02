@@ -68,6 +68,7 @@ import User from './list/user.svg';
 import ReferralCode from './list/referral_code.svg';
 import Verified from './list/verified.svg';
 import AllowLocation from './list/allow_location.svg';
+import Delivery_new from './list/delivery_new.svg';
 
 export {
   IconTypes,
@@ -139,4 +140,5 @@ export {
   ReferralCode,
   Verified,
   AllowLocation,
+  Delivery_new,
 };

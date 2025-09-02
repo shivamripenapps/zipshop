@@ -63,7 +63,7 @@ export type IconTypes =
   | 'verify_user'
   | 'logout'
   | 'upload_file'
-  
+  | 'delivery_new'
   | 'wishlist'
   | 'user'
   | 'referral_code'

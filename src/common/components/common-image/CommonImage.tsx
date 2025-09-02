@@ -77,7 +77,7 @@ import UserSvg from '../../../assets/icons/list/user.svg';
 import ReferralCodeSvg from '../../../assets/icons/list/referral_code.svg';
 import VerifiedSvg from '../../../assets/icons/list/verified.svg';
 import AllowLocationSvg from '../../../assets/icons/list/allow_location.svg';
-
+import Delivery_newSvg from '../../../assets/icons/list/delivery_new.svg';
 type SvgProps = SvgNativeProps & {
   width?: string | number;
   height?: string | number;
@@ -185,6 +185,9 @@ const Verified: React.FC<SvgProps> = props => <VerifiedSvg {...props} />;
 const AllowLocation: React.FC<SvgProps> = props => (
   <AllowLocationSvg {...props} />
 );
+const Delivery_new: React.FC<SvgProps> = props => (
+  <Delivery_newSvg {...props} />
+);
 
 const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   arrow_left: ArrowLeft,
@@ -256,6 +259,7 @@ const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   referral_code: ReferralCode,
   verified: Verified,
   allow_location: AllowLocation,
+  delivery_new: Delivery_new,
 };
 
 type Props = {

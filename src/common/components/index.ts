@@ -21,6 +21,7 @@ import { BevarageCard } from './bevarage-box/BevarageCard';
 import { CommonHeader } from './common-header/Commonheader';
 import { GradientProgressBar } from './gradient-progress-bar';
 import { AppBottom } from './app-bottom';
+import { BottomButton } from './bottom_button/BottomButton';
 
 export {
   CommonBox,
@@ -45,5 +46,6 @@ export {
   BevarageCard,
   CommonHeader,
   GradientProgressBar,
-  AppBottom,
+  AppBottom, //terms and condition / privacy policy for auth
+  BottomButton, // buttom with button for app
 };
