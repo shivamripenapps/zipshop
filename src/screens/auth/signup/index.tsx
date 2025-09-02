@@ -20,8 +20,6 @@ import Svg, {
   Stop,
   Text as SvgText,
 } from 'react-native-svg';
-import LocationPermissionModal from 'src/screens/app/components/location-permission-modal';
-
 export const SignUp = () => {
   const [states, setStates] = useState({
     emailorPhone: '',
@@ -43,11 +41,6 @@ export const SignUp = () => {
   const [showModal, setShowModal] = useState(true);
   return (
     <CommonBox moreStyles={styles.main}>
-      {/* <LocationPermissionModal
-        visible={showModal}
-        onGranted={coords => console.log('Location:', coords)}
-        onDismiss={() => setShowModal(false)}
-      /> */}
       <Svg
         height={responsiveHeight(5)}
         width="100%"

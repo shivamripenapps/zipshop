@@ -145,7 +145,10 @@ export const CreateAccount = () => {
         moreButtonStyle={[styles.button, { opacity: isEmailValid ? 1 : 0.4 }]}
         onPress={() => {
           if (isEmailValid) {
-            useNavs.navigate('Login');
+            useNavs.reset({
+              index: 0,
+              routes: [{ name: 'AppStacks' }],
+            });
           }
         }}
       />

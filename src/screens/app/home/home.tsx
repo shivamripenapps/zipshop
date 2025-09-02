@@ -31,6 +31,8 @@ import Svg, {
 } from 'react-native-svg';
 import { responsiveHeight, responsiveWidth } from '@utils';
 
+import { LocationPermissionModal } from '@components';
+
 const product_card = [
   {
     url: 'https://picsum.photos/id/1/200/300',
@@ -145,6 +147,7 @@ const categories = [
 export const Home = () => {
   const [states, setStates] = React.useState({
     product: '',
+    showModal: true,
   });
 
   const styles = useAppStyles();
@@ -153,6 +156,11 @@ export const Home = () => {
 
   return (
     <CommonBox>
+      <LocationPermissionModal
+        visible={states.showModal}
+        onGranted={coords => console.log('Location:', coords)}
+        onDismiss={() => setStates(prev => ({ ...prev, showModal: false }))}
+      />
       <ScrollView style={{ flex: 1 }}>
         <CommonHeader
           title="Deliver Now"

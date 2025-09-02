@@ -29,7 +29,7 @@ type Props = {
 const ANDROID = PERMISSIONS.ANDROID.ACCESS_FINE_LOCATION;
 const IOS = PERMISSIONS.IOS.LOCATION_WHEN_IN_USE;
 
-export default function LocationPermissionModal({
+export function LocationPermissionModal({
   visible,
   onGranted,
   onDismiss,

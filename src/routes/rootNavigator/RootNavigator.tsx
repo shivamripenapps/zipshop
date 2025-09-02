@@ -9,7 +9,7 @@ const RootStack = createStackNavigator();
 
 export const RootNavigator: React.FC = () => {
   return (
-    <RootStack.Navigator initialRouteName="AppStacks">
+    <RootStack.Navigator initialRouteName="AuthStacks">
       <RootStack.Screen
         name="SplashStacks"
         component={SplashStacks}

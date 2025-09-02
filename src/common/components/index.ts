@@ -21,6 +21,7 @@ import { BevarageCard } from './bevarage-box/BevarageCard';
 import { CommonHeader } from './common-header/Commonheader';
 import { GradientProgressBar } from './gradient-progress-bar';
 import { AppBottom } from './app-bottom';
+import { LocationPermissionModal } from './location-permission-modal';
 
 export {
   CommonBox,
@@ -46,4 +47,5 @@ export {
   CommonHeader,
   GradientProgressBar,
   AppBottom,
+  LocationPermissionModal,
 };

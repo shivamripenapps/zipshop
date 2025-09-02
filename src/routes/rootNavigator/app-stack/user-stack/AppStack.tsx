@@ -18,11 +18,11 @@ export const AppStacks: React.FC = () => {
         component={Home}
         options={{ headerShown: false }}
       />
-      <AppStack.Screen
+      {/* <AppStack.Screen
         name="MyProfile"
         component={MyProfile}
         options={{ headerShown: false }}
-      />
+      /> */}
       <AppStack.Screen name="Profile" component={Profile} />
       {/* <AppStack.Screen
         name="ProductDetails"
