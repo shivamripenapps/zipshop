@@ -69,6 +69,11 @@ import ReferralCode from './list/referral_code.svg';
 import Verified from './list/verified.svg';
 import AllowLocation from './list/allow_location.svg';
 import Delivery_new from './list/delivery_new.svg';
+import Swiggy from './list/swiggy.svg';
+import Arrow_down from './list/arrow_down.svg';
+import Bell_white from './list/bell_white.svg';
+import Wallet from './list/wallet.svg';
+import Upload_arrow from './list/upload_arrow.svg';
 
 export {
   IconTypes,
@@ -141,4 +146,9 @@ export {
   Verified,
   AllowLocation,
   Delivery_new,
+  Swiggy,
+  Arrow_down,
+  Bell_white,
+  Wallet,
+  Upload_arrow
 };

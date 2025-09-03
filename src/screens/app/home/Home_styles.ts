@@ -255,24 +255,17 @@ export const useAppStyles = () => {
       alignItems: 'center',
       // zIndex: 10,
     },
-    heartBackground: {},
 
-    pcHeart: {
-      width: '100%',
-      height: '100%',
-      resizeMode: 'cover',
-      color: theme.colors.primary,
-      position: 'absolute',
+    pcAddButton: {
+      borderWidth: 1,
+      borderColor: theme.colors.transparent0,
+      borderRadius: 20,
+      alignItems: 'center',
+      width: 105,
+      height: 30,
+      justifyContent: 'center',
+      backgroundColor: theme.colors.primary,
     },
-
-    // heartBackground: {
-    //   width: 30,
-    //   height: 30,
-    //   borderRadius: 15,
-    //   // backgroundColor: 'yellow',
-    //   justifyContent: 'center',
-    //   alignItems: 'center',
-    // },
 
     pcWeightContainer: {
       width: responsiveWidth(25),
@@ -380,6 +373,52 @@ export const useAppStyles = () => {
       color: theme.colors.primary,
       fontSize: responsiveFontSize(2),
       fontWeight: '600',
+    },
+    //search bar
+    searchContainer: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      backgroundColor: theme.colors.transparent0,
+      // backgroundColor: 'red',
+      // borderRadius: 10,
+      // paddingHorizontal: responsiveWidth(3),
+      height: responsiveHeight(1),
+      shadowColor: '#000',
+      shadowOpacity: 0.1,
+      shadowOffset: { width: 0, height: 2 },
+      shadowRadius: 4,
+      elevation: 3,
+      marginBottom: responsiveHeight(4),
+    },
+    backButton: {
+      marginRight: responsiveWidth(2),
+    },
+    searchInput: {
+      backgroundColor: theme.colors.primary,
+      fontSize: 14,
+      height: responsiveHeight(6),
+      borderRadius: 12,
+      // width: responsiveWidth(95),
+      width: responsiveWidth(90),
+      marginHorizontal: responsiveWidth(5),
+      // marginHorizontal: 21,
+      marginVertical: responsiveHeight(2),
+      paddingHorizontal: responsiveWidth(6),
+    },
+    //header text
+    headerText: {
+      fontSize: responsiveFontSize(2.5),
+      fontWeight: '700',
+      color: theme.colors.primary,
+      marginBottom: responsiveHeight(0.5),
+    },
+    headerAddress: {
+      fontSize: responsiveFontSize(1.5),
+      color: theme.colors.primary,
+    },
+
+    upload: {
+      color: theme.colors.upload_button,
     },
   });
 };

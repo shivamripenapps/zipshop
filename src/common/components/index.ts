@@ -22,6 +22,7 @@ import { CommonHeader } from './common-header/Commonheader';
 import { GradientProgressBar } from './gradient-progress-bar';
 import { AppBottom } from './app-bottom';
 import { BottomButton } from './bottom_button/BottomButton';
+import { ButtonGradient } from '../components/button-gradient/ButtonGradient';
 
 export {
   CommonBox,
@@ -48,4 +49,5 @@ export {
   GradientProgressBar,
   AppBottom, //terms and condition / privacy policy for auth
   BottomButton, // buttom with button for app
+  ButtonGradient,
 };

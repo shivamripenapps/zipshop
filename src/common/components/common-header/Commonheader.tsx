@@ -8,7 +8,7 @@ import { ArrowLeft } from '@icons';
 import { useNavs } from '@hooks';
 
 type Props = {
-  title: string;
+  title?: string;
   icon1?: React.ComponentType<any>;
   icon2?: React.ComponentType<any>;
   showBackButton?: boolean;

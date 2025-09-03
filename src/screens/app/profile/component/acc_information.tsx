@@ -6,14 +6,10 @@ import { CommonImage } from '@components';
 import { IconBackground } from 'src/common/components/icon-background/IconBack';
 import { IconTypes } from '@icons';
 import { useNavs } from '@hooks';
-import { AuthStacks } from 'src/routes/rootNavigator/auth-stack/AuthStacks';
-import { TermsAndCondition } from 'src/screens/auth/terms&condition';
-
 type Props = {
   label: string;
-  icon: IconTypes;
-  //  icon : keyof typeof IconTypes;
-  navScreen?: string;
+  icon: IconTypes | string;
+  navScreen: string;
 };
 export const AccInformation: React.FC<Props> = ({ icon, label, navScreen }) => {
   const styles = useProfileStyles();

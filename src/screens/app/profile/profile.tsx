@@ -12,7 +12,6 @@ import { responsiveWidth } from '@utils';
 import { IconBackground } from 'src/common/components/icon-background/IconBack';
 import { DialogBox } from './component/dialog-box/DialogBox';
 import { useState } from 'react';
-import { useNavs } from '@hooks';
 
 export const Profile = () => {
   const styles_profile = useProfileStyles();
@@ -20,8 +19,8 @@ export const Profile = () => {
   const [visible, setVisible] = useState(false);
 
   const menuItems = [
-    { label: 'My Address', icon: 'address' },
-    { label: 'Contact Us', icon: 'contact' },
+    { label: 'My Address', icon: 'address', navScreen: 'TermsAndCondition' },
+    { label: 'Contact Us', icon: 'contact', navScreen: 'PrivacyPolicy' },
     {
       label: 'Terms & Condition',
       icon: 'terms_condn',
