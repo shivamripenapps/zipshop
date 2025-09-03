@@ -125,7 +125,7 @@ export const CreateAccount = () => {
         leftIconWidth={7}
       />
       <CommonInput
-        value={phone}
+        value={phone ?? ''}
         editable={false}
         moreContainerStyle={styles.input}
         inputStyle={styles.inputTitle}

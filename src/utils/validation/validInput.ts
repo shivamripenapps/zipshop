@@ -1,7 +1,8 @@
 export const emailRegex =
-  /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,63}(?:\.[A-Za-z]{2,63})*$/;
+  /^(?!.*\.\.)[a-zA-Z0-9._%+-]+@[a-zA-Z0-9-]+(\.[a-zA-Z]{2,})+$/;
 
-export const phoneRegex = /^[0-9]{10}$/;
+export const phoneRegex = /^[6-9]\d{9}$/;
+
 export const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/;
 
 // Validation functions

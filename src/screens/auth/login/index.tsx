@@ -84,6 +84,7 @@ export const Login = () => {
         leftIcon="phone"
         leftIconHeight={7}
         leftIconWidth={7}
+        maxLength={10}
       />
 
       <CommonButton

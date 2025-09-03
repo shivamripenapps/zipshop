@@ -24,11 +24,11 @@ export const AppStacks: React.FC = () => {
         options={{ headerShown: false }}
       /> */}
       <AppStack.Screen name="Profile" component={Profile} />
-      {/* <AppStack.Screen
+      <AppStack.Screen
         name="ProductDetails"
         component={ProductDetails}
         options={{ headerShown: false }}
-      /> */}
+      />
     </AppStack.Navigator>
   );
 };
