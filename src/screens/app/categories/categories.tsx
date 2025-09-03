@@ -5,9 +5,10 @@ import { useTheme } from '@themes';
 import { CommonHeader } from 'src/common/components/common-header/Commonheader';
 import { responsiveWidth } from '@utils';
 import { BevarageCard, ProductCard } from '@components';
+import { ProductBottomSheet } from './ProductBottomSheet';
 
 const categories = Array.from({ length: 14 }, (_, i) => ({
-  id: 1 + 1,
+  id: i + 1,
   name: 'Atta & Rice',
   image: 'https://picsum.photos/id/1/200/300',
 }));
@@ -26,6 +27,7 @@ export const Categories = () => {
   return (
     <CommonBox>
       <CommonHeader title="Atta & Rice" showBackButton={true} />
+      <ProductBottomSheet visible={true} />
 
       <View style={{ flexDirection: 'row', flex: 1, marginTop: 10 }}>
         {/* LEFT: Category List */}

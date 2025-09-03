@@ -9,7 +9,7 @@ export const darkTheme = {
     primary: '#FFFFFF',
     text2: '#141448',
     secondary: '#001326',
-    tertiary: '#F5F5F5',
+    tertiary: '#F1F1F1',
     quaternary: '#FF0000',
     quinary: '#00FF00',
     septenary: '#F5B642',
