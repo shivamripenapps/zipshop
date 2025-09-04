@@ -29,28 +29,23 @@ export const VerifyOtp = () => {
   const route = useRoute();
 
   const { phone } = (route.params ?? {}) as { phone?: string };
-
-  const [states, setStates] = useState({
-    otp: ['', '', '', '', '', ''],
-  });
+  const [otp, setOtp] = useState(['', '', '', '', '', '']);
+  // const [states, setStates] = useState({
+  //   otp: ['', '', '', '', '', ''],
+  // });
   const inputRefs = useRef<TextInput[]>([]);
 
   const handleChange = (val: string, index: number) => {
-    const newOtp = [...states.otp];
+    const newOtp = [...otp];
     newOtp[index] = val;
-    setStates({ ...states, otp: newOtp });
-
+    setOtp(newOtp);
     if (val && index < 5) {
       inputRefs.current[index + 1].focus();
     }
   };
 
   const handleKeyPress = (e: any, index: number) => {
-    if (
-      e.nativeEvent.key === 'Backspace' &&
-      states.otp[index] === '' &&
-      index > 0
-    ) {
+    if (e.nativeEvent.key === 'Backspace' && otp[index] === '' && index > 0) {
       inputRefs.current[index - 1].focus();
     }
   };
@@ -102,7 +97,7 @@ export const VerifyOtp = () => {
       />
 
       <View style={styles.otpInputContainer}>
-        {states.otp.map((digit, index) => (
+        {otp.map((digit, index) => (
           <LinearGradient
             key={index}
             colors={
@@ -142,9 +137,9 @@ export const VerifyOtp = () => {
         }}
         moreButtonStyle={[
           styles.button,
-          { opacity: states.otp.every(digit => digit !== '') ? 1 : 0.5 },
+          { opacity: otp.every(digit => digit !== '') ? 1 : 0.5 },
         ]}
-        disabled={!states.otp.every(digit => digit !== '')}
+        disabled={!otp.every(digit => digit !== '')}
       />
 
       <AppBottom />

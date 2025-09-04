@@ -22,6 +22,8 @@ import { GradientProgressBar } from './gradient-progress-bar';
 import { AppBottom } from './app-bottom';
 import { ButtonBottom } from './bottom_button/BottomButton';
 import { ButtonGradient } from '../components/button-gradient/ButtonGradient';
+import { ProductBottomModal } from './product-bottom-modal';
+import { CartSuggest } from './cart-suggest';
 
 export {
   CommonBox,
@@ -48,4 +50,6 @@ export {
   AppBottom, //terms and condition / privacy policy for auth
   ButtonBottom, // buttom with button for app
   ButtonGradient,
+  ProductBottomModal,
+  CartSuggest,
 };

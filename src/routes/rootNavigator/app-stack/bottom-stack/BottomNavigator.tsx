@@ -110,7 +110,7 @@ export const BottomTabNavigator = () => {
         tabBarActiveTintColor: theme.colors.gradient1,
         tabBarInactiveTintColor: theme.colors.subtext,
       })}
-      initialRouteName="Home">
+      initialRouteName="Products">
       <BottomTab.Screen name="Home" component={Home} />
       <BottomTab.Screen name="Products" component={Categories} />
       <BottomTab.Screen name="Refer & Earn" component={Favourite} />

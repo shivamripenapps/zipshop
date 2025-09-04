@@ -8,7 +8,7 @@ import { ProductCard } from '@components';
 import { FlatList } from 'react-native-gesture-handler';
 import { ProductDetailsStyles } from './style';
 
-export const ProdductDetails = () => {
+export const ProductDetails = () => {
   const styles = ProductDetailsStyles();
 
   const { theme } = useTheme();
