@@ -83,7 +83,7 @@ import Arrow_downSvg from '../../../assets/icons/list/arrow_down.svg';
 import Bell_whiteSvg from '../../../assets/icons/list/bell_white.svg';
 import WalletSvg from '../../../assets/icons/list/wallet.svg';
 import Upload_arrowSvg from '../../../assets/icons/list/upload_arrow.svg';
-import Edit_squareRedSvg from '../../../assets/icons/list/edit_square_red.svg';
+import Edit_squareRedSvg from '../../../assets/icons/list/edit_squareRed.svg';
 
 type SvgProps = SvgNativeProps & {
   width?: string | number;

@@ -1,10 +1,10 @@
 import React from 'react';
 import { CommonBox, CommonImage, CommonText } from '@components';
-import { responsiveWidth, SCREEN_WIDTH } from '@utils';
-import { IconBackground } from 'src/common/components/icon-background/IconBack';
+import { responsiveWidth } from '@utils';
 import { Pressable } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import { useTheme } from '@themes';
+import { StyleAddressComponent } from './StyleAddress';
 
 type Props = {
   place: string;
@@ -13,32 +13,18 @@ type Props = {
 
 export const AddressComponent = ({ place, address }: Props) => {
   const { theme } = useTheme();
+  const styles = StyleAddressComponent();
   return (
-    <CommonBox
-      moreStyles={{
-        borderColor: '#EFEFEF',
-        borderWidth: 1,
-        borderRadius: 10,
-        width: SCREEN_WIDTH / 1.12,
-        marginVertical: responsiveWidth(5),
-        // marginHorizontal: responsiveWidth(800),
-      }}>
+    <CommonBox moreStyles={styles.container}>
       <Pressable
-        style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}
+        style={styles.button}
         // onPress={() => setVisible(true)}
       >
         <LinearGradient
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 0 }}
           colors={[theme.colors.logout, theme.colors.logout]}
-          style={{
-            width: responsiveWidth(10),
-            height: responsiveWidth(10),
-            borderRadius: responsiveWidth(5),
-            backgroundColor: theme.colors.transparent0,
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}>
+          style={styles.linear}>
           <CommonImage
             sourceType="localSvg"
             svgSource="delete"
@@ -50,19 +36,12 @@ export const AddressComponent = ({ place, address }: Props) => {
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 0 }}
           colors={[theme.colors.logout, theme.colors.logout]}
-          style={{
-            width: responsiveWidth(10),
-            height: responsiveWidth(10),
-            borderRadius: responsiveWidth(5),
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}>
+          style={styles.linear}>
           <CommonImage
             sourceType="localSvg"
             svgSource="edit_squareRed"
             width={20}
             height={20}
-            // color={theme.colors.error}
           />
         </LinearGradient>
       </Pressable>
