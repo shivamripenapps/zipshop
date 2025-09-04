@@ -4,7 +4,7 @@ import React from 'react';
 import { StyleSheet } from 'react-native';
 
 export const StyleAddressComponent = () => {
-    const { theme } = useTheme();
+  const { theme } = useTheme();
   return StyleSheet.create({
     container: {
       borderColor: '#EFEFEF',
@@ -12,7 +12,7 @@ export const StyleAddressComponent = () => {
       borderRadius: 10,
       width: SCREEN_WIDTH / 1.12,
       marginVertical: responsiveWidth(5),
-      // marginHorizontal: responsiveWidth(800),
+      // marginHorizontal: responsiveWidth(800)
     },
     button: {
       flexDirection: 'row',
@@ -26,6 +26,20 @@ export const StyleAddressComponent = () => {
       backgroundColor: theme.colors.transparent0,
       alignItems: 'center',
       justifyContent: 'center',
+    },
+    linear_place: {
+      width: 68,
+      height: 36,
+      borderRadius: responsiveWidth(1),
+      backgroundColor: theme.colors.transparent0,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    iconRow: {
+      flexDirection: 'row',
+      //   justifyContent: 'space-between',
+      //   alignItems: 'center',
+      marginRight: 10,
     },
   });
 };

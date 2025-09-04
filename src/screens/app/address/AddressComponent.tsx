@@ -1,7 +1,7 @@
 import React from 'react';
 import { CommonBox, CommonImage, CommonText } from '@components';
 import { responsiveWidth } from '@utils';
-import { Pressable } from 'react-native';
+import { View } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import { useTheme } from '@themes';
 import { StyleAddressComponent } from './StyleAddress';
@@ -16,37 +16,46 @@ export const AddressComponent = ({ place, address }: Props) => {
   const styles = StyleAddressComponent();
   return (
     <CommonBox moreStyles={styles.container}>
-      <Pressable
-        style={styles.button}
-        // onPress={() => setVisible(true)}
-      >
+      <View style={styles.iconRow}>
+        {/* place name */}
         <LinearGradient
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 0 }}
-          colors={[theme.colors.logout, theme.colors.logout]}
-          style={styles.linear}>
-          <CommonImage
-            sourceType="localSvg"
-            svgSource="delete"
-            width={20}
-            height={20}
-          />
+          colors={[theme.colors.gradient11, theme.colors.gradient22]}
+          style={styles.linear_place}>
+          <CommonText content={place} />
         </LinearGradient>
-        <LinearGradient
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 0 }}
-          colors={[theme.colors.logout, theme.colors.logout]}
-          style={styles.linear}>
-          <CommonImage
-            sourceType="localSvg"
-            svgSource="edit_squareRed"
-            width={20}
-            height={20}
-          />
-        </LinearGradient>
-      </Pressable>
-      <CommonText size={16} content={place} />
-      <CommonText size={12} content={address} />
+        <View style  = {{flexDirection:'row'}}>
+          {/* right delete button */}
+          <LinearGradient
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 0 }}
+            colors={[theme.colors.logout, theme.colors.logout]}
+            style={styles.linear}>
+            <CommonImage
+              sourceType="localSvg"
+              svgSource="delete"
+              width={20}
+              height={20}
+            />
+          </LinearGradient>
+
+          {/* right edit button */}
+          <LinearGradient
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 0 }}
+            colors={[theme.colors.logout, theme.colors.logout]}
+            style={styles.linear}>
+            <CommonImage
+              sourceType="localSvg"
+              svgSource="edit_squareRed"
+              width={20}
+              height={20}
+            />
+          </LinearGradient>
+        </View>
+      </View>
+      {/* <CommonText size={12} content={address} /> */}
     </CommonBox>
   );
 };

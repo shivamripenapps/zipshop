@@ -1,10 +1,5 @@
 import React from 'react';
-import {
-  CommonBox,
-  ButtonBottom,
-  CommonHeader,
-  CommonText,
-} from '@components';
+import { CommonBox, ButtonBottom, CommonHeader, CommonText } from '@components';
 import { View, Image, Pressable, Text } from 'react-native';
 import { useMyProfileStyles } from './Myprofile_styles';
 import { useTheme } from '@themes';
@@ -13,7 +8,8 @@ import { Delete_white, Edit_square } from '@icons';
 type Prop = {
   url: string;
 };
-export const MyProfile: React.FC<Prop> = ({ url }) => {
+// export const MyProfile: React.FC<Prop> = ({ url }) => {
+export const MyProfile = ({ url }: Prop) => {
   const mystyles_profile = useMyProfileStyles();
   const { theme } = useTheme();
 

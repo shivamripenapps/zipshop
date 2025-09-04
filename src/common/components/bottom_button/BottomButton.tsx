@@ -27,7 +27,7 @@ export const ButtonBottom: React.FC<Props> = ({ title, onPress }) => {
         height={responsiveHeight(5.5)}
         textColor={theme.colors.primary}
         textSize={responsiveFontSize(2.1)}
-        moreButtonStyle={{}}
+        // moreButtonStyle={{}}
       />
     </View>
   );
