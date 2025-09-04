@@ -4,7 +4,7 @@ import { Modal, View, Text, Pressable } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import { useTheme } from '@themes';
 import { Logout } from '@icons';
-import { CommonButton, CommonText } from '@components';
+import { CommonButton, CommonImage, CommonText } from '@components';
 import { useMyDialogStyles } from '../dialog-box/Dialog_Style';
 import { Svg, Path } from 'react-native-svg';
 import { responsiveHeight } from '@utils';
@@ -65,7 +65,12 @@ export const DialogBox: React.FC<Props> = ({
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={styles.iconWrapper}>
-            <Logout width={26} height={26} />
+            <CommonImage
+              sourceType="localSvg"
+              svgSource={'logout'}
+              width={26}
+              height={26}
+            />
           </LinearGradient>
           {/* </View> */}
           {/* Title */}

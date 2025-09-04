@@ -57,5 +57,7 @@ export const lightTheme = {
     borderLine1: '#BBE8FF75',
     textMain: '#172839',
     weight: '#E3F6FF',
+    upload_button: '#3992FE',
+    bell_icon: '#FFFFFF26',
   },
 };

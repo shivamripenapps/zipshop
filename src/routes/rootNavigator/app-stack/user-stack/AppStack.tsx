@@ -1,13 +1,22 @@
 import * as React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
-import { Home, MyProfile, Profile, ProductDetails } from '@screens';
+import {
+  Home,
+  MyProfile,
+  Profile,
+  Address,
+  TermsAndCondition,
+  PrivacyPolicy,
+} from '@screens';
 import { BottomTabNavigator } from '../bottom-stack/BottomNavigator';
 
 const AppStack = createStackNavigator();
 
 export const AppStacks: React.FC = () => {
   return (
-    <AppStack.Navigator initialRouteName="BottomTab">
+    <AppStack.Navigator
+      initialRouteName="Address"
+      screenOptions={{ headerShown: false }}>
       <AppStack.Screen
         name="BottomTab"
         component={BottomTabNavigator}
@@ -24,11 +33,9 @@ export const AppStacks: React.FC = () => {
         options={{ headerShown: false }}
       />
       <AppStack.Screen name="Profile" component={Profile} />
-      {/* <AppStack.Screen
-        name="ProductDetails"
-        component={ProductDetails}
-        options={{ headerShown: false }}
-      /> */}
+      <AppStack.Screen name="TermsAndCondition" component={TermsAndCondition} />
+      <AppStack.Screen name="PrivacyPolicy" component={PrivacyPolicy} />
+      <AppStack.Screen name="Address" component={Address} />
     </AppStack.Navigator>
   );
 };

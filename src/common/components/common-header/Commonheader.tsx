@@ -8,7 +8,7 @@ import { ArrowLeft } from '@icons';
 import { useNavs } from '@hooks';
 
 type Props = {
-  title: string;
+  title?: string;
   icon1?: React.ComponentType<any>;
   icon2?: React.ComponentType<any>;
   showBackButton?: boolean;
@@ -27,9 +27,9 @@ export const CommonHeader: React.FC<Props> = ({
   //   const navigation = useNavs();
   const handleBackPress = () => {
     if (backTo) {
-      useNavs.navigate(backTo); // navigate to given page
+      useNavs.navigate(backTo);
     } else {
-      useNavs.goback(); // default back
+      useNavs.goback();
     }
   };
 

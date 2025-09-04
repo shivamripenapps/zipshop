@@ -1,12 +1,10 @@
-import { Platform, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { useTheme } from '@themes';
 import {
   responsiveHeight,
   responsiveWidth,
   SCREEN_WIDTH,
-  SCREEN_HEIGHT,
   responsiveFontSize,
-  Pixelate,
 } from '@utils';
 
 export const useAppStyles = () => {
@@ -29,6 +27,118 @@ export const useAppStyles = () => {
       backgroundColor: theme.colors.primary,
     },
 
+    //header linear gradient
+    header_gradient: {
+      height: responsiveHeight(15),
+      justifyContent: 'center',
+    },
+
+    //content inside header
+    header_content: {
+      marginTop: responsiveHeight(2.7),
+      marginHorizontal: responsiveWidth(5),
+      height: responsiveHeight(5),
+      paddingBottom: responsiveHeight(1.5),
+      flexDirection: 'row',
+    },
+
+    delivernow: {
+      flexDirection: 'column',
+    },
+
+    address_icon: {
+      flexDirection: 'row',
+    },
+
+    bell_right_icon: {
+      height: 43,
+      width: 43,
+      borderColor: theme.colors.bell_icon,
+      borderWidth: 1,
+      borderRadius: 5,
+      alignItems: 'center',
+      justifyContent: 'center',
+      marginLeft: responsiveWidth(15),
+    },
+
+    wallet_right_icon: {
+      height: 42,
+      width: 42,
+      borderColor: theme.colors.bell_icon,
+      borderWidth: 1,
+      borderRadius: 5,
+      alignItems: 'center',
+      justifyContent: 'center',
+      marginLeft: 9,
+    },
+
+    search_bar: {
+      width: '100%',
+      position: 'relative',
+    },
+
+    order_now: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      marginHorizontal: 20,
+    },
+
+    uploadbox: {
+      height: responsiveHeight(6),
+      width: responsiveHeight(6),
+      borderRadius: 12,
+      backgroundColor: theme.colors.primary,
+      justifyContent: 'center',
+      alignItems: 'center',
+      marginLeft: 15,
+    },
+
+    swiggyBox: {
+      height: responsiveHeight(6),
+      width: responsiveHeight(6),
+      borderRadius: 12,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+
+    upload_view: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+    },
+    upload_container: {
+      marginHorizontal: 20,
+      width: responsiveWidth(90.5),
+      height: responsiveHeight(8.75),
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'flex-start',
+      borderRadius: 12,
+      marginVertical: responsiveHeight(1.5),
+    },
+    uploadText: {
+      flex: 1,
+      marginLeft: 12,
+    },
+
+    //SHOP BY CATEGORY
+    flatlistStyle: {
+      paddingHorizontal: 15,
+      paddingVertical: 3,
+    },
+
+    //recommended styles
+    recommended: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      marginRight: 25,
+      marginTop: 2,
+    },
+
+    flatlist_recommended: {
+      paddingHorizontal: 10,
+    },
     headerContainer: {
       width: '100%',
       backgroundColor: theme.colors.tertiary,
@@ -80,7 +190,6 @@ export const useAppStyles = () => {
     },
 
     text_ban_card: {
-      // bottom : responsiveHeight(),
       marginRight: responsiveWidth(1),
       position: 'absolute',
       fontWeight: 'bold',
@@ -110,10 +219,6 @@ export const useAppStyles = () => {
       position: 'absolute',
       top: responsiveHeight(3),
       bottom: 5,
-      // borderColor: 'red',
-      // borderWidth: 3,
-      // alignContent : 'flex-end',
-      alignSelf: 'center',
       width: responsiveWidth(50),
       height: responsiveHeight(13),
       marginBottom: responsiveHeight(3),
@@ -122,10 +227,7 @@ export const useAppStyles = () => {
     ban_card_discount: {
       position: 'absolute',
       top: 80,
-      // bottom: 5,
-      // left: 5,
-      backgroundColor: theme.colors.primary, // red-ish
-      // backgroundColor: 'red',
+      backgroundColor: theme.colors.primary,
       paddingHorizontal: 6,
       paddingVertical: 2,
       borderRadius: 25,
@@ -163,14 +265,12 @@ export const useAppStyles = () => {
       alignSelf: 'flex-start',
     },
     productName: {
-      // backgroundColor: 'skyblue',
       fontWeight: 'bold',
     },
 
     pcPriceSection: {
       flexDirection: 'row',
       alignItems: 'center',
-      // marginTop: responsiveHeight(1.5),
       padding: responsiveWidth(0.5),
     },
 
@@ -220,17 +320,6 @@ export const useAppStyles = () => {
       paddingVertical: responsiveWidth(2),
     },
 
-    // pcImageOverlay: {
-    //   position: 'absolute',
-    //   right: 1,
-    //   width: responsiveWidth(10),
-    //   height: responsiveWidth(10),
-    //   justifyContent: 'center',
-    //   alignItems: 'center',
-    //   backgroundColor: theme.colors.wishlist,
-    //   borderRadius: responsiveWidth(5),
-    // },
-
     pcImageadditem: {
       position: 'absolute',
       bottom: 5,
@@ -249,44 +338,33 @@ export const useAppStyles = () => {
       right: 10,
       width: 32,
       height: 32,
-      borderRadius: 16, // makes it a perfect circle
-      backgroundColor: theme.colors.wishlist, // or use your theme color
+      borderRadius: 16,
+      backgroundColor: theme.colors.wishlist,
       justifyContent: 'center',
       alignItems: 'center',
-      // zIndex: 10,
-    },
-    heartBackground: {},
-
-    pcHeart: {
-      width: '100%',
-      height: '100%',
-      resizeMode: 'cover',
-      color: theme.colors.primary,
-      position: 'absolute',
     },
 
-    // heartBackground: {
-    //   width: 30,
-    //   height: 30,
-    //   borderRadius: 15,
-    //   // backgroundColor: 'yellow',
-    //   justifyContent: 'center',
-    //   alignItems: 'center',
-    // },
+    pcAddButton: {
+      borderWidth: 1,
+      borderColor: theme.colors.transparent0,
+      borderRadius: 20,
+      alignItems: 'center',
+      width: 105,
+      height: 30,
+      justifyContent: 'center',
+      backgroundColor: theme.colors.primary,
+    },
 
     pcWeightContainer: {
       width: responsiveWidth(25),
       height: responsiveHeight(4),
-
       justifyContent: 'center',
-      // alignItems: 'flex-start',
-      // marginTop: 6,
       padding: responsiveWidth(2),
     },
+
     pcTextContainer: {
       width: responsiveWidth(25),
       height: responsiveHeight(4),
-      // backgroundColor: 'green',
       marginTop: responsiveHeight(1),
     },
 
@@ -296,14 +374,13 @@ export const useAppStyles = () => {
       alignItems: 'center',
       width: responsiveWidth(25),
       height: responsiveHeight(5),
-      // backgroundColor: theme.colors.primary,
     },
 
     pcDiscountBadge: {
       position: 'absolute',
       bottom: 5,
       left: 5,
-      backgroundColor: theme.colors.gradient1, // red-ish
+      backgroundColor: theme.colors.gradient1,
       paddingHorizontal: 6,
       paddingVertical: 2,
       borderRadius: 25,
@@ -313,8 +390,6 @@ export const useAppStyles = () => {
       backgroundColor: theme.colors.weight,
       paddingVertical: 1,
       marginRight: responsiveWidth(10),
-      // padding: responsiveWidth(3),
-      // alignSelf: 'center',
       textAlign: 'center',
     },
 
@@ -328,7 +403,7 @@ export const useAppStyles = () => {
       alignItems: 'center',
       justifyContent: 'center',
       backgroundColor: theme.colors.primary,
-      shadowColor: '#000000',
+      shadowColor: theme.colors.secondary,
       shadowOffset: {
         width: 0,
         height: -2,
@@ -380,6 +455,48 @@ export const useAppStyles = () => {
       color: theme.colors.primary,
       fontSize: responsiveFontSize(2),
       fontWeight: '600',
+    },
+    //search bar
+    searchContainer: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      backgroundColor: theme.colors.transparent0,
+      height: responsiveHeight(1),
+      shadowColor: theme.colors.secondary,
+      shadowOpacity: 0.1,
+      shadowOffset: { width: 0, height: 2 },
+      shadowRadius: 4,
+      elevation: 3,
+      marginBottom: responsiveHeight(4),
+    },
+    backButton: {
+      marginRight: responsiveWidth(2),
+    },
+    searchInput: {
+      backgroundColor: theme.colors.primary,
+      fontSize: 14,
+      height: responsiveHeight(6),
+      borderRadius: 12,
+      width: responsiveWidth(90),
+      marginHorizontal: responsiveWidth(5),
+      marginVertical: responsiveHeight(2),
+      paddingHorizontal: responsiveWidth(6),
+    },
+
+    //header text
+    headerText: {
+      fontSize: responsiveFontSize(2.5),
+      fontWeight: '700',
+      color: theme.colors.primary,
+      marginBottom: responsiveHeight(0.5),
+    },
+    headerAddress: {
+      fontSize: responsiveFontSize(1.5),
+      color: theme.colors.primary,
+    },
+
+    upload: {
+      color: theme.colors.upload_button,
     },
   });
 };
