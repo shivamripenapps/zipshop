@@ -63,9 +63,8 @@
 
 import React from 'react';
 import { View, FlatList } from 'react-native';
-import { CommonBox } from '@components';
+import { CommonBox, CommonHeader } from '@components';
 import { useTheme } from '@themes';
-import { CommonHeader } from 'src/common/components/common-header/Commonheader';
 import { responsiveWidth } from '@utils';
 import { BevarageCard, ProductCard } from '@components';
 

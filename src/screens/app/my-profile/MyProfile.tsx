@@ -1,22 +1,14 @@
 import React from 'react';
 import {
-  BottomButton,
   CommonBox,
-  CommonButton,
+  ButtonBottom,
   CommonHeader,
-  CommonInput,
   CommonText,
 } from '@components';
 import { View, Image, Pressable, Text } from 'react-native';
 import { useMyProfileStyles } from './Myprofile_styles';
 import { useTheme } from '@themes';
 import { Delete_white, Edit_square } from '@icons';
-import {
-  responsiveWidth,
-  responsiveHeight,
-  responsiveFontSize,
-  UtilsFunc,
-} from '@utils';
 
 type Prop = {
   url: string;
@@ -64,15 +56,11 @@ export const MyProfile: React.FC<Prop> = ({ url }) => {
             content="123456789"
             moreStyle={mystyles_profile.input_container}
           />
-          {/* <BottomButton
-            label="Submit"
-            onPress={() => console.log('Submit pressed ✅')}
-          /> */}
         </View>
       </CommonBox>
 
       {/* bottom button */}
-      <BottomButton
+      <ButtonBottom
         title="Save & Update"
         onPress={() => console.log('Submit pressed ✅')}
       />

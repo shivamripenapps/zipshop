@@ -4,7 +4,7 @@ import {
   Home,
   MyProfile,
   Profile,
-  ProductDetails,
+  Address,
   TermsAndCondition,
   PrivacyPolicy,
 } from '@screens';
@@ -15,7 +15,7 @@ const AppStack = createStackNavigator();
 export const AppStacks: React.FC = () => {
   return (
     <AppStack.Navigator
-      initialRouteName="BottomTab"
+      initialRouteName="Address"
       screenOptions={{ headerShown: false }}>
       <AppStack.Screen
         name="BottomTab"
@@ -35,6 +35,7 @@ export const AppStacks: React.FC = () => {
       <AppStack.Screen name="Profile" component={Profile} />
       <AppStack.Screen name="TermsAndCondition" component={TermsAndCondition} />
       <AppStack.Screen name="PrivacyPolicy" component={PrivacyPolicy} />
+      <AppStack.Screen name="Address" component={Address} />
     </AppStack.Navigator>
   );
 };

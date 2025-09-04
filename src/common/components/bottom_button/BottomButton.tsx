@@ -8,31 +8,18 @@ import {
   responsiveWidth,
   UtilsFunc,
 } from '@utils';
+import { StyleBottomButton } from './StyleBottomButton';
 
-interface Props {
+type Props = {
   title: string;
   onPress: () => void;
-}
+};
 
-export const BottomButton = ({ title, onPress }: Props) => {
+export const ButtonBottom: React.FC<Props> = ({ title, onPress }) => {
+  const styles = StyleBottomButton();
   const { theme } = useTheme();
   return (
-    <View
-      style={{
-        alignItems: 'center',
-        justifyContent: 'center',
-        backgroundColor: theme.colors.primary,
-        shadowColor: '#000000',
-        shadowOffset: {
-          width: 0,
-          height: -2,
-        },
-        shadowOpacity: 0.05,
-        shadowRadius: 16,
-        elevation: 8,
-        height: UtilsFunc?.isIos() ? 100 : 90,
-        paddingBottom: 20,
-      }}>
+    <View style={styles.container}>
       <CommonButton
         label={title}
         onPress={onPress}

@@ -83,6 +83,7 @@ import Arrow_downSvg from '../../../assets/icons/list/arrow_down.svg';
 import Bell_whiteSvg from '../../../assets/icons/list/bell_white.svg';
 import WalletSvg from '../../../assets/icons/list/wallet.svg';
 import Upload_arrowSvg from '../../../assets/icons/list/upload_arrow.svg';
+import Edit_squareRedSvg from '../../../assets/icons/list/edit_square_red.svg';
 
 type SvgProps = SvgNativeProps & {
   width?: string | number;
@@ -201,6 +202,9 @@ const Wallet: React.FC<SvgProps> = props => <WalletSvg {...props} />;
 const Upload_arrow: React.FC<SvgProps> = props => (
   <Upload_arrowSvg {...props} />
 );
+const Edit_squareRed: React.FC<SvgProps> = props => (
+  <Edit_squareRedSvg {...props} />
+);
 
 const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   arrow_left: ArrowLeft,
@@ -278,6 +282,7 @@ const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   bell_white: Bell_white,
   wallet: Wallet,
   upload_arrow: Upload_arrow,
+  edit_squareRed: Edit_squareRed,
 };
 
 type Props = {

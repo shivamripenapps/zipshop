@@ -73,4 +73,5 @@ export type IconTypes =
   | 'arrow_down'
   | 'bell_white'
   | 'wallet'
-  | 'upload_arrow';
+  | 'upload_arrow'
+  | 'edit_squareRed';

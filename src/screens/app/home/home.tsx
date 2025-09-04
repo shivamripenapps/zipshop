@@ -10,40 +10,13 @@ import {
 } from '@components';
 import { useAppStyles } from 'src/screens/app/home/Home_styles';
 import { useAuthStyles } from 'src/screens/auth/Auth_Styles';
-import {
-  ArrowRight,
-  Notify_bell,
-  Like,
-  DeliveryIcon,
-  Upload_file,
-  Swiggy,
-  ArrowLeft,
-} from '@icons';
-import {
-  View,
-  ScrollView,
-  FlatList,
-  StatusBar,
-  Platform,
-  Pressable,
-  Text,
-} from 'react-native';
+import { ArrowRight } from '@icons';
+import { View, ScrollView, FlatList, Text } from 'react-native';
 import { useTheme } from '@themes';
 import { BannerCard } from './components/BannerCard';
-import Uploadfile from 'src/screens/app/home/components/DocumentPicker';
 import { TouchableOpacity } from 'react-native';
-import { CommonHeader } from 'src/common/components/common-header/Commonheader';
 import LinearGradient from 'react-native-linear-gradient';
-import { responsiveHeight, responsiveWidth } from '@utils';
 import { TextInput } from 'react-native-gesture-handler';
-// import LinearGradient from 'react-native-linear-gradient';
-import Svg, {
-  Defs,
-  LinearGradient as SvgLinearGradient,
-  Stop,
-  Text as SvgText,
-  SvgXml,
-} from 'react-native-svg';
 
 const product_card = [
   {
@@ -168,33 +141,15 @@ export const Home = () => {
   return (
     // <CommonBox>
     <ScrollView style={{ flex: 1, backgroundColor: theme.colors.primary }}>
-      {/* <CommonHeader
-        // title="Deliver Now"
-        // icon1={Notify_bell}
-        showBackButton={false}
-        moreStyle={{ marginRight: 10 }}
-      /> */}
       <LinearGradient
         colors={[theme.colors.gradient1, theme.colors.gradient2]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 0 }}
-        style={{
-          height: responsiveHeight(15),
-          justifyContent: 'center',
-          // alignItems: 'center',
-        }}>
-        <View
-          style={{
-            marginTop: responsiveHeight(2.7),
-            marginHorizontal: responsiveWidth(5),
-            height: responsiveHeight(5),
-            paddingBottom: responsiveHeight(1.5),
-            flexDirection: 'row',
-            // justifyContent: 'space-between',
-          }}>
-          <View style={{ flexDirection: 'column' }}>
+        style={styles.header_gradient}>
+        <View style={styles.header_content}>
+          <View style={styles.delivernow}>
             <CommonText content="Deliver Now" moreStyle={styles.headerText} />
-            <View style={{ flexDirection: 'row' }}>
+            <View style={styles.address_icon}>
               <CommonText
                 content="6391 Elgin St. Celina, New Delhi"
                 moreStyle={styles.headerAddress}
@@ -207,19 +162,7 @@ export const Home = () => {
               />
             </View>
           </View>
-          <View
-            style={{
-              height: 43,
-              width: 43,
-              borderColor: '#FFFFFF26',
-              // borderColor: 'red',
-              // opacity: '0.15',
-              borderWidth: 1,
-              borderRadius: 5,
-              alignItems: 'center',
-              justifyContent: 'center',
-              marginLeft: responsiveWidth(15),
-            }}>
+          <View style={styles.bell_right_icon}>
             <CommonImage
               sourceType="localSvg"
               svgSource="bell_white"
@@ -227,18 +170,7 @@ export const Home = () => {
               height={24}
             />
           </View>
-          <View
-            style={{
-              height: 42,
-              width: 42,
-              borderColor: '#FFFFFF26',
-              borderWidth: 1,
-              // flex: 1,
-              borderRadius: 5,
-              alignItems: 'center',
-              justifyContent: 'center',
-              marginLeft: 9,
-            }}>
+          <View style={styles.wallet_right_icon}>
             <CommonImage
               sourceType="localSvg"
               svgSource="wallet"
@@ -249,7 +181,7 @@ export const Home = () => {
         </View>
       </LinearGradient>
 
-      <View style={{ width: '100%', position: 'relative' }}>
+      <View style={styles.search_bar}>
         <TouchableOpacity style={styles.searchContainer}>
           <TextInput
             placeholder="Search for Grocery..."
@@ -275,25 +207,13 @@ export const Home = () => {
         url="https://picsum.photos/id/1/200/300"
         label="Shop Dairy Now!"
       />
-      <View
-        style={{
-          flexDirection: 'row',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          marginHorizontal: 20,
-        }}>
+      <View style={styles.order_now}>
         <View style={styles.order_card}>
           <LinearGradient
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 0 }}
             colors={[theme.colors.gradient11, theme.colors.gradient22]}
-            style={{
-              height: responsiveHeight(6),
-              width: responsiveHeight(6),
-              borderRadius: 12,
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}>
+            style={styles.swiggyBox}>
             <CommonImage
               sourceType="localSvg"
               svgSource="swiggy"
@@ -303,7 +223,6 @@ export const Home = () => {
           </LinearGradient>
 
           <View style={{ flex: 1, marginLeft: 12 }}>
-            {/* <Text content="Order between 1 PM – 9 PM today," size={13} /> */}
             <Text>
               Order between
               <Text style={{ fontWeight: 'bold' }}> 1 PM – 9 PM today</Text>
@@ -316,38 +235,15 @@ export const Home = () => {
         </View>
       </View>
 
-      {/* dxfcgvhbjnkml,erdcftvgybhunjimko, */}
-      <View
-        style={{
-          flexDirection: 'row',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-        }}>
+      {/* upload container */}
+      <View style={styles.upload_view}>
         <LinearGradient
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 0 }}
           colors={[theme.colors.gradient11, theme.colors.gradient22]}
-          style={{
-            marginHorizontal: 20,
-            width: responsiveWidth(90.5),
-            height: responsiveHeight(8.75),
-            flexDirection: 'row',
-            alignItems: 'center', // ✅ center vertically
-            justifyContent: 'flex-start', // ✅ align items in row
-            borderRadius: 12,
-            marginVertical: responsiveHeight(1.5),
-          }}>
+          style={styles.upload_container}>
           {/* Left Icon Box */}
-          <View
-            style={{
-              height: responsiveHeight(6),
-              width: responsiveHeight(6),
-              borderRadius: 12,
-              backgroundColor: theme.colors.primary,
-              justifyContent: 'center',
-              alignItems: 'center',
-              marginLeft: 15,
-            }}>
+          <View style={styles.uploadbox}>
             <CommonImage
               sourceType="localSvg"
               svgSource="upload_file"
@@ -357,7 +253,7 @@ export const Home = () => {
           </View>
 
           {/* Middle Text */}
-          <View style={{ flex: 1, marginLeft: 12 }}>
+          <View style={styles.uploadText}>
             <CommonText
               content={'Upload Your\nOrder List Now'}
               size={15}
@@ -370,55 +266,44 @@ export const Home = () => {
         </LinearGradient>
       </View>
 
-      {/* sdxfcgvhbjnklm;,dfcgvhbjnk */}
+      {/* SHOP BY CATEGORY */}
       <View style={{ marginTop: 2 }}>
         <CommonText content="Shop by Category" moreStyle={styles.most_loved} />
         <FlatList
           data={categories}
           numColumns={4}
           keyExtractor={(item, index) => index.toString()}
-          contentContainerStyle={{
-            paddingHorizontal: 15,
-            paddingVertical: 3,
-          }}
+          contentContainerStyle={styles.flatlistStyle}
           renderItem={({ item }) => (
             <BevarageCard url={item.url} name={item.name} />
           )}
         />
       </View>
 
-      <View style={{ marginTop: 2 }}>
-        <View
-          style={{
-            flexDirection: 'row',
-            justifyContent: 'space-between',
-            marginRight: 25,
-          }}>
-          <CommonText
-            content="Recommended Product"
-            moreStyle={styles.most_loved}
-          />
-          <ArrowRight height={20} width={20} />
-        </View>
-        <FlatList
-          data={product_card}
-          horizontal
-          keyExtractor={(item, index) => index.toString()}
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={{ paddingHorizontal: 15 }}
-          renderItem={({ item, index }) => (
-            <ProductCard
-              key={index.toString()}
-              url={item.url}
-              label={item.label}
-              price={item.price}
-              originalPrice={item.originalPrice}
-              weight={item.weight}
-            />
-          )}
+      <View style={styles.recommended}>
+        <CommonText
+          content="Recommended Product"
+          moreStyle={styles.most_loved}
         />
+        <ArrowRight height={20} width={20} />
       </View>
+      <FlatList
+        data={product_card}
+        horizontal
+        keyExtractor={(item, index) => index.toString()}
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.flatlist_recommended}
+        renderItem={({ item, index }) => (
+          <ProductCard
+            key={index.toString()}
+            url={item.url}
+            label={item.label}
+            price={item.price}
+            originalPrice={item.originalPrice}
+            weight={item.weight}
+          />
+        )}
+      />
     </ScrollView>
-    // </CommonBox>
   );
 };
