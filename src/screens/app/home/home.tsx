@@ -6,32 +6,17 @@ import {
   ProductCard,
   BevarageCard,
   CommonImage,
+  ButtonGradient,
 } from '@components';
 import { useAppStyles } from 'src/screens/app/home/Home_styles';
 import { useAuthStyles } from 'src/screens/auth/Auth_Styles';
-import {
-  ArrowRight,
-  Notify_bell,
-  Like,
-  DeliveryIcon,
-  Upload_file,
-} from '@icons';
-import { View, ScrollView, FlatList, StatusBar, Platform } from 'react-native';
+import { ArrowRight } from '@icons';
+import { View, ScrollView, FlatList, Text } from 'react-native';
 import { useTheme } from '@themes';
 import { BannerCard } from './components/BannerCard';
-import Uploadfile from 'src/screens/app/home/components/DocumentPicker';
 import { TouchableOpacity } from 'react-native';
-import { CommonHeader } from 'src/common/components/common-header/Commonheader';
 import LinearGradient from 'react-native-linear-gradient';
-import Svg, {
-  Defs,
-  LinearGradient as SvgLinearGradient,
-  Stop,
-  Text as SvgText,
-} from 'react-native-svg';
-import { responsiveHeight, responsiveWidth } from '@utils';
-
-import { LocationPermissionModal } from '@components';
+import { TextInput } from 'react-native-gesture-handler';
 
 const product_card = [
   {
@@ -155,150 +140,171 @@ export const Home = () => {
   const { theme } = useTheme();
 
   return (
-    <CommonBox>
-      <LocationPermissionModal
-        visible={states.showModal}
-        onGranted={coords => console.log('Location:', coords)}
-        onDismiss={() => setStates(prev => ({ ...prev, showModal: false }))}
-      />
-      <ScrollView style={{ flex: 1 }}>
-        <CommonHeader
-          title="Deliver Now"
-          icon1={Notify_bell}
-          showBackButton={false}
-          moreStyle={{ marginRight: 10 }}
-        />
-
-        <CommonInput
-          placeholder="Search for Grocery..."
-          value={states.product}
-          onChangeText={(val: string) =>
-            setStates(prev => ({ ...prev, product: val }))
-          }
-          placeholderTextColor={theme.colors.subtext}
-          rightIcon="search_new"
-          rightIconHeight={5}
-          rightIconWidth={5}
-          moreContainerStyle={styles.search}
-        />
-
-        <BannerCard
-          url="https://picsum.photos/id/1/200/300"
-          label="Shop Dairy Now!"
-        />
-        <View
-          style={{
-            flexDirection: 'row',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            marginHorizontal: 20,
-          }}>
-          <View style={styles.order_card}>
-            <LinearGradient
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 0 }}
-              colors={[theme.colors.gradient11, theme.colors.gradient22]}
-              style={{
-                height: responsiveHeight(6),
-                width: responsiveHeight(6),
-                borderRadius: 12,
-                justifyContent: 'center',
-                alignItems: 'center',
-              }}>
-              {/* Replace with your scooter/delivery icon */}
-              <CommonImage sourceType="localSvg " svgSource="delivery_icon" />
-            </LinearGradient>
-
-            <View style={{ flex: 1, marginLeft: 12 }}>
+    // <CommonBox>
+    <ScrollView style={{ flex: 1, backgroundColor: theme.colors.primary }}>
+      <LinearGradient
+        colors={[theme.colors.gradient1, theme.colors.gradient2]}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 0 }}
+        style={styles.header_gradient}>
+        <View style={styles.header_content}>
+          <View style={styles.delivernow}>
+            <CommonText content="Deliver Now" moreStyle={styles.headerText} />
+            <View style={styles.address_icon}>
               <CommonText
-                content="Order between 1 PM – 9 PM today,"
-                size={13}
+                content="6391 Elgin St. Celina, New Delhi"
+                moreStyle={styles.headerAddress}
               />
-              <CommonText
-                content=" Receive it by 6 AM – 9 AM tomorrow."
-                size={13}
+              <CommonImage
+                sourceType="localSvg"
+                svgSource="arrow_down"
+                width={20}
+                height={20}
               />
             </View>
           </View>
+          <View style={styles.bell_right_icon}>
+            <CommonImage
+              sourceType="localSvg"
+              svgSource="bell_white"
+              width={24}
+              height={24}
+            />
+          </View>
+          <View style={styles.wallet_right_icon}>
+            <CommonImage
+              sourceType="localSvg"
+              svgSource="wallet"
+              width={24}
+              height={24}
+            />
+          </View>
         </View>
+      </LinearGradient>
+
+      <View style={styles.search_bar}>
+        <TouchableOpacity style={styles.searchContainer}>
+          <TextInput
+            placeholder="Search for Grocery..."
+            value=""
+            placeholderTextColor={theme.colors.subtext}
+            style={styles.searchInput}
+            editable={false}
+          />
+          <CommonImage
+            sourceType="localSvg"
+            svgSource="search_new"
+            width={20}
+            height={20}
+            moreStyles={{
+              position: 'relative',
+              right: 65,
+            }}
+          />
+        </TouchableOpacity>
+      </View>
+
+      <BannerCard
+        url="https://picsum.photos/id/1/200/300"
+        label="Shop Dairy Now!"
+      />
+      <View style={styles.order_now}>
+        <View style={styles.order_card}>
+          <LinearGradient
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 0 }}
+            colors={[theme.colors.gradient11, theme.colors.gradient22]}
+            style={styles.swiggyBox}>
+            <CommonImage
+              sourceType="localSvg"
+              svgSource="swiggy"
+              width={20}
+              height={20}
+            />
+          </LinearGradient>
+
+          <View style={{ flex: 1, marginLeft: 12 }}>
+            <Text>
+              Order between
+              <Text style={{ fontWeight: 'bold' }}> 1 PM – 9 PM today</Text>
+            </Text>
+            <Text>
+              Receive it by
+              <Text style={{ fontWeight: 'bold' }}> 6 AM – 9 AM tomorrow.</Text>
+            </Text>
+          </View>
+        </View>
+      </View>
+
+      {/* upload container */}
+      <View style={styles.upload_view}>
         <LinearGradient
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 0 }}
           colors={[theme.colors.gradient11, theme.colors.gradient22]}
-          style={{
-            marginHorizontal: 20,
-            width: responsiveWidth(90.5),
-            height: responsiveHeight(8.75),
-            justifyContent: 'center',
-            borderRadius: 12,
-            marginTop: 6,
-            marginBottom: 6,
-          }}>
-          <View
-            style={{
-              height: responsiveHeight(6),
-              width: responsiveHeight(6),
-              borderRadius: 12,
-              justifyContent: 'center',
-              alignItems: 'center',
-              backgroundColor: theme.colors.primary,
-              marginLeft: responsiveWidth(4.3),
-            }}>
-            <Upload_file />
-          </View>
-        </LinearGradient>
-
-        <View style={{ marginTop: 2 }}>
-          <CommonText
-            content="Shop by Category"
-            moreStyle={styles.most_loved}
-          />
-          <FlatList
-            data={categories}
-            numColumns={4}
-            keyExtractor={(item, index) => index.toString()}
-            contentContainerStyle={{
-              paddingHorizontal: 15,
-              paddingVertical: 3,
-            }}
-            renderItem={({ item }) => (
-              <BevarageCard url={item.url} name={item.name} />
-            )}
-          />
-        </View>
-
-        <View style={{ marginTop: 2 }}>
-          <View
-            style={{
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-              marginRight: 25,
-            }}>
-            <CommonText
-              content="Recommended Product"
-              moreStyle={styles.most_loved}
+          style={styles.upload_container}>
+          {/* Left Icon Box */}
+          <View style={styles.uploadbox}>
+            <CommonImage
+              sourceType="localSvg"
+              svgSource="upload_file"
+              width={33}
+              height={33}
             />
-            <ArrowRight height={20} width={20} />
           </View>
-          <FlatList
-            data={product_card}
-            horizontal
-            keyExtractor={(item, index) => index.toString()}
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={{ paddingHorizontal: 15 }}
-            renderItem={({ item, index }) => (
-              <ProductCard
-                key={index.toString()}
-                url={item.url}
-                label={item.label}
-                price={item.price}
-                originalPrice={item.originalPrice}
-                weight={item.weight}
-              />
-            )}
+
+          {/* Middle Text */}
+          <View style={styles.uploadText}>
+            <CommonText
+              content={'Upload Your\nOrder List Now'}
+              size={15}
+              moreStyle={{ fontWeight: '600' }}
+            />
+          </View>
+
+          {/* Right Button */}
+          <ButtonGradient title="Upload" source={'upload_arrow'} />
+        </LinearGradient>
+      </View>
+
+      {/* SHOP BY CATEGORY */}
+      <View style={{ marginTop: 2 }}>
+        <CommonText content="Shop by Category" moreStyle={styles.most_loved} />
+        <FlatList
+          data={categories}
+          numColumns={4}
+          keyExtractor={(item, index) => index.toString()}
+          contentContainerStyle={styles.flatlistStyle}
+          renderItem={({ item }) => (
+            <BevarageCard url={item.url} name={item.name} />
+          )}
+        />
+      </View>
+
+      <View style={styles.recommended}>
+        <CommonText
+          content="Recommended Product"
+          moreStyle={styles.most_loved}
+        />
+        <ArrowRight height={20} width={20} />
+      </View>
+      <FlatList
+        data={product_card}
+        horizontal
+        keyExtractor={(item, index) => index.toString()}
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.flatlist_recommended}
+        renderItem={({ item, index }) => (
+          <ProductCard
+            key={index.toString()}
+            url={item.url}
+            label={item.label}
+            price={item.price}
+            originalPrice={item.originalPrice}
+            weight={item.weight}
           />
-        </View>
-      </ScrollView>
-    </CommonBox>
+        )}
+      />
+    </ScrollView>
   );
 };

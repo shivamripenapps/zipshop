@@ -63,9 +63,15 @@ export type IconTypes =
   | 'verify_user'
   | 'logout'
   | 'upload_file'
-  
+  | 'delivery_new'
   | 'wishlist'
   | 'user'
   | 'referral_code'
   | 'verified'
-  | 'allow_location';
+  | 'allow_location'
+  | 'swiggy'
+  | 'arrow_down'
+  | 'bell_white'
+  | 'wallet'
+  | 'upload_arrow'
+  | 'edit_squareRed';

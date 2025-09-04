@@ -32,7 +32,7 @@ export const BannerCard: React.FC<Props2> = ({
           width={'100%'}
           height={'100%'}
           resizeMode="cover"
-          moreStyles={{ opacity: 0.6 }}
+          // moreStyles={{ opacity: 0.6 }}
         />
       </View>
 
@@ -43,7 +43,6 @@ export const BannerCard: React.FC<Props2> = ({
           size={responsiveFontSize(2.1)}
           moreStyle={styles.text_ban_card}
         />
-
       </View>
     </View>
   );

@@ -23,25 +23,28 @@ export const Categories = () => {
   const { theme } = useTheme();
   const [showProductModal, setShowProductModal] = useState(true);
   return (
-    <CommonBox>
+    <>
       <CommonHeader title="Atta & Rice" showBackButton={true} />
       <ProductBottomModal
         visible={showProductModal}
         onClose={() => setShowProductModal(false)}
       />
       <View style={{ flexDirection: 'row', flex: 1, marginTop: 10 }}>
-        {/* LEFT: Category List */}
-        <FlatList
-          data={categories}
-          keyExtractor={item => item.id.toString()}
-          style={{
-            width: responsiveWidth(25),
-          }}
-          renderItem={({ item }) => (
-            <BevarageCard url={item.image} name={item.name} />
-          )}
-        />
-
+        <View>
+          {/* LEFT: Category List */}
+          <FlatList
+            // indicatorStyle='orange'
+            scrollEnabled
+            data={categories}
+            keyExtractor={item => item.id.toString()}
+            style={{
+              width: responsiveWidth(25),
+            }}
+            renderItem={({ item }) => (
+              <BevarageCard url={item.image} name={item.name} />
+            )}
+          />
+        </View>
         {/* RIGHT: Products Grid */}
         <FlatList
           data={product_card}
@@ -60,6 +63,6 @@ export const Categories = () => {
           )}
         />
       </View>
-    </CommonBox>
+    </>
   );
 };

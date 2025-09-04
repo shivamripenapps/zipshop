@@ -1,6 +1,3 @@
-
-
-
 import React from 'react';
 
 import { CommonImage } from '@components';
@@ -10,8 +7,7 @@ import { responsiveWidth } from '@utils';
 import { IconTypes } from '@icons';
 
 type Props = {
-  source: keyof typeof IconTypes; // pass the name of the icon
-  // color?: string;
+  source: IconTypes;
 };
 
 export const IconBackground: React.FC<Props> = ({ source }) => {

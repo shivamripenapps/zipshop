@@ -201,6 +201,6 @@ export const ProductDetails = () => {
           )}
         </View>
       </View>
-    </>
+      </>
   );
 };

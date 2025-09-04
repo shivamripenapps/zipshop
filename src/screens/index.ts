@@ -13,9 +13,10 @@ import { Favourite } from './app/favourites/favourites';
 import { MyCart } from './app/mycart/MyCart';
 import { Profile } from './app/profile/profile';
 import { MyProfile } from './app/my-profile/MyProfile';
-import { ProductDetails } from './app/product-details';
+// import { ProductDetails } from './app/product-details';
 import { TermsAndCondition } from './auth/terms&condition';
 import { PrivacyPolicy } from './auth/privacy-policy';
+import { Address } from './app/address/Address';
 
 export {
   Splash,
@@ -33,7 +34,8 @@ export {
   CreateAccount,
   AddAddress,
   MyProfile,
-  ProductDetails,
+  // ProductDetails,
   TermsAndCondition,
   PrivacyPolicy,
+  Address,
 };

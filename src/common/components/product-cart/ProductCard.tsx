@@ -13,7 +13,7 @@ import Svg, {
 import { responsiveHeight, responsiveWidth } from '@utils';
 type Props = {
   url: string;
-  label: string;
+  label?: string;
   price?: number;
   originalPrice?: number;
   weight?: string;

@@ -77,6 +77,13 @@ import UserSvg from '../../../assets/icons/list/user.svg';
 import ReferralCodeSvg from '../../../assets/icons/list/referral_code.svg';
 import VerifiedSvg from '../../../assets/icons/list/verified.svg';
 import AllowLocationSvg from '../../../assets/icons/list/allow_location.svg';
+import Delivery_newSvg from '../../../assets/icons/list/delivery_new.svg';
+import SwiggySvg from '../../../assets/icons/list/swiggy.svg';
+import Arrow_downSvg from '../../../assets/icons/list/arrow_down.svg';
+import Bell_whiteSvg from '../../../assets/icons/list/bell_white.svg';
+import WalletSvg from '../../../assets/icons/list/wallet.svg';
+import Upload_arrowSvg from '../../../assets/icons/list/upload_arrow.svg';
+import Edit_squareRedSvg from '../../../assets/icons/list/edit_squareRed.svg';
 
 type SvgProps = SvgNativeProps & {
   width?: string | number;
@@ -185,6 +192,19 @@ const Verified: React.FC<SvgProps> = props => <VerifiedSvg {...props} />;
 const AllowLocation: React.FC<SvgProps> = props => (
   <AllowLocationSvg {...props} />
 );
+const Delivery_new: React.FC<SvgProps> = props => (
+  <Delivery_newSvg {...props} />
+);
+const Swiggy: React.FC<SvgProps> = props => <SwiggySvg {...props} />;
+const Arrow_down: React.FC<SvgProps> = props => <Arrow_downSvg {...props} />;
+const Bell_white: React.FC<SvgProps> = props => <Bell_whiteSvg {...props} />;
+const Wallet: React.FC<SvgProps> = props => <WalletSvg {...props} />;
+const Upload_arrow: React.FC<SvgProps> = props => (
+  <Upload_arrowSvg {...props} />
+);
+const Edit_squareRed: React.FC<SvgProps> = props => (
+  <Edit_squareRedSvg {...props} />
+);
 
 const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   arrow_left: ArrowLeft,
@@ -256,6 +276,13 @@ const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   referral_code: ReferralCode,
   verified: Verified,
   allow_location: AllowLocation,
+  delivery_new: Delivery_new,
+  swiggy: Swiggy,
+  arrow_down: Arrow_down,
+  bell_white: Bell_white,
+  wallet: Wallet,
+  upload_arrow: Upload_arrow,
+  edit_squareRed: Edit_squareRed,
 };
 
 type Props = {

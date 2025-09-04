@@ -6,7 +6,6 @@ import { CommonText } from './common-text/CommonText';
 import { CommonImage } from './common-image/CommonImage';
 import { CommonButton } from './common-button/CommonButton';
 import { CommonInput } from './common-input/CommonInput';
-// import {CommonHTMLText} from './common-text/CommonHTMLText';
 import { CommonPopup } from './common-popup/CommonPopup';
 import { CommonErrorScreen } from './common-modals/common-error-screen/CommonErrorScreen';
 import { ImageViewModal } from './common-modals/view-modal/ImageViewModal';
@@ -21,9 +20,8 @@ import { BevarageCard } from './bevarage-box/BevarageCard';
 import { CommonHeader } from './common-header/Commonheader';
 import { GradientProgressBar } from './gradient-progress-bar';
 import { AppBottom } from './app-bottom';
-import { LocationPermissionModal } from './location-permission-modal';
-import { ProductBottomModal } from './product-bottom-modal';
-import { CartSuggest } from './cart-suggest';
+import { ButtonBottom } from './bottom_button/BottomButton';
+import { ButtonGradient } from '../components/button-gradient/ButtonGradient';
 
 export {
   CommonBox,
@@ -34,7 +32,6 @@ export {
   CommonImage,
   CommonButton,
   CommonInput,
-  // CommonHTMLText,
   CommonPopup,
   CommonErrorScreen,
   ImageViewModal,
@@ -48,8 +45,7 @@ export {
   BevarageCard,
   CommonHeader,
   GradientProgressBar,
-  AppBottom,
-  LocationPermissionModal,
-  ProductBottomModal,
-  CartSuggest,
+  AppBottom, //terms and condition / privacy policy for auth
+  ButtonBottom, // buttom with button for app
+  ButtonGradient,
 };
