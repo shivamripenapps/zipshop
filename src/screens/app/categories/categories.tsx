@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { View, FlatList } from 'react-native';
 import { CommonBox, CommonHeader, ProductBottomModal } from '@components';
 import { useTheme } from '@themes';
@@ -21,11 +21,14 @@ const product_card = Array.from({ length: 10 }, (_, i) => ({
 }));
 export const Categories = () => {
   const { theme } = useTheme();
-
+  const [showProductModal, setShowProductModal] = useState(true);
   return (
     <CommonBox>
       <CommonHeader title="Atta & Rice" showBackButton={true} />
-      <ProductBottomModal visible={true} />
+      <ProductBottomModal
+        visible={showProductModal}
+        onClose={() => setShowProductModal(false)}
+      />
       <View style={{ flexDirection: 'row', flex: 1, marginTop: 10 }}>
         {/* LEFT: Category List */}
         <FlatList
