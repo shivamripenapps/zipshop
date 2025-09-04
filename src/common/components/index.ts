@@ -22,6 +22,8 @@ import { CommonHeader } from './common-header/Commonheader';
 import { GradientProgressBar } from './gradient-progress-bar';
 import { AppBottom } from './app-bottom';
 import { LocationPermissionModal } from './location-permission-modal';
+import { ProductBottomModal } from './product-bottom-modal';
+import { CartSuggest } from './cart-suggest';
 
 export {
   CommonBox,
@@ -48,4 +50,6 @@ export {
   GradientProgressBar,
   AppBottom,
   LocationPermissionModal,
+  ProductBottomModal,
+  CartSuggest,
 };

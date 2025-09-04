@@ -1,11 +1,9 @@
 import React from 'react';
 import { View, FlatList } from 'react-native';
-import { CommonBox } from '@components';
+import { CommonBox, CommonHeader, ProductBottomModal } from '@components';
 import { useTheme } from '@themes';
-import { CommonHeader } from 'src/common/components/common-header/Commonheader';
 import { responsiveWidth } from '@utils';
 import { BevarageCard, ProductCard } from '@components';
-import { ProductBottomSheet } from './ProductBottomSheet';
 
 const categories = Array.from({ length: 14 }, (_, i) => ({
   id: i + 1,
@@ -27,8 +25,7 @@ export const Categories = () => {
   return (
     <CommonBox>
       <CommonHeader title="Atta & Rice" showBackButton={true} />
-      <ProductBottomSheet visible={true} />
-
+      <ProductBottomModal visible={true} />
       <View style={{ flexDirection: 'row', flex: 1, marginTop: 10 }}>
         {/* LEFT: Category List */}
         <FlatList

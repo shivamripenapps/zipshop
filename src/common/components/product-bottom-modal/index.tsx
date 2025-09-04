@@ -1,14 +1,16 @@
 import React, { useEffect, useRef } from 'react';
 import { Modal, View, Text, Animated } from 'react-native';
-import { useLocationPermissionModalStyles } from './style';
-import { BevarageCard } from '@components';
-import { CartSuggest } from './CartSuggest';
+import { useProductBottomModalStyles } from './style';
+import { CommonText, CartSuggest, CommonImage } from '@components';
+import { Pixelate } from '@utils';
+import { useTheme } from '@themes';
+import { Close } from '@icons';
 
 type Props = {
   visible: boolean;
 };
 
-export function ProductBottomSheet({ visible }: Props) {
+export function ProductBottomModal({ visible }: Props) {
   const opacity = useRef(new Animated.Value(0)).current;
   const scale = useRef(new Animated.Value(0.95)).current;
 
@@ -32,7 +34,8 @@ export function ProductBottomSheet({ visible }: Props) {
     }
   }, [visible, opacity, scale]);
 
-  const styles = useLocationPermissionModalStyles();
+  const styles = useProductBottomModalStyles();
+  const { theme } = useTheme();
 
   return (
     <Modal
@@ -42,11 +45,31 @@ export function ProductBottomSheet({ visible }: Props) {
       statusBarTranslucent>
       <Animated.View style={[styles.backdrop, { opacity }]} />
       <View style={styles.centerWrap}>
+        <View style={styles.closeButton}>
+          <CommonImage
+            sourceType="localSvg"
+            svgSource={'close'}
+            width={20}
+            height={20}
+          />
+        </View>
+
         <Animated.View style={[styles.card, { transform: [{ scale }] }]}>
-          <Text style={styles.title}>
-            India gate gold standard{'\n'}classic basmati rice
-          </Text>
-          <CartSuggest />  
+          <CommonText
+            content={'India gate gold standard\nclassic basmati rice'}
+            size={Pixelate.fontPixel(24)}
+            moreStyle={styles.title}
+          />
+          <CartSuggest
+            source="https://picsum.photos/id/1/200/300"
+            weight="5 Kg"
+            price="₹416"
+          />
+          <CartSuggest
+            source="https://picsum.photos/id/1/200/300"
+            weight="10 Kg"
+            price="₹832"
+          />
         </Animated.View>
       </View>
     </Modal>

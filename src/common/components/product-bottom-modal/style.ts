@@ -1,8 +1,8 @@
 import { useTheme } from '@themes';
-import { responsiveHeight } from '@utils';
+import { Pixelate, responsiveHeight } from '@utils';
 import { StyleSheet } from 'react-native';
 
-export const useLocationPermissionModalStyles = () => {
+export const useProductBottomModalStyles = () => {
   const { theme } = useTheme();
   return StyleSheet.create({
     backdrop: {
@@ -19,9 +19,9 @@ export const useLocationPermissionModalStyles = () => {
       backgroundColor: theme.colors.primary,
       borderTopEndRadius: 28,
       borderTopStartRadius: 28,
-      paddingHorizontal: 24,
-      paddingTop: 26,
-      paddingBottom: 18,
+      paddingHorizontal: responsiveHeight(2),
+      paddingBottom: responsiveHeight(3.2),
+      paddingTop: responsiveHeight(3),
       alignItems: 'center',
       shadowColor: theme.colors.black,
       shadowOpacity: 0.1,
@@ -31,11 +31,21 @@ export const useLocationPermissionModalStyles = () => {
     },
 
     title: {
-      fontSize: 24,
-      fontWeight: '700',
-      color: '#0E1220',
+      fontWeight: 'bold',
+      color: theme.colors.textMain,
       alignSelf: 'flex-start',
-      marginVertical: 4,
+      marginVertical: Pixelate.fontPixel(10),
+    },
+    closeButton: {
+      height: 40,
+      width: 40,
+      backgroundColor: theme.colors.primary,
+      borderRadius: '50%',
+      alignSelf: 'flex-end',
+      marginRight: 20,
+      marginBottom: 10,
+      alignItems: 'center',
+      justifyContent: 'center',
     },
   });
 };
