@@ -25,16 +25,14 @@ export const BannerCard: React.FC<Props2> = ({
 
   return (
     <View style={styles.box}>
-      <View style={styles.bannerImageContainer}>
-        <CommonImage
-          sourceType="url"
-          source={url}
-          width={'100%'}
-          height={'100%'}
-          resizeMode="cover"
-          // moreStyles={{ opacity: 0.6 }}
-        />
-      </View>
+      <CommonImage
+        sourceType="url"
+        source={url}
+        width={'100%'}
+        height={'100%'}
+        resizeMode="cover"
+        // moreStyles={{ opacity: 0.6 }}
+      />
 
       <View style={styles.ban_card_box}>
         <CommonText

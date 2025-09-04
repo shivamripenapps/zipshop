@@ -15,7 +15,7 @@ const AppStack = createStackNavigator();
 export const AppStacks: React.FC = () => {
   return (
     <AppStack.Navigator
-      initialRouteName="Address"
+      initialRouteName="Home"
       screenOptions={{ headerShown: false }}>
       <AppStack.Screen
         name="BottomTab"

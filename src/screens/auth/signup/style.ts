@@ -50,7 +50,7 @@ export const SignUpStyles = () => {
     linkText: {
       fontSize: responsiveFontSize(2),
       textDecorationLine: 'underline',
-      color: theme.colors.logoHeading,
+      color: theme.colors.upload_button,
     },
     button: {
       fontWeight: 600,
@@ -71,7 +71,7 @@ export const SignUpStyles = () => {
       marginBottom: responsiveHeight(16),
     },
     login_link: {
-      color: theme.colors.logoHeading,
+      color: theme.colors.upload_button,
       alignSelf: 'center',
       fontWeight: 'bold',
       fontSize: responsiveFontSize(2),

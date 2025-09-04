@@ -38,7 +38,7 @@ export const ButtonGradient: React.FC<Props> = ({
             height={responsiveHeight(2)}
           />
 
-          <CommonText content={title} />
+          <CommonText content={title} color={theme.colors.gradient1} />
         </Pressable>
       </LinearGradient>
     </Pressable>

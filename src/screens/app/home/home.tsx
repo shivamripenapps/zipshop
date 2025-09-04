@@ -141,7 +141,9 @@ export const Home = () => {
 
   return (
     // <CommonBox>
-    <ScrollView style={{ flex: 1, backgroundColor: theme.colors.primary }}>
+    <ScrollView
+      style={{ flex: 1, backgroundColor: theme.colors.primary }}
+      contentContainerStyle={{ paddingBottom: 20 }}>
       <LinearGradient
         colors={[theme.colors.gradient1, theme.colors.gradient2]}
         start={{ x: 0, y: 0 }}
@@ -163,6 +165,7 @@ export const Home = () => {
               />
             </View>
           </View>
+
           <View style={styles.bell_right_icon}>
             <CommonImage
               sourceType="localSvg"
@@ -181,29 +184,25 @@ export const Home = () => {
           </View>
         </View>
       </LinearGradient>
+      <TouchableOpacity style={styles.searchContainer}>
+        <CommonInput
+          placeholder="Search for Grocery..."
+          value=""
+          placeholderTextColor={theme.colors.subtext}
+          moreContainerStyle={styles.searchInput}
+          editable={false}
+        />
 
-      <View style={styles.search_bar}>
-        <TouchableOpacity style={styles.searchContainer}>
-          <TextInput
-            placeholder="Search for Grocery..."
-            value=""
-            placeholderTextColor={theme.colors.subtext}
-            style={styles.searchInput}
-            editable={false}
-          />
-          <CommonImage
-            sourceType="localSvg"
-            svgSource="search_new"
-            width={20}
-            height={20}
-            moreStyles={{
-              position: 'relative',
-              right: 65,
-            }}
-          />
-        </TouchableOpacity>
-      </View>
-
+        <CommonImage
+          sourceType="localSvg"
+          svgSource="search_new"
+          width={20}
+          height={20}
+          moreStyles={{
+            marginRight: 10,
+          }}
+        />
+      </TouchableOpacity>
       <BannerCard
         url="https://picsum.photos/id/1/200/300"
         label="Shop Dairy Now!"
