@@ -17,6 +17,9 @@ import { MyProfile } from './app/my-profile/MyProfile';
 import { TermsAndCondition } from './auth/terms&condition';
 import { PrivacyPolicy } from './auth/privacy-policy';
 import { Address } from './app/address/Address';
+import { SearchScreen } from './app/search-screen/SearchScreen';
+import { UploadList } from './app/upload-list/UploadList';
+
 
 export {
   Splash,
@@ -38,4 +41,6 @@ export {
   TermsAndCondition,
   PrivacyPolicy,
   Address,
+  SearchScreen,
+  UploadList,
 };

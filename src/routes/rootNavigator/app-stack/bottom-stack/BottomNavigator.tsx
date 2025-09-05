@@ -3,7 +3,14 @@ import { View } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createStackNavigator } from '@react-navigation/stack';
 import { UtilsFunc } from '@utils';
-import { Home, Categories, Favourite, Profile, MyProfile } from '@screens';
+import {
+  Home,
+  Categories,
+  Favourite,
+  Profile,
+  MyProfile,
+  // UploadList,
+} from '@screens';
 import {
   myProfile,
   Home_unfocused,
@@ -24,6 +31,7 @@ function ProfileStack() {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       <Stack.Screen name="ProfileHome" component={Profile} />
+      {/* <Stack.Screen name="UploadList" component={UploadList} /> */}
     </Stack.Navigator>
   );
 }

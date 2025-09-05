@@ -1,6 +1,5 @@
 import { useTheme } from '@themes';
 import { responsiveWidth, SCREEN_WIDTH } from '@utils';
-import React from 'react';
 import { StyleSheet } from 'react-native';
 
 export const StyleAddressComponent = () => {
@@ -37,8 +36,8 @@ export const StyleAddressComponent = () => {
     },
     iconRow: {
       flexDirection: 'row',
-      //   justifyContent: 'space-between',
-      //   alignItems: 'center',
+      justifyContent: 'space-between',
+      alignItems: 'center',
       marginRight: 10,
     },
   });

@@ -75,6 +75,9 @@ import Bell_white from './list/bell_white.svg';
 import Wallet from './list/wallet.svg';
 import Upload_arrow from './list/upload_arrow.svg';
 import Edit_squareRed from './list/edit_squareRed.svg';
+import Uploadcamera from './list/uploadcamera.svg';
+import Upload_picture from './list/upload_picture.svg';
+import Vector_upload from './list/vector_upload.svg';
 
 export {
   IconTypes,
@@ -153,4 +156,7 @@ export {
   Wallet,
   Upload_arrow,
   Edit_squareRed,
+  Uploadcamera,
+  Upload_picture,
+  Vector_upload,
 };

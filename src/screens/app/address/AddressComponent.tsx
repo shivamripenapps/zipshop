@@ -25,7 +25,7 @@ export const AddressComponent = ({ place, address }: Props) => {
           style={styles.linear_place}>
           <CommonText content={place} />
         </LinearGradient>
-        <View style  = {{flexDirection:'row'}}>
+        <View style={{ flexDirection: 'row', gap: 10 }}>
           {/* right delete button */}
           <LinearGradient
             start={{ x: 0, y: 0 }}
@@ -55,7 +55,9 @@ export const AddressComponent = ({ place, address }: Props) => {
           </LinearGradient>
         </View>
       </View>
-      {/* <CommonText size={12} content={address} /> */}
+      <View>
+        <CommonText size={12} content={address} />
+      </View>
     </CommonBox>
   );
 };

@@ -9,9 +9,14 @@ import { responsiveFontSize, responsiveHeight, responsiveWidth } from '@utils';
 type Props2 = {
   url: string;
   name: string;
+  onPress?: () => void;
 };
 
-export const BevarageCard: React.FC<Props2> = ({ url = '', name = '' }) => {
+export const BevarageCard: React.FC<Props2> = ({
+  url = '',
+  name = '',
+  onPress,
+}) => {
   const styles = useBevStyles();
   const { theme } = useTheme();
   // const navigation = useNavs();
@@ -22,9 +27,7 @@ export const BevarageCard: React.FC<Props2> = ({ url = '', name = '' }) => {
   };
 
   return (
-    <TouchableOpacity
-      onPress={() => console.log('Pressed')}
-      style={styles.beverageCardContainer}>
+    <TouchableOpacity onPress={onPress} style={styles.beverageCardContainer}>
       <LinearGradient
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 0 }}

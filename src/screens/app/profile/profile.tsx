@@ -12,6 +12,7 @@ import { responsiveWidth } from '@utils';
 import { IconBackground } from 'src/common/components/icon-background/IconBack';
 import { DialogBox } from './component/dialog-box/DialogBox';
 import { useState } from 'react';
+import { useNavs } from '@hooks';
 
 export const Profile = () => {
   const styles_profile = useProfileStyles();
@@ -106,8 +107,10 @@ export const Profile = () => {
           visible={visible}
           setVisible={setVisible}
           onConfirm={() => {
-            setVisible(false);
-            console.log('User logged out ✅');
+            useNavs.reset({
+              index: 0,
+              routes: [{ name: 'AuthStacks' }],
+            });
           }}
         />
       </View>

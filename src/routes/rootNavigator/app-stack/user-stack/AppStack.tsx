@@ -7,6 +7,9 @@ import {
   TermsAndCondition,
   PrivacyPolicy,
   MyProfile,
+  SearchScreen,
+  UploadList,
+  Categories,
 } from '@screens';
 import { BottomTabNavigator } from '../bottom-stack/BottomNavigator';
 
@@ -36,6 +39,9 @@ export const AppStacks: React.FC = () => {
       <AppStack.Screen name="TermsAndCondition" component={TermsAndCondition} />
       <AppStack.Screen name="PrivacyPolicy" component={PrivacyPolicy} />
       <AppStack.Screen name="Address" component={Address} />
+      <AppStack.Screen name="SearchScreen" component={SearchScreen} />
+      <AppStack.Screen name="UploadList" component={UploadList} />
+      <AppStack.Screen name="Categories" component={Categories} />
     </AppStack.Navigator>
   );
 };

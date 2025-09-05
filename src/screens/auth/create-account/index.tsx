@@ -125,7 +125,7 @@ export const CreateAccount = () => {
         leftIconWidth={7}
       />
       <CommonInput
-        value={phone}
+        value={phone ?? ''}
         editable={false}
         moreContainerStyle={styles.input}
         inputStyle={styles.inputTitle}
@@ -145,7 +145,10 @@ export const CreateAccount = () => {
         moreButtonStyle={[styles.button, { opacity: isEmailValid ? 1 : 0.4 }]}
         onPress={() => {
           if (isEmailValid) {
-            useNavs.navigate('Login');
+            useNavs.reset({
+              index: 0,
+              routes: [{ name: 'AppStacks' }],
+            });
           }
         }}
       />

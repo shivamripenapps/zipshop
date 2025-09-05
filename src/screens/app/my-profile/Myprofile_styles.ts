@@ -31,7 +31,7 @@ export const useMyProfileStyles = () => {
     myprofile_avatar: {
       width: 100,
       height: 100,
-      backgroundColor: 'skyblue',
+      // backgroundColor: 'skyblue',
       borderRadius: 50,
       marginRight: 12,
     },
@@ -60,5 +60,3 @@ export const useMyProfileStyles = () => {
     },
   });
 };
-
-

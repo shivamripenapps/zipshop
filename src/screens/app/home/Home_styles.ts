@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 import { useTheme } from '@themes';
 import {
   responsiveHeight,
@@ -36,10 +36,12 @@ export const useAppStyles = () => {
     //content inside header
     header_content: {
       marginTop: responsiveHeight(2.7),
-      marginHorizontal: responsiveWidth(5),
+      marginHorizontal: responsiveWidth(5.6),
       height: responsiveHeight(5),
       paddingBottom: responsiveHeight(1.5),
       flexDirection: 'row',
+      justifyContent: 'space-between',
+      width: SCREEN_WIDTH / 1.13,
     },
 
     delivernow: {
@@ -58,7 +60,7 @@ export const useAppStyles = () => {
       borderRadius: 5,
       alignItems: 'center',
       justifyContent: 'center',
-      marginLeft: responsiveWidth(15),
+      marginLeft: responsiveWidth(13),
     },
 
     wallet_right_icon: {
@@ -69,7 +71,7 @@ export const useAppStyles = () => {
       borderRadius: 5,
       alignItems: 'center',
       justifyContent: 'center',
-      marginLeft: 9,
+      // marginLeft: 10,
     },
 
     search_bar: {
@@ -82,6 +84,7 @@ export const useAppStyles = () => {
       alignItems: 'center',
       justifyContent: 'space-between',
       marginHorizontal: 20,
+      marginVertical: responsiveHeight(1),
     },
 
     uploadbox: {
@@ -107,16 +110,32 @@ export const useAppStyles = () => {
       alignItems: 'center',
       justifyContent: 'space-between',
     },
+
     upload_container: {
+      marginHorizontal: 1,
+      width: responsiveWidth(Platform.OS === 'ios' ? 90.5 : 89.8),
+      height: responsiveHeight(Platform.OS === 'ios' ? 8.75 : 8.6),
+      flexDirection: 'row',
+      alignItems: 'center',
+      borderRadius: 13,
+      paddingVertical: 1,
+      paddingHorizontal: 1,
+      backgroundColor: theme.colors.primary,
+    },
+
+    gradient_border: {
       marginHorizontal: 20,
-      width: responsiveWidth(90.5),
-      height: responsiveHeight(8.75),
+      // width: responsiveWidth(90.5),
+      width: responsiveWidth(Platform.OS === 'ios' ? 90.6 : 90.5),
+      // height: responsiveHeight(8.75),
+      height: responsiveHeight(Platform.OS === 'ios' ? 8.75 : 8.9),
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'flex-start',
-      borderRadius: 12,
+      borderRadius: 14,
       marginVertical: responsiveHeight(1.5),
     },
+
     uploadText: {
       flex: 1,
       marginLeft: 12,
@@ -169,7 +188,7 @@ export const useAppStyles = () => {
       width: responsiveWidth(90),
       height: responsiveHeight(16),
       backgroundColor: '#ccc',
-      marginHorizontal: 20,
+      marginHorizontal: 9,
       marginVertical: 10,
       justifyContent: 'center',
       alignItems: 'center',
@@ -237,9 +256,10 @@ export const useAppStyles = () => {
 
     most_loved: {
       fontWeight: 'bold',
-      fontSize: 16,
+      // fontSize = responsiveFontSize(Platform.OS === 'ios' ? 3 : 2.8),
       marginLeft: 20,
-      marginBottom: 20,
+      marginTop: responsiveHeight(1.5),
+      marginBottom: responsiveHeight(1),
     },
 
     // product card styles
@@ -458,29 +478,33 @@ export const useAppStyles = () => {
     },
     //search bar
     searchContainer: {
+      alignSelf: 'center',
       flexDirection: 'row',
       alignItems: 'center',
-      backgroundColor: theme.colors.transparent0,
-      height: responsiveHeight(1),
-      shadowColor: theme.colors.secondary,
+      justifyContent: 'space-between',
+      backgroundColor: theme.colors.primary,
+      // backgroundColor: 'red',
+      height: responsiveHeight(5),
+      width: SCREEN_WIDTH / 1.12,
+      borderRadius: 10,
+      shadowColor: theme.colors.black,
       shadowOpacity: 0.1,
-      shadowOffset: { width: 0, height: 2 },
+      shadowOffset: { width: 0, height: 5 },
       shadowRadius: 4,
-      elevation: 3,
-      marginBottom: responsiveHeight(4),
+      elevation: 5,
+      marginBottom: responsiveHeight(1),
+      marginTop: responsiveHeight(-2),
     },
     backButton: {
       marginRight: responsiveWidth(2),
     },
     searchInput: {
-      backgroundColor: theme.colors.primary,
-      fontSize: 14,
-      height: responsiveHeight(6),
-      borderRadius: 12,
-      width: responsiveWidth(90),
-      marginHorizontal: responsiveWidth(5),
-      marginVertical: responsiveHeight(2),
-      paddingHorizontal: responsiveWidth(6),
+      backgroundColor: theme.colors.transparent0,
+      paddingLeft: responsiveWidth(5),
+      width: SCREEN_WIDTH / 1.1,
+      flex: 1,
+      height: responsiveHeight(3),
+      marginLeft: 0,
     },
 
     //header text

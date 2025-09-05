@@ -51,6 +51,7 @@ type Props = {
   rightIconHeight?: number;
   textAlignVertical?: 'top' | 'bottom' | 'left' | 'right';
   onPressRightIcon?: (text: string) => void;
+  onPressLeftIcon?: (text: string) => void;
   msgError?: string;
   onFocus?: () => void;
   onBlur?: () => void;
@@ -109,6 +110,7 @@ export const CommonInput: React.FC<Props> = ({
   disableError = false,
   renderLeftIcon,
   renderRightIcon,
+  onPressLeftIcon,
 }) => {
   // const { selectedLang } = useSelector((state: RootState) => state.lang);
   // const updatedPlaceholder =

@@ -1,17 +1,26 @@
 import React from 'react';
-import { CommonBox, ButtonBottom, CommonHeader, CommonText } from '@components';
+import {
+  CommonBox,
+  ButtonBottom,
+  CommonHeader,
+  CommonText,
+  CommonImage,
+} from '@components';
 import { View, Image, Pressable, Text } from 'react-native';
 import { useMyProfileStyles } from './Myprofile_styles';
 import { useTheme } from '@themes';
 import { Delete_white, Edit_square } from '@icons';
+import { useRoute } from '@react-navigation/native';
 
-type Prop = {
-  url: string;
-};
 // export const MyProfile: React.FC<Prop> = ({ url }) => {
-export const MyProfile = ({ url }: Prop) => {
+export const MyProfile = () => {
   const mystyles_profile = useMyProfileStyles();
-  const { theme } = useTheme();
+  const theme = useTheme();
+  const route = useRoute();
+  const { url } = (route.params ?? {}) as { url?: string };
+  const { name } = (route.params ?? {}) as { name?: string };
+  const { phone } = (route.params ?? {}) as { phone?: string };
+  const { email } = (route.params ?? {}) as { email?: string };
 
   return (
     <>
@@ -22,9 +31,12 @@ export const MyProfile = ({ url }: Prop) => {
           showBackButton={true}
         />
         <View style={mystyles_profile.profile_view}>
-          <Image
-            source={{ uri: url }}
-            style={mystyles_profile.myprofile_avatar}
+          <CommonImage
+            sourceType="url"
+            source={url}
+            moreStyles={mystyles_profile.myprofile_avatar}
+            width={''}
+            height={''}
           />
           <Pressable>
             <View style={mystyles_profile.Edit_square}>
@@ -38,18 +50,18 @@ export const MyProfile = ({ url }: Prop) => {
         <View style={mystyles_profile.profile_container}>
           <CommonText content="Customer ID" />
           <CommonText
-            content="123456789"
+            content={phone}
             moreStyle={mystyles_profile.input_container}
           />
           <CommonText content="Full Name" />
           <CommonText
-            content="123456789"
+            content={name}
             moreStyle={mystyles_profile.input_container}
           />
           <CommonText content="Email Address" />
 
           <CommonText
-            content="123456789"
+            content={email}
             moreStyle={mystyles_profile.input_container}
           />
         </View>
