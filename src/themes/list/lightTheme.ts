@@ -30,7 +30,7 @@ export const lightTheme = {
     gradient11: '#4384fe12',
     gradient2: '#13BDFF',
     gradient22: '#13bcff12',
-    gradient150: '#4385fe40',
+    gradient150: '#4384fe40',
     gradient250: '#4385fe40',
     borderColor1: '#F5F5F5',
     discountedPrice: '#F2534A',
@@ -59,5 +59,6 @@ export const lightTheme = {
     weight: '#E3F6FF',
     upload_button: '#3992FE',
     bell_icon: '#FFFFFF26',
+    cartSeparator: '#EAEAEA',
   },
 };

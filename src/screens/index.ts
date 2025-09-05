@@ -10,7 +10,7 @@ import { AddAddress } from './auth/add-address';
 import { Home } from './app/home/home';
 import { Categories } from './app/categories/categories';
 import { Favourite } from './app/favourites/favourites';
-import { MyCart } from './app/mycart/MyCart';
+import { MyCart } from './app/mycart';
 import { Profile } from './app/profile/profile';
 import { MyProfile } from './app/my-profile/MyProfile';
 // import { ProductDetails } from './app/product-details';
