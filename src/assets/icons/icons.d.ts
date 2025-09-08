@@ -77,4 +77,13 @@ export type IconTypes =
   | 'edit_squareRed'
   | 'uploadcamera'
   | 'upload_picture'
-  | 'vector_upload';
+  | 'vector_upload'
+  | 'coin'
+  | 'arrowright_gradient'
+  | 'copy'
+  | 'register'
+  | 'earncash'
+  | 'gift'
+  | 'referralcode'
+  | 'balance'
+  | 'order_box';

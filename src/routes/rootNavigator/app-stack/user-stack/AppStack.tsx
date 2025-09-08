@@ -10,6 +10,9 @@ import {
   SearchScreen,
   UploadList,
   Categories,
+  MyCart,
+  ReferEarn,
+  MyWallet,
 } from '@screens';
 import { BottomTabNavigator } from '../bottom-stack/BottomNavigator';
 
@@ -18,7 +21,7 @@ const AppStack = createStackNavigator();
 export const AppStacks: React.FC = () => {
   return (
     <AppStack.Navigator
-      initialRouteName="BottomTab"
+      initialRouteName="MyWallet"
       screenOptions={{ headerShown: false }}>
       <AppStack.Screen
         name="BottomTab"
@@ -42,6 +45,9 @@ export const AppStacks: React.FC = () => {
       <AppStack.Screen name="SearchScreen" component={SearchScreen} />
       <AppStack.Screen name="UploadList" component={UploadList} />
       <AppStack.Screen name="Categories" component={Categories} />
+      <AppStack.Screen name="MyCart" component={MyCart} />
+      <AppStack.Screen name="ReferEarn" component={ReferEarn} />
+      <AppStack.Screen name="MyWallet" component={MyWallet} />
     </AppStack.Navigator>
   );
 };

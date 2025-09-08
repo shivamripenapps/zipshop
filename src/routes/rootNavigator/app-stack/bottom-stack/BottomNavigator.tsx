@@ -9,6 +9,7 @@ import {
   Favourite,
   Profile,
   MyProfile,
+  ReferEarn,
   // UploadList,
 } from '@screens';
 import {
@@ -121,7 +122,7 @@ export const BottomTabNavigator = () => {
       initialRouteName="Home">
       <BottomTab.Screen name="Home" component={Home} />
       <BottomTab.Screen name="Products" component={Categories} />
-      <BottomTab.Screen name="Refer & Earn" component={Favourite} />
+      <BottomTab.Screen name="Refer & Earn" component={ReferEarn} />
       <BottomTab.Screen name="Profile" component={ProfileStack} />
     </BottomTab.Navigator>
   );

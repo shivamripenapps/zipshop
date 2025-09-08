@@ -117,9 +117,8 @@ export const ProductCard: React.FC<Props> = ({
               <SvgText
                 fill="url(#grad)"
                 fontSize={Platform.OS === 'ios' ? 16 : 15}
-                y={Platform.OS === 'ios' ? '55%' : '50%'}
-                // x="50%"
-                x={Platform.OS === 'ios' ? '55%' : '50%'}
+                y={Platform.OS === 'ios' ? '50%' : '50%'}
+                x={Platform.OS === 'ios' ? '50%' : '50%'}
                 textAnchor="middle"
                 alignmentBaseline="middle">
                 ADD

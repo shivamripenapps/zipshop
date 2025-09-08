@@ -5,13 +5,25 @@ import { StyleSheet } from 'react-native';
 export const useProductBottomModalStyles = () => {
   const { theme } = useTheme();
   return StyleSheet.create({
-    backdrop: {
+    blur: {
       ...StyleSheet.absoluteFillObject,
-      backgroundColor: 'rgba(0, 0, 0, 0.9)',
     },
+
+    dimOverlay: {
+      ...StyleSheet.absoluteFillObject,
+      backgroundColor: 'rgba(0,0,0,0.35)',
+    },
+
+    backdropTouchable: {
+      ...StyleSheet.absoluteFillObject,
+    },
+
     centerWrap: {
       ...StyleSheet.absoluteFillObject,
       justifyContent: 'flex-end',
+    },
+    container: {
+      flex: 1,
     },
     card: {
       width: '100%',

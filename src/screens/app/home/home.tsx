@@ -340,7 +340,7 @@ export const Home = () => {
             onPress={() => {
               setShowProductModal(true);
               console.log('pressed');
-            }}
+            }} 
           />
         )}
       />

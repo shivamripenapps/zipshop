@@ -3,8 +3,8 @@ import { Modal, View, Pressable } from 'react-native';
 import { useProductBottomModalStyles } from './style';
 import { CommonText, CartSuggest, CommonImage } from '@components';
 import { Pixelate } from '@utils';
-import { useTheme } from '@themes';
 
+// import { BlurView } from '@react-native-community/blur';
 type Props = {
   visible: boolean;
   onClose: () => void;
@@ -12,8 +12,6 @@ type Props = {
 
 export function ProductBottomModal({ visible, onClose }: Props) {
   const styles = useProductBottomModalStyles();
-  const { theme } = useTheme();
-
   return (
     <Modal
       visible={visible}
@@ -21,8 +19,17 @@ export function ProductBottomModal({ visible, onClose }: Props) {
       transparent
       statusBarTranslucent
       onRequestClose={onClose}>
-      <View style={{ flex: 1 }}>
-        <Pressable style={styles.backdrop} onPress={onClose} />
+      <View style={styles.container}>
+        {/* <BlurView
+          style={styles.blur}
+          blurType={'dark'}
+          blurAmount={1}
+          reducedTransparencyFallbackColor="rgba(0,0,0,0.5)"
+        /> */}
+
+        <View style={styles.dimOverlay} pointerEvents="none" />
+
+        <Pressable style={styles.backdropTouchable} onPress={onClose} />
 
         <View style={styles.centerWrap} pointerEvents="box-none">
           <Pressable style={styles.closeButton} onPress={onClose}>

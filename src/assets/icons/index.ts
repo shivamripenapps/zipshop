@@ -78,6 +78,15 @@ import Edit_squareRed from './list/edit_squareRed.svg';
 import Uploadcamera from './list/uploadcamera.svg';
 import Upload_picture from './list/upload_picture.svg';
 import Vector_upload from './list/vector_upload.svg';
+import Coin from './list/coin.svg';
+import Arrowright_gradient from './list/arrowright_gradient.svg';
+import Copy from './list/copy.svg';
+import Register from './list/register.svg';
+import Earncash from './list/earncash.svg';
+import Gift from './list/gift.svg';
+import Referralcode from './list/referralcode.svg';
+import Balance from './list/balance.svg';
+import Order_box from './list/order_box.svg';
 
 export {
   IconTypes,
@@ -120,7 +129,6 @@ export {
   ShareIcon,
   HeartCart,
   Heart_focused,
-  // Phone,
   Email,
   Refer,
   Product,
@@ -159,4 +167,13 @@ export {
   Uploadcamera,
   Upload_picture,
   Vector_upload,
+  Coin,
+  Arrowright_gradient,
+  Copy,
+  Register,
+  Earncash,
+  Gift,
+  Referralcode,
+  Balance,
+  Order_box,
 };

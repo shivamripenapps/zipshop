@@ -10,7 +10,7 @@ import { AddAddress } from './auth/add-address';
 import { Home } from './app/home/home';
 import { Categories } from './app/categories/categories';
 import { Favourite } from './app/favourites/favourites';
-import { MyCart } from './app/mycart/MyCart';
+import { MyCart } from './app/mycart';
 import { Profile } from './app/profile/profile';
 import { MyProfile } from './app/my-profile/MyProfile';
 // import { ProductDetails } from './app/product-details';
@@ -19,7 +19,8 @@ import { PrivacyPolicy } from './auth/privacy-policy';
 import { Address } from './app/address/Address';
 import { SearchScreen } from './app/search-screen/SearchScreen';
 import { UploadList } from './app/upload-list/UploadList';
-
+import { ReferEarn } from './app/refer&earn/ReferEarn';
+import { MyWallet } from './app/wallet/Mywallet';
 
 export {
   Splash,
@@ -43,4 +44,6 @@ export {
   Address,
   SearchScreen,
   UploadList,
+  ReferEarn,
+  MyWallet,
 };

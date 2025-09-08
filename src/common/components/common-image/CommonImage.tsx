@@ -87,6 +87,15 @@ import Edit_squareRedSvg from '../../../assets/icons/list/edit_squareRed.svg';
 import UploadcameraSvg from '../../../assets/icons/list/uploadcamera.svg';
 import Upload_pictureSvg from '../../../assets/icons/list/upload_picture.svg';
 import Vector_uploadSvg from '../../../assets/icons/list/vector_upload.svg';
+import CoinSvg from '../../../assets/icons/list/coin.svg';
+import Arrowright_gradientSvg from '../../../assets/icons/list/arrowright_gradient.svg';
+import CopySvg from '../../../assets/icons/list/copy.svg';
+import RegisterSvg from '../../../assets/icons/list/register.svg';
+import EarncashSvg from '../../../assets/icons/list/earncash.svg';
+import GiftSvg from '../../../assets/icons/list/gift.svg';
+import ReferralcodeSvg from '../../../assets/icons/list/referralcode.svg';
+import BalanceSvg from '../../../assets/icons/list/balance.svg';
+import Order_boxSvg from '../../../assets/icons/list/order_box.svg';
 
 type SvgProps = SvgNativeProps & {
   width?: string | number;
@@ -217,6 +226,19 @@ const Upload_picture: React.FC<SvgProps> = props => (
 const Vector_upload: React.FC<SvgProps> = props => (
   <Vector_uploadSvg {...props} />
 );
+const Coin: React.FC<SvgProps> = props => <CoinSvg {...props} />;
+const Arrowright_gradient: React.FC<SvgProps> = props => (
+  <Arrowright_gradientSvg {...props} />
+);
+const Copy: React.FC<SvgProps> = props => <CopySvg {...props} />;
+const Register: React.FC<SvgProps> = props => <RegisterSvg {...props} />;
+const Earncash: React.FC<SvgProps> = props => <EarncashSvg {...props} />;
+const Gift: React.FC<SvgProps> = props => <GiftSvg {...props} />;
+const Referralcode: React.FC<SvgProps> = props => (
+  <ReferralcodeSvg {...props} />
+);
+const Balance: React.FC<SvgProps> = props => <BalanceSvg {...props} />;
+const Order_box: React.FC<SvgProps> = props => <Order_boxSvg {...props} />;
 
 const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   arrow_left: ArrowLeft,
@@ -298,6 +320,15 @@ const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   uploadcamera: Uploadcamera,
   upload_picture: Upload_picture,
   vector_upload: Vector_upload,
+  coin: Coin,
+  arrowright_gradient: Arrowright_gradient,
+  copy: Copy,
+  register: Register,
+  earncash: Earncash,
+  gift: Gift,
+  referralcode: Referralcode,
+  balance: Balance,
+  order_box: Order_box,
 };
 
 type Props = {

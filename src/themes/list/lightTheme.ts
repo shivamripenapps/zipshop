@@ -1,6 +1,3 @@
-import { GradientProgressBar } from '@components';
-import { Wishlist } from '@icons';
-
 // themes/lightTheme.ts
 
 export const lightTheme = {
@@ -34,6 +31,7 @@ export const lightTheme = {
     gradient22: '#13bcff12',
     gradient222: '#13a9ff7c',
     gradient150: '#4385fe40',
+
     gradient250: '#4385fe40',
     borderColor1: '#F5F5F5',
     discountedPrice: '#F2534A',
@@ -63,5 +61,11 @@ export const lightTheme = {
     upload_button: '#3992FE',
     bell_icon: '#FFFFFF26',
     wishlist1: '#fba82320',
+    cartSeparator: '#EAEAEA',
+    refergradient1: '#264FB7',
+    refergradient2: '#6D94F6',
+    line: '#D6E7F9',
+    button: '#06C494',
+    walleticon: '#F4F1F8',
   },
 };
