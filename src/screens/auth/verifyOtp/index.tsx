@@ -30,9 +30,7 @@ export const VerifyOtp = () => {
 
   const { phone } = (route.params ?? {}) as { phone?: string };
   const [otp, setOtp] = useState(['', '', '', '', '', '']);
-  // const [states, setStates] = useState({
-  //   otp: ['', '', '', '', '', ''],
-  // });
+
   const inputRefs = useRef<TextInput[]>([]);
 
   const handleChange = (val: string, index: number) => {

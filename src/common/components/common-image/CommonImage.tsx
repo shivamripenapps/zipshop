@@ -84,6 +84,9 @@ import Bell_whiteSvg from '../../../assets/icons/list/bell_white.svg';
 import WalletSvg from '../../../assets/icons/list/wallet.svg';
 import Upload_arrowSvg from '../../../assets/icons/list/upload_arrow.svg';
 import Edit_squareRedSvg from '../../../assets/icons/list/edit_squareRed.svg';
+import CheckoutWalletSvg from '../../../assets/icons/list/checkout_wallet.svg';
+import DownArrowSvg from '../../../assets/icons/list/down_arrow.svg';
+import SuccessTickSvg from '../../../assets/icons/list/success_tick.svg';
 
 type SvgProps = SvgNativeProps & {
   width?: string | number;
@@ -205,6 +208,11 @@ const Upload_arrow: React.FC<SvgProps> = props => (
 const Edit_squareRed: React.FC<SvgProps> = props => (
   <Edit_squareRedSvg {...props} />
 );
+const CheckoutWallet: React.FC<SvgProps> = props => (
+  <CheckoutWalletSvg {...props} />
+);
+const DownArrow: React.FC<SvgProps> = props => <DownArrowSvg {...props} />;
+const SuccessTick: React.FC<SvgProps> = props => <SuccessTickSvg {...props} />;
 
 const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   arrow_left: ArrowLeft,
@@ -283,6 +291,9 @@ const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   wallet: Wallet,
   upload_arrow: Upload_arrow,
   edit_squareRed: Edit_squareRed,
+  checkout_wallet: CheckoutWallet,
+  down_arrow: DownArrow,
+  success_tick: SuccessTick,
 };
 
 type Props = {

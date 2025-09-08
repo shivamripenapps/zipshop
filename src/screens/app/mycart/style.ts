@@ -14,7 +14,6 @@ export const useMyCartStyles = () => {
   return StyleSheet.create({
     main: {
       paddingHorizontal: responsiveWidth(2),
-      overflow: 'hidden',
     },
     firstCart: {
       marginTop: responsiveHeight(1),

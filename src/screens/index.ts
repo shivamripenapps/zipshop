@@ -17,7 +17,7 @@ import { MyProfile } from './app/my-profile/MyProfile';
 import { TermsAndCondition } from './auth/terms&condition';
 import { PrivacyPolicy } from './auth/privacy-policy';
 import { Address } from './app/address/Address';
-
+import { Checkout } from './app/checkout';
 export {
   Splash,
   Login,
@@ -38,4 +38,5 @@ export {
   TermsAndCondition,
   PrivacyPolicy,
   Address,
+  Checkout,
 };
