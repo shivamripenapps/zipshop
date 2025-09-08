@@ -75,6 +75,9 @@ import Bell_white from './list/bell_white.svg';
 import Wallet from './list/wallet.svg';
 import Upload_arrow from './list/upload_arrow.svg';
 import Edit_squareRed from './list/edit_squareRed.svg';
+import CheckoutWallet from './list/checkout_wallet.svg';
+import DownArrow from './list/down_arrow.svg';
+import SuccessTick from './list/success_tick.svg';
 
 export {
   IconTypes,
@@ -153,4 +156,7 @@ export {
   Wallet,
   Upload_arrow,
   Edit_squareRed,
+  CheckoutWallet,
+  DownArrow,
+  SuccessTick,
 };

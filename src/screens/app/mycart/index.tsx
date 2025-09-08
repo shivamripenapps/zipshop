@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { View } from 'react-native';
 import CartProductItem from './components';
 import { useMyCartStyles } from './style';
+import { useNavs } from '@hooks';
 export const MyCart = () => {
   const [qty, setQty] = useState(1);
 
@@ -11,6 +12,7 @@ export const MyCart = () => {
     <>
       <CommonHeader title={'Your Cart'} showBackButton={true} />
       <CommonBox moreStyles={styles.main}>
+        <View style={styles.firstCart} />
         {Array(5)
           .fill(0)
           .map((_, i) => (
@@ -26,7 +28,6 @@ export const MyCart = () => {
               quantity={qty}
               onIncrease={() => setQty(q => q + 1)}
               onDecrease={() => setQty(q => Math.max(1, q - 1))}
-              moreStyle={styles.firstCart}
             />
           ))}
         <View style={styles.card}>
@@ -64,7 +65,10 @@ export const MyCart = () => {
           </View>
         </View>
       </CommonBox>
-      <ButtonBottom title="Process to Check Out" onPress={() => {}} />
+      <ButtonBottom
+        title="Process to Check Out"
+        onPress={() => useNavs.navigate('Checkout')}
+      />
     </>
   );
 };

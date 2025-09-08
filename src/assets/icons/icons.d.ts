@@ -74,4 +74,7 @@ export type IconTypes =
   | 'bell_white'
   | 'wallet'
   | 'upload_arrow'
-  | 'edit_squareRed';
+  | 'edit_squareRed'
+  | 'checkout_wallet'
+  | 'success_tick'
+  | 'down_arrow';

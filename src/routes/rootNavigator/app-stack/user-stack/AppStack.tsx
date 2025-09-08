@@ -8,6 +8,7 @@ import {
   TermsAndCondition,
   PrivacyPolicy,
   MyCart,
+  Checkout,
 } from '@screens';
 import { BottomTabNavigator } from '../bottom-stack/BottomNavigator';
 
@@ -16,7 +17,7 @@ const AppStack = createStackNavigator();
 export const AppStacks: React.FC = () => {
   return (
     <AppStack.Navigator
-      initialRouteName="MyCart"
+      initialRouteName="BottomTab"
       screenOptions={{ headerShown: false }}>
       <AppStack.Screen
         name="BottomTab"
@@ -38,6 +39,7 @@ export const AppStacks: React.FC = () => {
       <AppStack.Screen name="PrivacyPolicy" component={PrivacyPolicy} />
       <AppStack.Screen name="Address" component={Address} />
       <AppStack.Screen name="MyCart" component={MyCart} />
+      <AppStack.Screen name="Checkout" component={Checkout} />
     </AppStack.Navigator>
   );
 };

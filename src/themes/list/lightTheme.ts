@@ -21,7 +21,7 @@ export const lightTheme = {
     error: '#FF0000',
     warning: '#FFFF00',
     info: '#0000FF',
-    success: '#00FF00',
+    success: '#21B26C',
     disabledBtn: '#808081',
     black: '#000',
     subtext: '#758698',
@@ -60,5 +60,6 @@ export const lightTheme = {
     upload_button: '#3992FE',
     bell_icon: '#FFFFFF26',
     cartSeparator: '#EAEAEA',
+    radioText: '#242731',
   },
 };
