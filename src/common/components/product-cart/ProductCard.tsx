@@ -1,5 +1,4 @@
-import React from 'react';
-import { View, Pressable } from 'react-native';
+import { View, Pressable, Platform } from 'react-native';
 import { CommonImage, CommonText } from '@components';
 import { useProductStyles } from './ProductStyle';
 import { useTheme } from '@themes';
@@ -17,6 +16,7 @@ type Props = {
   price?: number;
   originalPrice?: number;
   weight?: string;
+  onPress?: () => void;
 };
 
 export const ProductCard: React.FC<Props> = ({
@@ -25,6 +25,7 @@ export const ProductCard: React.FC<Props> = ({
   price = 0,
   originalPrice = 0,
   weight = '',
+  onPress,
 }) => {
   const styles = useProductStyles();
   const { theme } = useTheme();
@@ -89,16 +90,15 @@ export const ProductCard: React.FC<Props> = ({
           end={{ x: 1, y: 0 }}
           colors={[theme.colors.gradient1, theme.colors.gradient2]}
           style={{
-            // width: 110,
-            // height: 35,
-            width: responsiveWidth(27),
-            height: responsiveHeight(4),
+            // width: responsiveWidth(27),
+            width: responsiveWidth(Platform.OS === 'ios' ? 27 : 26.5),
+            height: responsiveHeight(Platform.OS === 'ios' ? 3.8 : 3.5),
             justifyContent: 'center',
             alignItems: 'center',
             borderRadius: 20,
             marginTop: 6,
           }}>
-          <Pressable style={styles.pcAddButton}>
+          <Pressable onPress={onPress} style={styles.pcAddButton}>
             <Svg height={responsiveHeight(2)} width="100%">
               <Defs>
                 <SvgLinearGradient id="grad" x1="0" y1="0" x2="100%" y2="0">
@@ -116,10 +116,9 @@ export const ProductCard: React.FC<Props> = ({
               </Defs>
               <SvgText
                 fill="url(#grad)"
-                fontSize={15}
-                // fontWeight="bold"
-                x="50%"
-                y="50%"
+                fontSize={Platform.OS === 'ios' ? 16 : 15}
+                y={Platform.OS === 'ios' ? '50%' : '50%'}
+                x={Platform.OS === 'ios' ? '50%' : '50%'}
                 textAnchor="middle"
                 alignmentBaseline="middle">
                 ADD

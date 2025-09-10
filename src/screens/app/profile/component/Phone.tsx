@@ -3,7 +3,6 @@ import { Pressable, View, Image } from 'react-native';
 import { CommonImage, CommonText } from '@components';
 import { useProfileStyles } from './style_profile';
 import { responsiveHeight, responsiveWidth } from '@utils';
-import { Edit_square } from '@icons';
 import { useNavs } from '@hooks';
 
 type Props = {
@@ -22,7 +21,13 @@ export const Phone: React.FC<Props> = ({ item }) => {
     <View style={styles.cardContainer}>
       <View style={styles.textContainer}>
         <View style={{ flexDirection: 'row' }}>
-          <Image source={{ uri: item.url }} style={styles.avatar} />
+          <CommonImage
+            sourceType="url"
+            source={item.url}
+            moreStyles={styles.avatar}
+            width={''}
+            height={''}
+          />
           <View
             style={{
               flexDirection: 'column',
@@ -50,7 +55,14 @@ export const Phone: React.FC<Props> = ({ item }) => {
             alignItems: 'center',
             justifyContent: 'center',
           }}>
-          <Pressable onPress={() => useNavs.navigate('MyProfile')}>
+          <Pressable
+            onPress={() =>
+              useNavs.navigate('MyProfile', {
+                url: item.url,
+                name: item.name,
+                phone: item.phone,
+              })
+            }>
             <CommonImage
               sourceType="localSvg"
               svgSource="edit_square"

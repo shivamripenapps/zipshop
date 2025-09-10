@@ -23,7 +23,7 @@ const product_card = Array.from({ length: 10 }, (_, i) => ({
 }));
 export const Categories = () => {
   const { theme } = useTheme();
-  const [showProductModal, setShowProductModal] = useState(true);
+  const [showProductModal, setShowProductModal] = useState(false);
   return (
     <>
       <CommonHeader title="Atta & Rice" showBackButton={true} />
@@ -66,6 +66,10 @@ export const Categories = () => {
               price={item.price}
               originalPrice={item.originalPrice}
               weight={item.weight}
+              onPress={() => {
+                setShowProductModal(true);
+                console.log('pressed');
+              }}
             />
           )}
         />

@@ -1,6 +1,6 @@
 import { StyleSheet, Platform, StatusBar } from 'react-native';
 import { useTheme } from '@themes';
-import { responsiveHeight, responsiveWidth } from '@utils';
+import { responsiveHeight, responsiveWidth, SCREEN_WIDTH } from '@utils';
 import { Edit_square } from '@icons';
 
 export const useMyProfileStyles = () => {
@@ -25,15 +25,15 @@ export const useMyProfileStyles = () => {
     profile_view: {
       alignItems: 'center',
       justifyContent: 'center',
-      marginTop: responsiveHeight(2),
-      // backgroundColor: 'green',
+      marginVertical: responsiveHeight(2.5),
     },
+
     myprofile_avatar: {
-      width: 100,
-      height: 100,
       backgroundColor: 'skyblue',
       borderRadius: 50,
       marginRight: 12,
+      height: 100,
+      width: 100,
     },
 
     avatar: {
@@ -42,23 +42,31 @@ export const useMyProfileStyles = () => {
       borderRadius: 25,
       marginRight: 12,
     },
+
     input_container: {
       borderWidth: 1,
       borderColor: theme.colors.profile,
-      borderRadius: 20,
+      borderRadius: 24,
       paddingHorizontal: 25,
       paddingVertical: 15,
       marginVertical: responsiveHeight(2),
+      flexDirection: 'row',
+      width: SCREEN_WIDTH / 1.12,
+      justifyContent: 'space-between',
     },
+
     profile_container: {
       paddingHorizontal: responsiveWidth(5),
-      marginTop: responsiveHeight(4),
-      // marginTop: 30,
-      // paddingHorizontal: 90,
-      // backgroundColor: 'red',
+      marginTop: responsiveHeight(5),
+      width: '100%',
+      backgroundColor: 'yellow',
+    },
+
+    inputrow: {
+      flexDirection: 'row',
+      gap: 10,
+      marginRight: 100,
       width: '100%',
     },
   });
 };
-
-

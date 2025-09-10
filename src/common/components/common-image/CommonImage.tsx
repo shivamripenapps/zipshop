@@ -40,7 +40,7 @@ import FavouritefocusedSvg from '../../../assets/icons/list/favouritefocused.svg
 import DeleteSvg from '../../../assets/icons/list/delete.svg';
 import BookingSvg from '../../../assets/icons/list/booking.svg';
 import LocationSvg from '../../../assets/icons/list/location.svg';
-import ArrowRightSvg from '../../assets/icons/list/arrow_right.svg';
+import Arrow_rightSvg from '../../assets/icons/list/arrow_right.svg';
 import PrivacySvg from '../../../assets/icons/list/privacy.svg';
 import TermsSvg from '../../../assets/icons/list/terms.svg';
 import HelpSvg from '../../../assets/icons/list/help.svg';
@@ -84,6 +84,25 @@ import Bell_whiteSvg from '../../../assets/icons/list/bell_white.svg';
 import WalletSvg from '../../../assets/icons/list/wallet.svg';
 import Upload_arrowSvg from '../../../assets/icons/list/upload_arrow.svg';
 import Edit_squareRedSvg from '../../../assets/icons/list/edit_squareRed.svg';
+import UploadcameraSvg from '../../../assets/icons/list/uploadcamera.svg';
+import Upload_pictureSvg from '../../../assets/icons/list/upload_picture.svg';
+import Vector_uploadSvg from '../../../assets/icons/list/vector_upload.svg';
+import CoinSvg from '../../../assets/icons/list/coin.svg';
+import Arrowright_gradientSvg from '../../../assets/icons/list/arrowright_gradient.svg';
+import CopySvg from '../../../assets/icons/list/copy.svg';
+import RegisterSvg from '../../../assets/icons/list/register.svg';
+import EarncashSvg from '../../../assets/icons/list/earncash.svg';
+import GiftSvg from '../../../assets/icons/list/gift.svg';
+import ReferralcodeSvg from '../../../assets/icons/list/referralcode.svg';
+import BalanceSvg from '../../../assets/icons/list/balance.svg';
+import Order_boxSvg from '../../../assets/icons/list/order_box.svg';
+import NameSvg from '../../../assets/icons/list/name.svg';
+import RewardSvg from '../../../assets/icons/list/reward.svg';
+import Reward_iconSvg from '../../../assets/icons/list/reward_icon.svg';
+import DropdownSvg from '../../../assets/icons/list/dropdown.svg';
+import DropSvg from '../../../assets/icons/list/drop.svg';
+import ArrowRightSvg from '../../../assets/icons/list/arrowRight.svg';
+import Arrow_recSvg from '../../../assets/icons/list/arrow_rec.svg';
 import CheckoutWalletSvg from '../../../assets/icons/list/checkout_wallet.svg';
 import DownArrowSvg from '../../../assets/icons/list/down_arrow.svg';
 import SuccessTickSvg from '../../../assets/icons/list/success_tick.svg';
@@ -208,6 +227,35 @@ const Upload_arrow: React.FC<SvgProps> = props => (
 const Edit_squareRed: React.FC<SvgProps> = props => (
   <Edit_squareRedSvg {...props} />
 );
+const Uploadcamera: React.FC<SvgProps> = props => (
+  <UploadcameraSvg {...props} />
+);
+const Upload_picture: React.FC<SvgProps> = props => (
+  <Upload_pictureSvg {...props} />
+);
+const Vector_upload: React.FC<SvgProps> = props => (
+  <Vector_uploadSvg {...props} />
+);
+const Coin: React.FC<SvgProps> = props => <CoinSvg {...props} />;
+const Arrowright_gradient: React.FC<SvgProps> = props => (
+  <Arrowright_gradientSvg {...props} />
+);
+const Copy: React.FC<SvgProps> = props => <CopySvg {...props} />;
+const Register: React.FC<SvgProps> = props => <RegisterSvg {...props} />;
+const Earncash: React.FC<SvgProps> = props => <EarncashSvg {...props} />;
+const Gift: React.FC<SvgProps> = props => <GiftSvg {...props} />;
+const Referralcode: React.FC<SvgProps> = props => (
+  <ReferralcodeSvg {...props} />
+);
+const Balance: React.FC<SvgProps> = props => <BalanceSvg {...props} />;
+const Order_box: React.FC<SvgProps> = props => <Order_boxSvg {...props} />;
+const Name: React.FC<SvgProps> = props => <NameSvg {...props} />;
+const Reward: React.FC<SvgProps> = props => <RewardSvg {...props} />;
+const Reward_icon: React.FC<SvgProps> = props => <Reward_iconSvg {...props} />;
+const Dropdown: React.FC<SvgProps> = props => <DropdownSvg {...props} />;
+const Drop: React.FC<SvgProps> = props => <DropSvg {...props} />;
+const ArrowRight: React.FC<SvgProps> = props => <ArrowRightSvg {...props} />;
+const Arrow_rec: React.FC<SvgProps> = props => <Arrow_recSvg {...props} />;
 const CheckoutWallet: React.FC<SvgProps> = props => (
   <CheckoutWalletSvg {...props} />
 );
@@ -217,7 +265,7 @@ const SuccessTick: React.FC<SvgProps> = props => <SuccessTickSvg {...props} />;
 const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   arrow_left: ArrowLeft,
   arrow_right: Arrow_right,
-  arrowRight: Arrow_right,
+  arrowRight: ArrowRight,
   close: Close,
   download: Download,
   error_network: ErrorNetwork,
@@ -291,6 +339,24 @@ const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   wallet: Wallet,
   upload_arrow: Upload_arrow,
   edit_squareRed: Edit_squareRed,
+  uploadcamera: Uploadcamera,
+  upload_picture: Upload_picture,
+  vector_upload: Vector_upload,
+  coin: Coin,
+  arrowright_gradient: Arrowright_gradient,
+  copy: Copy,
+  register: Register,
+  earncash: Earncash,
+  gift: Gift,
+  referralcode: Referralcode,
+  balance: Balance,
+  order_box: Order_box,
+  name: Name,
+  reward: Reward,
+  reward_icon: Reward_icon,
+  dropdown: Dropdown,
+  drop: Drop,
+  arrow_rec: Arrow_rec,
   checkout_wallet: CheckoutWallet,
   down_arrow: DownArrow,
   success_tick: SuccessTick,
