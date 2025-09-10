@@ -9,6 +9,7 @@ import {
   PrivacyPolicy,
   MyCart,
   Checkout,
+  ContactUs,
 } from '@screens';
 import { BottomTabNavigator } from '../bottom-stack/BottomNavigator';
 
@@ -40,6 +41,7 @@ export const AppStacks: React.FC = () => {
       <AppStack.Screen name="Address" component={Address} />
       <AppStack.Screen name="MyCart" component={MyCart} />
       <AppStack.Screen name="Checkout" component={Checkout} />
+      <AppStack.Screen name="ContactUs" component={ContactUs} />
     </AppStack.Navigator>
   );
 };

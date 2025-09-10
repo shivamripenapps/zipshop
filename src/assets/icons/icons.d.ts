@@ -77,4 +77,5 @@ export type IconTypes =
   | 'edit_squareRed'
   | 'checkout_wallet'
   | 'success_tick'
-  | 'down_arrow';
+  | 'down_arrow'
+  | 'current_location';

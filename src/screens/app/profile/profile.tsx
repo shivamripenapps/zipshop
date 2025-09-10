@@ -20,7 +20,7 @@ export const Profile = () => {
 
   const menuItems = [
     { label: 'My Address', icon: 'address', navScreen: 'TermsAndCondition' },
-    { label: 'Contact Us', icon: 'contact', navScreen: 'PrivacyPolicy' },
+    { label: 'Contact Us', icon: 'contact', navScreen: 'ContactUs' },
     {
       label: 'Terms & Condition',
       icon: 'terms_condn',

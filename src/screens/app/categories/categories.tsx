@@ -6,6 +6,8 @@ import { responsiveWidth } from '@utils';
 import { BevarageCard, ProductCard } from '@components';
 import { ProductBottomModal } from './components/product-bottom-modal';
 import { PaymentSuccessModal } from './components/payment-successful-modal';
+import { AddAddressModal } from '../add-address-modal';
+import { AddAddressWithMapModal } from '../add-address-modal/components';
 
 const categories = Array.from({ length: 14 }, (_, i) => ({
   id: i + 1,
@@ -31,11 +33,24 @@ export const Categories = () => {
         visible={showProductModal}
         onClose={() => setShowProductModal(false)}
       /> */}
-      <PaymentSuccessModal
+      {/* <PaymentSuccessModal
         visible={showProductModal}
         onClose={() => setShowProductModal(false)}
         amount={1640}
+      /> */}
+
+      {/* <AddAddressModal
+        visible={showProductModal}
+        onClose={() => setShowProductModal(false)}
+      /> */}
+      <AddAddressWithMapModal
+        visible={showProductModal}
+        onClose={() => setShowProductModal(false)}
+        initialAddress="63, NoidaRoad"
+        detailedAddress="D Blok, sector 63, Noida, Uttar Pradesh, India"
+        onSave={data => console.log('Saved Address:', data)}
       />
+
       <View style={{ flexDirection: 'row', flex: 1, marginTop: 10 }}>
         <View>
           {/* LEFT: Category List */}

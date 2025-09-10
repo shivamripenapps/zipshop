@@ -17,8 +17,10 @@ import {
 } from 'react-native-permissions';
 import Geolocation from 'react-native-geolocation-service';
 import { AllowLocation, ArrowLeft } from '@icons';
-import { CommonButton } from '@components';
+import { CommonButton, CommonImage, CommonText } from '@components';
 import { useLocationPermissionModalStyles } from './style';
+import { Pixelate } from '@utils';
+import { useTheme } from '@themes';
 
 type Props = {
   visible: boolean;
@@ -93,6 +95,7 @@ export function LocationPermissionModal({
   };
 
   const styles = useLocationPermissionModalStyles();
+  const { theme } = useTheme();
 
   return (
     <Modal
@@ -103,27 +106,43 @@ export function LocationPermissionModal({
       <Animated.View style={[styles.backdrop, { opacity }]} />
       <View style={styles.centerWrap}>
         <Animated.View style={[styles.card, { transform: [{ scale }] }]}>
-          <View style={styles.iconWrap}>
-            <AllowLocation width={40} height={40} />
-          </View>
+          <CommonImage
+            sourceType="localSvg"
+            svgSource="allow_location"
+            width={37}
+            height={37}
+            moreStyles={styles.iconWrap}
+          />
 
-          <Text style={styles.title}>Allow Location</Text>
-
-          <Text style={styles.body} numberOfLines={3}>
-            To ensure a seamless and efficient{'\n'}experience, allow us access
-            to your location
-          </Text>
+          <CommonText
+            content="Allow Location"
+            size={Pixelate.fontPixel(20)}
+            color={theme.colors.textMain}
+            moreStyle={styles.title}
+          />
+          <CommonText
+            content={`To ensure a seamless and efficient\nexperience, allow us access to your location`}
+            size={Pixelate.fontPixel(13)}
+            color={theme.colors.subtext}
+            lineHeight={20}
+            moreStyle={styles.body}
+          />
 
           <CommonButton
             label="Allow Location"
             onPress={askPermission}
             textColor="white"
-            textSize={16}
+            textSize={Pixelate.fontPixel(16)}
             moreButtonStyle={styles.primaryBtn}
           />
 
           <Pressable onPress={onDismiss} hitSlop={10}>
-            <Text style={styles.secondary}>Maybe later</Text>
+            <CommonText
+              content="Maybe later"
+              size={Pixelate.fontPixel(16)}
+              color={theme.colors.upload_button}
+              moreStyle={styles.secondary}
+            />
           </Pressable>
         </Animated.View>
       </View>

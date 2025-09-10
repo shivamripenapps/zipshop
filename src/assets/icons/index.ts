@@ -78,6 +78,7 @@ import Edit_squareRed from './list/edit_squareRed.svg';
 import CheckoutWallet from './list/checkout_wallet.svg';
 import DownArrow from './list/down_arrow.svg';
 import SuccessTick from './list/success_tick.svg';
+import CurrentLocation from './list/current_location.svg';
 
 export {
   IconTypes,
@@ -159,4 +160,5 @@ export {
   CheckoutWallet,
   DownArrow,
   SuccessTick,
+  CurrentLocation,
 };

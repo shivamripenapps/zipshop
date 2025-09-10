@@ -1,5 +1,11 @@
 import { useTheme } from '@themes';
-import { StyleSheet } from 'react-native';
+import {
+  Pixelate,
+  responsiveHeight,
+  responsiveWidth,
+  SCREEN_WIDTH,
+} from '@utils';
+import { PixelRatio, StyleSheet } from 'react-native';
 
 export const useLocationPermissionModalStyles = () => {
   const { theme } = useTheme();
@@ -12,51 +18,36 @@ export const useLocationPermissionModalStyles = () => {
       ...StyleSheet.absoluteFillObject,
       justifyContent: 'center',
       alignItems: 'center',
-      paddingHorizontal: 20,
+      paddingHorizontal: responsiveHeight(3),
     },
     card: {
-      width: '100%',
-      maxWidth: 420,
+      width: SCREEN_WIDTH / 1.12,
       backgroundColor: theme.colors.primary,
-      borderRadius: 28,
-      paddingHorizontal: 24,
-      paddingTop: 26,
-      paddingBottom: 18,
+      borderRadius: PixelRatio.roundToNearestPixel(30),
+      paddingHorizontal: responsiveWidth(5),
+      paddingTop: Pixelate.fontPixel(24),
+      paddingBottom: Pixelate.fontPixel(18),
       alignItems: 'center',
-      shadowColor: theme.colors.black,
-      shadowOpacity: 0.1,
-      shadowRadius: 16,
-      shadowOffset: { width: 0, height: 8 },
-      elevation: 10,
     },
     iconWrap: {
-      marginBottom: 14,
-      alignItems: 'center',
-      justifyContent: 'center',
+      marginBottom: responsiveHeight(2),
     },
     title: {
-      fontSize: 24,
       fontWeight: '700',
-      color: '#0E1220',
       textAlign: 'center',
-      marginTop: 2,
+      marginTop: responsiveHeight(0.2),
     },
     body: {
       textAlign: 'center',
-      color: '#6B7280',
-      fontSize: 15,
-      lineHeight: 22,
-      marginTop: 10,
+      marginTop: responsiveHeight(1.4),
     },
     primaryBtn: {
-      width: '100%',
-      marginTop: 18,
+      width: SCREEN_WIDTH / 1.3,
+      marginTop: responsiveHeight(2.7),
+      borderRadius: Pixelate.fontPixel(45),
     },
     secondary: {
-      marginTop: 14,
-      fontSize: 16,
-      color: '#3992FE',
-      fontWeight: '600',
+      marginTop: responsiveHeight(2),
     },
   });
 };

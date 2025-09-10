@@ -18,6 +18,7 @@ import { TermsAndCondition } from './auth/terms&condition';
 import { PrivacyPolicy } from './auth/privacy-policy';
 import { Address } from './app/address/Address';
 import { Checkout } from './app/checkout';
+import { ContactUs } from './app/contact-us';
 export {
   Splash,
   Login,
@@ -39,4 +40,5 @@ export {
   PrivacyPolicy,
   Address,
   Checkout,
+  ContactUs,
 };
