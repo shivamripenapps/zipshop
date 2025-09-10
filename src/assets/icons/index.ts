@@ -93,6 +93,9 @@ import Reward_icon from './list/reward_icon.svg';
 import Dropdown from './list/dropdown.svg';
 import Drop from './list/drop.svg';
 import Arrow_rec from './list/arrow_rec.svg';
+import CheckoutWallet from './list/checkout_wallet.svg';
+import DownArrow from './list/down_arrow.svg';
+import SuccessTick from './list/success_tick.svg';
 
 export {
   IconTypes,
@@ -188,4 +191,7 @@ export {
   Dropdown,
   Drop,
   Arrow_rec,
+  CheckoutWallet,
+  DownArrow,
+  SuccessTick,
 };

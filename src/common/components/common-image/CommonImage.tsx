@@ -103,6 +103,9 @@ import DropdownSvg from '../../../assets/icons/list/dropdown.svg';
 import DropSvg from '../../../assets/icons/list/drop.svg';
 import ArrowRightSvg from '../../../assets/icons/list/arrowRight.svg';
 import Arrow_recSvg from '../../../assets/icons/list/arrow_rec.svg';
+import CheckoutWalletSvg from '../../../assets/icons/list/checkout_wallet.svg';
+import DownArrowSvg from '../../../assets/icons/list/down_arrow.svg';
+import SuccessTickSvg from '../../../assets/icons/list/success_tick.svg';
 
 type SvgProps = SvgNativeProps & {
   width?: string | number;
@@ -253,6 +256,11 @@ const Dropdown: React.FC<SvgProps> = props => <DropdownSvg {...props} />;
 const Drop: React.FC<SvgProps> = props => <DropSvg {...props} />;
 const ArrowRight: React.FC<SvgProps> = props => <ArrowRightSvg {...props} />;
 const Arrow_rec: React.FC<SvgProps> = props => <Arrow_recSvg {...props} />;
+const CheckoutWallet: React.FC<SvgProps> = props => (
+  <CheckoutWalletSvg {...props} />
+);
+const DownArrow: React.FC<SvgProps> = props => <DownArrowSvg {...props} />;
+const SuccessTick: React.FC<SvgProps> = props => <SuccessTickSvg {...props} />;
 
 const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   arrow_left: ArrowLeft,
@@ -349,6 +357,9 @@ const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   dropdown: Dropdown,
   drop: Drop,
   arrow_rec: Arrow_rec,
+  checkout_wallet: CheckoutWallet,
+  down_arrow: DownArrow,
+  success_tick: SuccessTick,
 };
 
 type Props = {

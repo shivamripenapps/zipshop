@@ -14,6 +14,7 @@ import {
   ReferEarn,
   MyWallet,
   RewardHistory,
+  Checkout,
 } from '@screens';
 import { BottomTabNavigator } from '../bottom-stack/BottomNavigator';
 
@@ -50,6 +51,7 @@ export const AppStacks: React.FC = () => {
       <AppStack.Screen name="ReferEarn" component={ReferEarn} />
       <AppStack.Screen name="MyWallet" component={MyWallet} />
       <AppStack.Screen name="RewardHistory" component={RewardHistory} />
+      <AppStack.Screen name="Checkout" component={Checkout} />
     </AppStack.Navigator>
   );
 };

@@ -23,6 +23,7 @@ import { ReferEarn } from './app/refer&earn/ReferEarn';
 import { MyWallet } from './app/wallet/Mywallet';
 import { RewardHistory } from './app/reward-history/RewardHistory';
 
+import { Checkout } from './app/checkout';
 export {
   Splash,
   Login,
@@ -48,4 +49,5 @@ export {
   ReferEarn,
   MyWallet,
   RewardHistory,
+  Checkout,
 };

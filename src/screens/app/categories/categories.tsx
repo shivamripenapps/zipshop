@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { View, FlatList } from 'react-native';
-import { CommonBox, CommonHeader, ProductBottomModal } from '@components';
+import { CommonBox, CommonHeader } from '@components';
 import { useTheme } from '@themes';
 import { responsiveWidth } from '@utils';
 import { BevarageCard, ProductCard } from '@components';
+import { ProductBottomModal } from './components/product-bottom-modal';
+import { PaymentSuccessModal } from './components/payment-successful-modal';
 
 const categories = Array.from({ length: 14 }, (_, i) => ({
   id: i + 1,
@@ -25,9 +27,14 @@ export const Categories = () => {
   return (
     <>
       <CommonHeader title="Atta & Rice" showBackButton={true} />
-      <ProductBottomModal
+      {/* <ProductBottomModal
         visible={showProductModal}
         onClose={() => setShowProductModal(false)}
+      /> */}
+      <PaymentSuccessModal
+        visible={showProductModal}
+        onClose={() => setShowProductModal(false)}
+        amount={1640}
       />
       <View style={{ flexDirection: 'row', flex: 1, marginTop: 10 }}>
         <View>
