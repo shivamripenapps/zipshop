@@ -7,17 +7,25 @@ export const WalletStyle = () => {
 
   return StyleSheet.create({
     container: {
-      flex: 1,
       width: '100%',
-      height: responsiveHeight(9),
+      height: responsiveHeight(7),
+    },
+    reward: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      marginVertical: responsiveHeight(1),
+      width: SCREEN_WIDTH / 1.12,
+      paddingHorizontal: responsiveWidth(2),
+      paddingBottom: responsiveHeight(2),
+      borderBottomWidth: 1,
+      borderBottomColor: theme.colors.grey2,
     },
     balanceContainer: {
       alignSelf: 'center',
       flexDirection: 'row',
       alignItems: 'center',
-      //   justifyContent: 'space-between',
       backgroundColor: theme.colors.primary,
-      // backgroundColor: 'red',
       height: responsiveHeight(11),
       width: SCREEN_WIDTH / 1.12,
       borderRadius: 10,
@@ -26,30 +34,64 @@ export const WalletStyle = () => {
       shadowOffset: { width: 0, height: 5 },
       shadowRadius: 4,
       elevation: 5,
-      //   marginBottom: responsiveHeight(1),
       marginTop: responsiveHeight(-4.5),
       paddingHorizontal: responsiveWidth(5),
       paddingVertical: responsiveHeight(4),
     },
     balance: {
       flexDirection: 'row',
-      //   paddingHorizontal: responsiveWidth(5),
       justifyContent: 'space-between',
-      //   backgroundColor: 'red',
       width: '100%',
-      //   marginHorizontal: responsiveWidth(10),
     },
     statement: {
       width: SCREEN_WIDTH / 1.12,
-      //   backgroundColor: 'red',
+      marginHorizontal: responsiveWidth(5),
+    },
+
+    statement_text: {
+      marginTop: responsiveHeight(3),
     },
     iconbackground: {
       width: responsiveWidth(10),
       height: responsiveWidth(10),
       borderRadius: responsiveWidth(5),
-      backgroundColor: theme.colors.walleticon,
+      backgroundColor: theme.colors.profile,
       alignItems: 'center',
       justifyContent: 'center',
+      flexDirection: 'row',
+    },
+    money: {
+      fontWeight: 'bold',
+    },
+    dropdownContainer: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      borderWidth: 1,
+      borderColor: theme.colors.dropdownborder,
+      borderRadius: 25,
+      paddingHorizontal: 15,
+      paddingVertical: 12,
+      marginTop: responsiveHeight(2),
+      width: SCREEN_WIDTH / 1.12,
+    },
+
+    available_balance: {
+      flexDirection: 'column',
+      marginLeft: 10,
+    },
+
+    icon_label: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 15,
+    },
+    line: {
+      width: SCREEN_WIDTH / 1.12,
+      height: 1,
+      backgroundColor: theme.colors.borderColor1,
+      marginHorizontal: responsiveWidth(13),
+      marginVertical: responsiveHeight(1),
     },
   });
 };

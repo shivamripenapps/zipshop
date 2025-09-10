@@ -11,8 +11,7 @@ import {
 } from '@components';
 import { useAppStyles } from 'src/screens/app/home/Home_styles';
 import { useAuthStyles } from 'src/screens/auth/Auth_Styles';
-import { ArrowRight } from '@icons';
-import { View, ScrollView, FlatList, Text } from 'react-native';
+import { View, ScrollView, FlatList, Text, Pressable } from 'react-native';
 import { useTheme } from '@themes';
 import { BannerCard } from './components/BannerCard';
 import { TouchableOpacity } from 'react-native';
@@ -147,9 +146,7 @@ export const Home = () => {
   const { theme } = useTheme();
 
   return (
-    <ScrollView
-      style={{ flex: 1, backgroundColor: theme.colors.primary }}
-      contentContainerStyle={{ paddingBottom: 20 }}>
+    <ScrollView style={styles.scroll}>
       <ProductBottomModal
         visible={showProductModal}
         onClose={() => setShowProductModal(false)}
@@ -184,14 +181,18 @@ export const Home = () => {
               height={24}
             />
           </View>
-          <View style={styles.wallet_right_icon}>
+          <Pressable
+            style={styles.wallet_right_icon}
+            onPress={() => {
+              useNavs.navigate('MyWallet');
+            }}>
             <CommonImage
               sourceType="localSvg"
               svgSource="wallet"
               width={24}
               height={24}
             />
-          </View>
+          </Pressable>
         </View>
       </LinearGradient>
       <TouchableOpacity
@@ -210,9 +211,7 @@ export const Home = () => {
           svgSource="search_new"
           width={20}
           height={20}
-          moreStyles={{
-            marginRight: 10,
-          }}
+          moreStyles={styles.search_icon}
         />
       </TouchableOpacity>
       <FlatList
@@ -241,7 +240,7 @@ export const Home = () => {
             />
           </LinearGradient>
 
-          <View style={{ flex: 1, marginLeft: 12 }}>
+          <View style={styles.order_between}>
             <Text>
               Order between
               <Text style={{ fontWeight: 'bold' }}> 1 PM – 9 PM today</Text>
@@ -279,7 +278,7 @@ export const Home = () => {
               <CommonText
                 content={'Upload Your\nOrder List Now'}
                 size={15}
-                moreStyle={{ fontWeight: '600' }}
+                moreStyle={styles.uploadlist}
               />
             </View>
 
@@ -321,7 +320,12 @@ export const Home = () => {
           moreStyle={styles.most_loved}
           size={16}
         />
-        <ArrowRight height={20} width={20} />
+        <CommonImage
+          sourceType="localSvg"
+          svgSource="arrow_rec"
+          height={20}
+          width={20}
+        />
       </View>
       <FlatList
         data={product_card}
@@ -340,7 +344,7 @@ export const Home = () => {
             onPress={() => {
               setShowProductModal(true);
               console.log('pressed');
-            }} 
+            }}
           />
         )}
       />

@@ -25,53 +25,17 @@ export const SearchScreen = () => {
         colors={[theme.colors.gradient1, theme.colors.gradient2]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 0 }}
-        style={{
-          height: responsiveHeight(10),
-          justifyContent: 'center',
-          width: SCREEN_WIDTH,
-        }}
+        style={styles.gradient_border}
       />
 
-      {/* <CommonInput
-        keyboardType="default"
-        leftIcon="arrow_left"
-        placeholder="Search for Grocery..."
-        onPressLeftIcon={() => {
-          useNavs.goback();
-        }}
-        // value=""
-        placeholderTextColor={theme.colors.subtext}
-        moreContainerStyle={{
-          alignSelf: 'center',
-          flexDirection: 'row',
-          // height: responsiveHeight(5),
-          width: SCREEN_WIDTH / 1.12,
-          borderRadius: 10,
-          shadowColor: theme.colors.black,
-          shadowOpacity: 0.1,
-          shadowOffset: { width: 0, height: 2 },
-          shadowRadius: 4,
-          elevation: 5,
-          marginBottom: responsiveHeight(5),
-          marginTop: responsiveHeight(-2),
-          // backgroundColor :'red'
-        }}
-        value={''}
-      /> */}
-
-      <View
-        style={styles.searchContainer}
-        // onPress={() => useNavs.navigate('SearchScreen')}
-      >
+      <View style={styles.searchContainer}>
         <Pressable onPress={() => useNavs.goback()}>
           <CommonImage
             sourceType="localSvg"
             svgSource="arrow_left"
             width={20}
             height={20}
-            moreStyles={{
-              marginLeft: 10,
-            }}
+            moreStyles={styles.arrow_left}
           />
         </Pressable>
         <TextInput

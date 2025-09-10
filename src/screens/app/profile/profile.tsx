@@ -20,7 +20,7 @@ export const Profile = () => {
   const [visible, setVisible] = useState(false);
 
   const menuItems = [
-    { label: 'My Address', icon: 'address', navScreen: 'TermsAndCondition' },
+    { label: 'My Address', icon: 'address', navScreen: 'Address' },
     { label: 'Contact Us', icon: 'contact', navScreen: 'PrivacyPolicy' },
     {
       label: 'Terms & Condition',

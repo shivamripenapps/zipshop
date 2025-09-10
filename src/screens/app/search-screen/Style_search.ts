@@ -32,5 +32,13 @@ export const useSearchStyles = () => {
       height: responsiveHeight(4),
       marginLeft: 0,
     },
+    gradient_border: {
+      height: responsiveHeight(10),
+      justifyContent: 'center',
+      width: SCREEN_WIDTH,
+    },
+    arrow_left: {
+      marginLeft: 10,
+    },
   });
 };

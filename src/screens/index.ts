@@ -21,6 +21,7 @@ import { SearchScreen } from './app/search-screen/SearchScreen';
 import { UploadList } from './app/upload-list/UploadList';
 import { ReferEarn } from './app/refer&earn/ReferEarn';
 import { MyWallet } from './app/wallet/Mywallet';
+import { RewardHistory } from './app/reward-history/RewardHistory';
 
 export {
   Splash,
@@ -46,4 +47,5 @@ export {
   UploadList,
   ReferEarn,
   MyWallet,
+  RewardHistory,
 };

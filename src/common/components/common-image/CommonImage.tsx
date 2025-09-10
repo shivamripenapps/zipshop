@@ -40,7 +40,7 @@ import FavouritefocusedSvg from '../../../assets/icons/list/favouritefocused.svg
 import DeleteSvg from '../../../assets/icons/list/delete.svg';
 import BookingSvg from '../../../assets/icons/list/booking.svg';
 import LocationSvg from '../../../assets/icons/list/location.svg';
-import ArrowRightSvg from '../../assets/icons/list/arrow_right.svg';
+import Arrow_rightSvg from '../../assets/icons/list/arrow_right.svg';
 import PrivacySvg from '../../../assets/icons/list/privacy.svg';
 import TermsSvg from '../../../assets/icons/list/terms.svg';
 import HelpSvg from '../../../assets/icons/list/help.svg';
@@ -96,6 +96,13 @@ import GiftSvg from '../../../assets/icons/list/gift.svg';
 import ReferralcodeSvg from '../../../assets/icons/list/referralcode.svg';
 import BalanceSvg from '../../../assets/icons/list/balance.svg';
 import Order_boxSvg from '../../../assets/icons/list/order_box.svg';
+import NameSvg from '../../../assets/icons/list/name.svg';
+import RewardSvg from '../../../assets/icons/list/reward.svg';
+import Reward_iconSvg from '../../../assets/icons/list/reward_icon.svg';
+import DropdownSvg from '../../../assets/icons/list/dropdown.svg';
+import DropSvg from '../../../assets/icons/list/drop.svg';
+import ArrowRightSvg from '../../../assets/icons/list/arrowRight.svg';
+import Arrow_recSvg from '../../../assets/icons/list/arrow_rec.svg';
 
 type SvgProps = SvgNativeProps & {
   width?: string | number;
@@ -239,11 +246,18 @@ const Referralcode: React.FC<SvgProps> = props => (
 );
 const Balance: React.FC<SvgProps> = props => <BalanceSvg {...props} />;
 const Order_box: React.FC<SvgProps> = props => <Order_boxSvg {...props} />;
+const Name: React.FC<SvgProps> = props => <NameSvg {...props} />;
+const Reward: React.FC<SvgProps> = props => <RewardSvg {...props} />;
+const Reward_icon: React.FC<SvgProps> = props => <Reward_iconSvg {...props} />;
+const Dropdown: React.FC<SvgProps> = props => <DropdownSvg {...props} />;
+const Drop: React.FC<SvgProps> = props => <DropSvg {...props} />;
+const ArrowRight: React.FC<SvgProps> = props => <ArrowRightSvg {...props} />;
+const Arrow_rec: React.FC<SvgProps> = props => <Arrow_recSvg {...props} />;
 
 const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   arrow_left: ArrowLeft,
   arrow_right: Arrow_right,
-  arrowRight: Arrow_right,
+  arrowRight: ArrowRight,
   close: Close,
   download: Download,
   error_network: ErrorNetwork,
@@ -329,6 +343,12 @@ const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   referralcode: Referralcode,
   balance: Balance,
   order_box: Order_box,
+  name: Name,
+  reward: Reward,
+  reward_icon: Reward_icon,
+  dropdown: Dropdown,
+  drop: Drop,
+  arrow_rec: Arrow_rec,
 };
 
 type Props = {

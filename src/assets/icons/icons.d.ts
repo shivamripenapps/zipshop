@@ -86,4 +86,10 @@ export type IconTypes =
   | 'gift'
   | 'referralcode'
   | 'balance'
-  | 'order_box';
+  | 'order_box'
+  | 'name'
+  | 'reward'
+  | 'reward_icon'
+  | 'dropdown'
+  | 'drop'
+  | 'arrow_rec';

@@ -152,7 +152,9 @@ export const useAppStyles = () => {
       flexDirection: 'row',
       justifyContent: 'space-between',
       marginRight: 25,
-      marginTop: 2,
+      alignItems: 'center',
+      // backgroundColor: 'red',
+      // marginHorizontal: 20,
     },
 
     flatlist_recommended: {
@@ -521,6 +523,21 @@ export const useAppStyles = () => {
 
     upload: {
       color: theme.colors.upload_button,
+    },
+
+    order_between: {
+      flex: 1,
+      marginLeft: 12,
+    },
+    uploadlist: {
+      fontWeight: '600',
+    },
+    scroll: {
+      flex: 1,
+      backgroundColor: theme.colors.primary,
+    },
+    search_icon: {
+      marginRight: 10,
     },
   });
 };

@@ -52,7 +52,7 @@ import Contact from './list/contact.svg';
 import Address from './list/address.svg';
 import Myorder from './list/myorder.svg';
 import Mylist from './list/mylist.svg';
-import ArrowRight from './list/arrow_right.svg';
+import ArrowRight from './list/arrowRight.svg';
 import Acc_arrow from './list/acc_arrow.svg';
 import Home_focused from './list/home_focused.svg';
 import Product_focused from './list/product_focused.svg';
@@ -87,6 +87,12 @@ import Gift from './list/gift.svg';
 import Referralcode from './list/referralcode.svg';
 import Balance from './list/balance.svg';
 import Order_box from './list/order_box.svg';
+import Name from './list/name.svg';
+import Reward from './list/reward.svg';
+import Reward_icon from './list/reward_icon.svg';
+import Dropdown from './list/dropdown.svg';
+import Drop from './list/drop.svg';
+import Arrow_rec from './list/arrow_rec.svg';
 
 export {
   IconTypes,
@@ -176,4 +182,10 @@ export {
   Referralcode,
   Balance,
   Order_box,
+  Name,
+  Reward,
+  Reward_icon,
+  Dropdown,
+  Drop,
+  Arrow_rec,
 };

@@ -5,6 +5,7 @@ import { ReferEarnStyles } from './Style_Refer';
 import { useTheme } from '@themes';
 import LinearGradient from 'react-native-linear-gradient';
 import { responsiveHeight } from '@utils';
+import { useNavs } from '@hooks';
 
 // ⭐ Small twinkling star component
 const Star = ({ x, y, size }: { x: number; y: number; size: number }) => {
@@ -67,7 +68,7 @@ export const ReferEarn = () => {
         colors={[theme.colors.refergradient1, theme.colors.refergradient2]}
         style={styles.container}>
         <View style={styles.content}>
-          <View style={{ flexDirection: 'column' }}>
+          <View style={styles.share_earn}>
             <CommonText
               content="Share & Earn"
               size={20}
@@ -84,13 +85,13 @@ export const ReferEarn = () => {
             </View>
           </View>
 
-          <View style={{ position: 'relative', width: 80, height: 80 }}>
+          <View style={styles.giftView}>
             <CommonImage
               sourceType="localSvg"
               svgSource="gift"
               width={60}
               height={60}
-              moreStyles={{ alignSelf: 'center', marginTop: 10 }}
+              moreStyles={styles.giftimage}
             />
 
             {stars.map((s, i) => (
@@ -100,7 +101,9 @@ export const ReferEarn = () => {
         </View>
       </LinearGradient>
 
-      <TouchableOpacity style={styles.referContainer}>
+      <TouchableOpacity
+        style={styles.referContainer}
+        onPress={() => useNavs.navigate('RewardHistory')}>
         <View style={styles.moneyContainer}>
           <CommonImage
             sourceType="localSvg"
@@ -108,16 +111,12 @@ export const ReferEarn = () => {
             width={42}
             height={42}
           />
-          <View
-            style={{
-              flexDirection: 'column',
-              marginLeft: 10,
-            }}>
+          <View style={styles.totalReward}>
             <CommonText
               content="TOTAL REWARD"
               color={theme.colors.subtext}
               size={12}
-              moreStyle={{ marginBottom: responsiveHeight(0.5) }}
+              moreStyle={styles.totalReward_text}
             />
             <CommonText
               content="₹150"
@@ -145,16 +144,16 @@ export const ReferEarn = () => {
           content={'Refer to your friend and get a\nCash reward of ₹100'}
           size={20}
           color={theme.colors.secondary}
-          moreStyle={{ textAlign: 'center' }}
+          moreStyle={styles.referFriend}
         />
-        <View style={{ marginTop: responsiveHeight(2) }}>
+        <View style={styles.link_text}>
           <CommonText
             content={
               'Share this link with your friend and after they install,\nboth of you will get ₹100  cash reward.'
             }
             size={14}
             color={theme.colors.subtext}
-            moreStyle={{ textAlign: 'center', justifyContent: 'center' }}
+            moreStyle={styles.link_text}
           />
         </View>
       </View>
@@ -164,14 +163,13 @@ export const ReferEarn = () => {
           content={'YOUR REFERRAL CODE'}
           size={16}
           color={theme.colors.secondary}
-          moreStyle={{ textAlign: 'center' }}
+          moreStyle={styles.referral}
         />
         <View style={styles.codeBox}>
           <CommonText
             content={'ABCDEF'}
             size={20}
             color={theme.colors.secondary}
-            // moreStyle={{ textAlign: 'center' }}
           />
           <CommonImage
             sourceType="localSvg"
@@ -187,20 +185,8 @@ export const ReferEarn = () => {
         end={{ x: 1, y: 0 }}
         colors={[theme.colors.gradient11, theme.colors.gradient22]}
         style={styles.gradient_container}>
-        <View
-          style={{
-            flexDirection: 'row',
-            justifyContent: 'space-evenly',
-            gap: 22,
-            paddingHorizontal: responsiveHeight(1),
-          }}>
-          <View
-            style={{
-              flexDirection: 'column',
-              gap: 10,
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}>
+        <View style={styles.linear_refer}>
+          <View style={styles.links}>
             <CommonImage
               sourceType="localSvg"
               svgSource="copy"
@@ -210,17 +196,11 @@ export const ReferEarn = () => {
             <CommonText
               content={'Copy Link'}
               color={theme.colors.textMain}
-              moreStyle={{ textAlign: 'center', justifyContent: 'center' }}
+              moreStyle={styles.link_text}
             />
           </View>
           <View style={styles.line} />
-          <View
-            style={{
-              flexDirection: 'column',
-              gap: 10,
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}>
+          <View style={styles.links}>
             <CommonImage
               sourceType="localSvg"
               svgSource="register"
@@ -230,17 +210,11 @@ export const ReferEarn = () => {
             <CommonText
               content={'Friend registered\nsuccessfully'}
               color={theme.colors.textMain}
-              moreStyle={{ textAlign: 'center', justifyContent: 'center' }}
+              moreStyle={styles.link_text}
             />
           </View>
           <View style={styles.line} />
-          <View
-            style={{
-              flexDirection: 'column',
-              gap: 10,
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}>
+          <View style={styles.links}>
             <CommonImage
               sourceType="localSvg"
               svgSource="earncash"
@@ -250,7 +224,7 @@ export const ReferEarn = () => {
             <CommonText
               content={'Earn cash\nrewards'}
               color={theme.colors.textMain}
-              moreStyle={{ textAlign: 'center', justifyContent: 'center' }}
+              moreStyle={styles.link_text}
             />
           </View>
         </View>

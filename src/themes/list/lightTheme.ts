@@ -67,5 +67,6 @@ export const lightTheme = {
     line: '#D6E7F9',
     button: '#06C494',
     walleticon: '#F4F1F8',
+    dropdownborder: '#ccc',
   },
 };

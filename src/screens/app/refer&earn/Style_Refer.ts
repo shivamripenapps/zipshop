@@ -1,12 +1,6 @@
 import { Platform, StyleSheet } from 'react-native';
 import { useTheme } from '@themes';
-import {
-  responsiveHeight,
-  responsiveWidth,
-  SCREEN_WIDTH,
-  responsiveFontSize,
-  UtilsFunc,
-} from '@utils';
+import { responsiveHeight, responsiveWidth, SCREEN_WIDTH } from '@utils';
 
 export const ReferEarnStyles = () => {
   const { theme } = useTheme();
@@ -24,7 +18,6 @@ export const ReferEarnStyles = () => {
       flexDirection: 'row',
       justifyContent: 'space-between',
       width: SCREEN_WIDTH / 1.12,
-      //   backgroundColor: 'red',
     },
     referContainer: {
       alignSelf: 'center',
@@ -32,7 +25,6 @@ export const ReferEarnStyles = () => {
       alignItems: 'center',
       justifyContent: 'space-between',
       backgroundColor: theme.colors.primary,
-      // backgroundColor: 'red',
       height: responsiveHeight(8),
       width: SCREEN_WIDTH / 1.12,
       borderRadius: 10,
@@ -41,7 +33,6 @@ export const ReferEarnStyles = () => {
       shadowOffset: { width: 0, height: 5 },
       shadowRadius: 4,
       elevation: 5,
-      //   marginBottom: responsiveHeight(1),
       marginTop: responsiveHeight(-4.5),
     },
     referDisplay: {
@@ -52,7 +43,6 @@ export const ReferEarnStyles = () => {
       marginLeft: 0,
     },
     moneyContainer: {
-      //   marginHorizontal: responsiveWidth(5),
       flexDirection: 'row',
       paddingHorizontal: responsiveWidth(5),
     },
@@ -67,7 +57,6 @@ export const ReferEarnStyles = () => {
     },
     container2: {
       marginVertical: responsiveHeight(3),
-      //   backgroundColor: 'skyblue',
       width: SCREEN_WIDTH / 1.12,
       alignItems: 'center',
       justifyContent: 'center',
@@ -101,8 +90,6 @@ export const ReferEarnStyles = () => {
     referralCodeBox: {
       alignItems: 'center',
       width: '100%',
-      //   backgroundColor: 'red',
-      //   width: SCREEN_WIDTH / 2.2,
     },
     codeBox: {
       flexDirection: 'row',
@@ -113,9 +100,52 @@ export const ReferEarnStyles = () => {
       borderStyle: 'dashed',
       flex: 1,
       width: '40%',
-      height: responsiveHeight(5),
-      //   paddingVertical: responsiveHeight(2),
+      height: responsiveHeight(7),
+      borderColor: theme.colors.optinput,
     },
-  
+    linear_refer: {
+      flexDirection: 'row',
+      justifyContent: 'space-evenly',
+      gap: 22,
+      paddingHorizontal: responsiveHeight(1),
+    },
+    links: {
+      flexDirection: 'column',
+      gap: 10,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    link_text: {
+      textAlign: 'center',
+      justifyContent: 'center',
+    },
+    subheading: {
+      marginTop: responsiveHeight(2),
+    },
+    referral: {
+      textAlign: 'center',
+    },
+    share_earn: {
+      flexDirection: 'column',
+    },
+    giftView: {
+      position: 'relative',
+      width: 80,
+      height: 80,
+    },
+    giftimage: {
+      alignSelf: 'center',
+      marginTop: 10,
+    },
+    totalReward: {
+      flexDirection: 'column',
+      marginLeft: 10,
+    },
+    totalReward_text: {
+      marginBottom: responsiveHeight(0.5),
+    },
+    referFriend: {
+      textAlign: 'center',
+    },
   });
 };
