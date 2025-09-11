@@ -7,7 +7,6 @@ import {
   BevarageCard,
   CommonImage,
   ButtonGradient,
-  ProductBottomModal,
 } from '@components';
 import { useAppStyles } from 'src/screens/app/home/Home_styles';
 import { useAuthStyles } from 'src/screens/auth/Auth_Styles';
@@ -17,6 +16,7 @@ import { BannerCard } from './components/BannerCard';
 import { TouchableOpacity } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import { useNavs } from '@hooks';
+import { ProductBottomModal } from '../categories/components/product-bottom-modal';
 
 const Banner_product = [
   { url: 'https://picsum.photos/id/1/200/300', name: 'ABC' },
