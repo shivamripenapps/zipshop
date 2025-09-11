@@ -21,7 +21,11 @@ export function PaymentSuccessModal({
   const styles = usePaymentSuccessModalStyles();
   const { theme } = useTheme();
   return (
-    <Modal animationType="fade" transparent visible={visible}>
+    <Modal
+      animationType="fade"
+      transparent
+      visible={visible}
+      statusBarTranslucent>
       <View style={styles.container}>
         <BlurView
           style={styles.blur}

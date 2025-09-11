@@ -23,6 +23,7 @@ import { AppBottom } from './app-bottom';
 import { ButtonBottom } from './bottom_button/BottomButton';
 import { ButtonGradient } from '../components/button-gradient/ButtonGradient';
 import { CartSuggest } from './cart-suggest';
+import { LocationPermissionModal } from './location-permission-modal';
 
 export {
   CommonBox,
@@ -50,4 +51,5 @@ export {
   ButtonBottom, // buttom with button for app
   ButtonGradient,
   CartSuggest,
+  LocationPermissionModal,
 };

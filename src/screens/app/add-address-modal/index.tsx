@@ -16,9 +16,10 @@ import { IconBackground } from 'src/common/components/icon-background/IconBack';
 type Props = {
   visible: boolean;
   onClose: () => void;
+  onPress: () => void;
 };
 
-export function AddAddressModal({ visible, onClose }: Props) {
+export function AddAddressModal({ visible, onClose, onPress }: Props) {
   const { theme } = useTheme();
   const [searchQuery, setSearchQuery] = useState('');
   const recentSearches = [
@@ -111,7 +112,7 @@ export function AddAddressModal({ visible, onClose }: Props) {
                     key={item.id}
                     style={styles.recentItem}
                     onPress={() => {
-                      onClose();
+                      onPress();
                     }}>
                     <View style={styles.recentItemIconContainer}>
                       <IconBackground

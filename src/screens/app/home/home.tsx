@@ -1,12 +1,12 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   CommonText,
-  CommonBox,
   CommonInput,
   ProductCard,
   BevarageCard,
   CommonImage,
   ButtonGradient,
+  LocationPermissionModal,
 } from '@components';
 import { useAppStyles } from 'src/screens/app/home/Home_styles';
 import { useAuthStyles } from 'src/screens/auth/Auth_Styles';
@@ -138,19 +138,24 @@ export const Home = () => {
   const [states, setStates] = React.useState({
     product: '',
     showModal: true,
+    showProductModal: false,
   });
 
   const styles = useAppStyles();
-  const authstyles = useAuthStyles();
-  const [showProductModal, setShowProductModal] = useState(false);
   const { theme } = useTheme();
 
   return (
     <ScrollView style={styles.scroll}>
       <ProductBottomModal
-        visible={showProductModal}
-        onClose={() => setShowProductModal(false)}
+        visible={states.showProductModal}
+        onClose={() => setStates({ ...states, showProductModal: false })}
       />
+
+      <LocationPermissionModal
+        visible={states.showModal}
+        onDismiss={() => setStates(prev => ({ ...prev, showModal: false }))}
+      />
+
       <LinearGradient
         colors={[theme.colors.gradient1, theme.colors.gradient2]}
         start={{ x: 0, y: 0 }}
@@ -342,7 +347,8 @@ export const Home = () => {
             originalPrice={item.originalPrice}
             weight={item.weight}
             onPress={() => {
-              setShowProductModal(true);
+              setStates({ ...states, showProductModal: true });
+
               console.log('pressed');
             }}
           />

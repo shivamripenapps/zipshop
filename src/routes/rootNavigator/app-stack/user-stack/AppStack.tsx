@@ -1,7 +1,6 @@
 import * as React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
 import {
-  Home,
   Profile,
   Address,
   TermsAndCondition,
@@ -26,22 +25,8 @@ export const AppStacks: React.FC = () => {
     <AppStack.Navigator
       initialRouteName="BottomTab"
       screenOptions={{ headerShown: false }}>
-      <AppStack.Screen
-        name="BottomTab"
-        component={BottomTabNavigator}
-        options={{ headerShown: false }}
-      />
-      <AppStack.Screen
-        name="Home"
-        component={Home}
-        options={{ headerShown: false }}
-      />
-      <AppStack.Screen
-        name="MyProfile"
-        component={MyProfile}
-        options={{ headerShown: false }}
-      />
-      <AppStack.Screen name="Profile" component={Profile} />
+      <AppStack.Screen name="BottomTab" component={BottomTabNavigator} />
+      <AppStack.Screen name="MyProfile" component={MyProfile} />
       <AppStack.Screen name="TermsAndCondition" component={TermsAndCondition} />
       <AppStack.Screen name="PrivacyPolicy" component={PrivacyPolicy} />
       <AppStack.Screen name="Address" component={Address} />
@@ -49,7 +34,6 @@ export const AppStacks: React.FC = () => {
       <AppStack.Screen name="UploadList" component={UploadList} />
       <AppStack.Screen name="Categories" component={Categories} />
       <AppStack.Screen name="MyCart" component={MyCart} />
-      <AppStack.Screen name="ReferEarn" component={ReferEarn} />
       <AppStack.Screen name="MyWallet" component={MyWallet} />
       <AppStack.Screen name="RewardHistory" component={RewardHistory} />
       <AppStack.Screen name="Checkout" component={Checkout} />

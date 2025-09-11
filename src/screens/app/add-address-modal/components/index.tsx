@@ -24,23 +24,12 @@ import Animated, {
   withSpring,
 } from 'react-native-reanimated';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+import { useAddAddressWithMapModalStyles } from './style';
 
 type AddAddressModalProps = {
   visible: boolean;
   onClose: () => void;
-  initialAddress: string;
-  detailedAddress: string;
-  initialHouseNumber?: string;
-  initialPlaceName?: string;
-  onSave: (data: {
-    houseNumber: string;
-    placeName: string;
-    label: string;
-  }) => void;
 };
-
-// eslint-disable-next-line react-hooks/rules-of-hooks
-const { theme } = useTheme();
 
 export const AddAddressWithMapModal: React.FC<AddAddressModalProps> = ({
   visible,
@@ -62,6 +51,9 @@ export const AddAddressWithMapModal: React.FC<AddAddressModalProps> = ({
     transform: [{ translateY: translateY.value }],
   }));
 
+  const styles = useAddAddressWithMapModalStyles();
+  const { theme } = useTheme();
+
   return (
     <Modal
       visible={visible}
@@ -81,34 +73,35 @@ export const AddAddressWithMapModal: React.FC<AddAddressModalProps> = ({
             />
           </Pressable>
           <View style={styles.card}>
-            <MapView
-              style={{
-                ...StyleSheet.absoluteFillObject,
-              }}>
+            <MapView style={styles.map}>
               <Marker coordinate={{ latitude: 28.63, longitude: 77.38 }} />
             </MapView>
 
             <GestureDetector gesture={panGesture}>
-              <Animated.View style={[styles.addressContainer, animatedStyle]}>
+              <Animated.View style={[styles.addressSection, animatedStyle]}>
                 <View style={styles.down} />
-                <View
-                  style={{
-                    flexDirection: 'row',
-                    marginTop: 20,
-                    alignSelf: 'center',
-                    justifyContent: 'space-between',
-                    width: '100%',
-                  }}>
-                  <View style={{ width: '60%' }}>
-                    <Text style={styles.addressTitle}>63, Noida Road</Text>
-                    <Text style={styles.addressSubtitle}>
-                      D Blok, sector 63, Noida, Uttar Pradesh, India
-                    </Text>
+                <View style={styles.addressContainer}>
+                  <View style={styles.addressBox}>
+                    <CommonText
+                      content="63, Noida Road"
+                      size={Pixelate.fontPixel(15)}
+                      color={theme.colors.black}
+                      moreStyle={styles.addressTitle}
+                    />
+                    <CommonText
+                      content="D Blok, sector 63, Noida, Uttar Pradesh, India"
+                      size={Pixelate.fontPixel(13)}
+                      color={theme.colors.productDescription}
+                    />
                   </View>
 
-                  <TouchableOpacity style={styles.changeButton1}>
-                    <Text style={styles.changeButtonText1}>Change</Text>
-                  </TouchableOpacity>
+                  <Pressable style={styles.changeButton}>
+                    <CommonText
+                      content="Change"
+                      size={Pixelate.fontPixel(14)}
+                      color={theme.colors.delete_acc}
+                    />
+                  </Pressable>
                 </View>
                 <View style={styles.separator} />
 
@@ -122,45 +115,53 @@ export const AddAddressWithMapModal: React.FC<AddAddressModalProps> = ({
                   value={'Ananda Dairy'}
                   editable={false}
                 />
-
-                <Text style={styles.saveAsLabel}>Save as</Text>
+                <CommonText
+                  content="Save as"
+                  size={Pixelate.fontPixel(14)}
+                  color={theme.colors.text2}
+                  moreStyle={styles.saveAsLabel}
+                />
                 <View style={styles.saveAsContainer}>
                   {selectedLabel === 'Home' ? (
                     <CommonButton
                       label={'Home'}
                       onPress={() => setSelectedLabel('Office')}
-                      width={responsiveWidth(30)}
-                      height={responsiveHeight(5.5)}
-                      textSize={Pixelate.fontPixel(16)}
-                      textColor="#fff"
-                      moreButtonStyle={{ borderRadius: 50 }}
+                      width={SCREEN_WIDTH / 4}
+                      height={40}
+                      textSize={Pixelate.fontPixel(15)}
+                      textColor={theme.colors.primary}
+                      moreButtonStyle={styles.btn}
                     />
                   ) : (
                     <Pressable
                       onPress={() => setSelectedLabel('Home')}
                       style={[styles.button]}>
-                      <Text style={[styles.text, styles.unselectedText]}>
-                        Home
-                      </Text>
+                      <CommonText
+                        content="Home"
+                        size={Pixelate.fontPixel(15)}
+                        color={theme.colors.text2}
+                      />
                     </Pressable>
                   )}
                   {selectedLabel === 'Office' ? (
                     <CommonButton
                       label={'Office'}
                       onPress={() => setSelectedLabel('Home')}
-                      width={responsiveWidth(30)}
-                      height={responsiveHeight(5.5)}
+                      width={SCREEN_WIDTH / 4}
+                      height={40}
                       textSize={Pixelate.fontPixel(16)}
-                      textColor="#fff"
-                      moreButtonStyle={{ borderRadius: 50 }}
+                      textColor={theme.colors.primary}
+                      moreButtonStyle={styles.btn}
                     />
                   ) : (
                     <Pressable
                       onPress={() => setSelectedLabel('Office')}
                       style={[styles.button]}>
-                      <Text style={[styles.text, styles.unselectedText]}>
-                        Office
-                      </Text>
+                      <CommonText
+                        content="Office"
+                        size={Pixelate.fontPixel(15)}
+                        color={theme.colors.text2}
+                      />
                     </Pressable>
                   )}
                 </View>
@@ -181,130 +182,3 @@ export const AddAddressWithMapModal: React.FC<AddAddressModalProps> = ({
     </Modal>
   );
 };
-const styles = StyleSheet.create({
-  mainContainer: {
-    flex: 1,
-  },
-
-  dimOverlay: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(0, 0, 0, 0.79)',
-  },
-  backdropTouchable: {
-    ...StyleSheet.absoluteFillObject,
-  },
-  container: {
-    flex: 1,
-    justifyContent: 'flex-end',
-  },
-  closeButton: {
-    height: 35,
-    width: 35,
-    backgroundColor: theme.colors.primary,
-    borderRadius: '50%',
-    alignSelf: 'flex-end',
-    marginRight: 20,
-    marginBottom: 10,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  card: {
-    backgroundColor: theme.colors.primary,
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-    // paddingTop: responsiveHeight(2),
-    height: SCREEN_HEIGHT / 1.14,
-    alignItems: 'center',
-    zIndex: 1,
-    overflow: 'hidden',
-  },
-  down: {
-    height: 4,
-    backgroundColor: '#C4C4C4',
-    width: '25%',
-    borderRadius: 2,
-    marginBottom: 10,
-    alignSelf: 'center',
-  },
-  addressContainer: {
-    backgroundColor: '#ffffffff',
-    padding: 20,
-    borderRadius: 25,
-    width: '100%',
-    height: '60%',
-    position: 'absolute',
-    bottom: 0,
-    shadowColor: '#000',
-    shadowOpacity: 0.5,
-    shadowRadius: 10,
-    elevation: 5,
-  },
-  addressTitle: {
-    fontSize: 16,
-    marginBottom: 4,
-    color: '#000000',
-  },
-  addressSubtitle: {
-    fontSize: 14,
-    color: '#737B8B',
-    marginBottom: 16,
-  },
-  changeButton1: {
-    width: 94,
-    height: 46,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#ffe5e5',
-    borderRadius: 8,
-  },
-
-  changeButtonText1: {
-    fontSize: 16,
-    color: '#F2534A',
-    fontWeight: '500',
-  },
-
-  separator: {
-    height: 1,
-    backgroundColor: theme.colors.cartSeparator,
-    marginBottom: 16,
-  },
-  input: {
-    borderWidth: 1,
-    borderColor: '#EFEFEF',
-    width: '100%',
-    height: 50,
-    borderRadius: 30,
-    padding: 20,
-    marginBottom: 12,
-  },
-  saveAsLabel: {
-    fontSize: 16,
-    color: '#141448',
-    marginBottom: 8,
-  },
-  saveAsContainer: {
-    flexDirection: 'row',
-    marginBottom: 20,
-  },
-
-  button: {
-    paddingVertical: 10,
-    paddingHorizontal: 30,
-    borderRadius: 20,
-    marginHorizontal: 5,
-    borderWidth: 1,
-    backgroundColor: '#FFFFFF',
-    borderColor: '#D1D1D1',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-
-  text: {
-    fontSize: 16,
-    textAlign: 'center',
-  },
-  unselectedText: {
-    color: '#000000',
-  },
-});

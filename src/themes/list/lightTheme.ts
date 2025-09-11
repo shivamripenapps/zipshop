@@ -31,7 +31,6 @@ export const lightTheme = {
     gradient22: '#13bcff12',
     gradient222: '#13a9ff7c',
     gradient150: '#4385fe40',
-
     gradient250: '#4385fe40',
     borderColor1: '#F5F5F5',
     discountedPrice: '#F2534A',
@@ -40,6 +39,7 @@ export const lightTheme = {
     // borderColor1: '#E5E5E5',
     grey1: '#4B5E70',
     grey2: '#E8E8E8',
+    grey3: '#E1E1E1',
     lightText: '#627280',
     headerButtons: '#1B446E',
     deminBlue: '#021524',
@@ -69,5 +69,6 @@ export const lightTheme = {
     walleticon: '#F4F1F8',
     dropdownborder: '#ccc',
     radioText: '#242731',
+    lightGrayishRed: '#FEF1F0',
   },
 };

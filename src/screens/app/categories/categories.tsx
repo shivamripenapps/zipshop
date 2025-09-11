@@ -25,31 +25,24 @@ const product_card = Array.from({ length: 10 }, (_, i) => ({
 }));
 export const Categories = () => {
   const { theme } = useTheme();
-  const [showProductModal, setShowProductModal] = useState(false);
+  const [states, setStates] = React.useState({
+    product: '',
+    showSuccessModal: false,
+    showProductModal: false,
+  });
+
   return (
     <>
       <CommonHeader title="Atta & Rice" showBackButton={true} />
-      {/* <ProductBottomModal
-        visible={showProductModal}
-        onClose={() => setShowProductModal(false)}
-      /> */}
+      <ProductBottomModal
+        visible={states.showProductModal}
+        onClose={() => setStates({ ...states, showProductModal: false })}
+      />
       <PaymentSuccessModal
-        visible={showProductModal}
-        onClose={() => setShowProductModal(false)}
+        visible={states.showSuccessModal}
+        onClose={() => setStates({ ...states, showSuccessModal: false })}
         amount={1640}
       />
-
-      {/* <AddAddressModal
-        visible={showProductModal}
-        onClose={() => setShowProductModal(false)}
-      /> */}
-      {/* <AddAddressWithMapModal
-        visible={showProductModal}
-        onClose={() => setShowProductModal(false)}
-        initialAddress="63, NoidaRoad"
-        detailedAddress="D Blok, sector 63, Noida, Uttar Pradesh, India"
-        onSave={data => console.log('Saved Address:', data)}
-      /> */}
 
       <View style={{ flexDirection: 'row', flex: 1, marginTop: 10 }}>
         <View>
@@ -81,10 +74,7 @@ export const Categories = () => {
               price={item.price}
               originalPrice={item.originalPrice}
               weight={item.weight}
-              onPress={() => {
-                setShowProductModal(true);
-                console.log('pressed');
-              }}
+              onPress={() => setStates({ ...states, showProductModal: true })}
             />
           )}
         />
