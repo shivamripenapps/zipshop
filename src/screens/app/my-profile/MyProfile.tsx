@@ -4,18 +4,24 @@ import {
   ButtonBottom,
   CommonHeader,
   CommonText,
+  CommonImage,
 } from '@components';
-import { View, Image, Pressable, Text } from 'react-native';
+import { View, Pressable, Text } from 'react-native';
 import { useMyProfileStyles } from './Myprofile_styles';
 import { useTheme } from '@themes';
 import { Delete_white, Edit_square } from '@icons';
+import { useRoute } from '@react-navigation/native';
+import { responsiveWidth } from '@utils';
 
-type Prop = {
-  url: string;
-};
-export const MyProfile: React.FC<Prop> = ({ url }) => {
+// export const MyProfile: React.FC<Prop> = ({ url }) => {
+export const MyProfile = () => {
   const mystyles_profile = useMyProfileStyles();
-  const { theme } = useTheme();
+  const theme = useTheme();
+  const route = useRoute();
+  const { url } = (route.params ?? {}) as { url?: string };
+  const { name } = (route.params ?? {}) as { name?: string };
+  const { phone } = (route.params ?? {}) as { phone?: string };
+  const { email } = (route.params ?? {}) as { email?: string };
 
   return (
     <>
@@ -26,36 +32,68 @@ export const MyProfile: React.FC<Prop> = ({ url }) => {
           showBackButton={true}
         />
         <View style={mystyles_profile.profile_view}>
-          <Image
-            source={{ uri: url }}
-            style={mystyles_profile.myprofile_avatar}
+          <CommonImage
+            sourceType="url"
+            source={url}
+            moreStyles={mystyles_profile.myprofile_avatar}
+            width={100}
+            height={100}
           />
           <Pressable>
             <View style={mystyles_profile.Edit_square}>
-              <Pressable>
-                <Edit_square color="red" height={17} width={17} />
-              </Pressable>
+              <Edit_square color="red" height={17} width={17} />
             </View>
           </Pressable>
         </View>
 
-        <View style={mystyles_profile.profile_container}>
+        <View>
           <CommonText content="Customer ID" />
-          <CommonText
-            content="123456789"
-            moreStyle={mystyles_profile.input_container}
-          />
+          <View style={mystyles_profile.input_container}>
+            <View style={mystyles_profile.inputrow}>
+              <CommonImage
+                sourceType="localSvg"
+                svgSource="phone"
+                width={20}
+                height={20}
+              />
+              <CommonText content={phone} />
+              <CommonImage
+                sourceType="localSvg"
+                svgSource="verified"
+                width={20}
+                height={20}
+                moreStyles={{ marginLeft: responsiveWidth(40) }}
+              />
+            </View>
+          </View>
+        </View>
+        <View>
           <CommonText content="Full Name" />
-          <CommonText
-            content="123456789"
-            moreStyle={mystyles_profile.input_container}
-          />
+          <View style={mystyles_profile.input_container}>
+            <View style={mystyles_profile.inputrow}>
+              <CommonImage
+                sourceType="localSvg"
+                svgSource="name"
+                width={20}
+                height={20}
+              />
+              <CommonText content={name} />
+            </View>
+          </View>
+        </View>
+        <View>
           <CommonText content="Email Address" />
-
-          <CommonText
-            content="123456789"
-            moreStyle={mystyles_profile.input_container}
-          />
+          <View style={mystyles_profile.input_container}>
+            <View style={mystyles_profile.inputrow}>
+              <CommonImage
+                sourceType="localSvg"
+                svgSource="emailinput"
+                width={20}
+                height={20}
+              />
+              <CommonText content={email} />
+            </View>
+          </View>
         </View>
       </CommonBox>
 

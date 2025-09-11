@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 import { useTheme } from '@themes';
 import {
   responsiveHeight,
@@ -110,16 +110,32 @@ export const useAppStyles = () => {
       alignItems: 'center',
       justifyContent: 'space-between',
     },
+
     upload_container: {
+      marginHorizontal: 1,
+      width: responsiveWidth(Platform.OS === 'ios' ? 90.5 : 89.8),
+      height: responsiveHeight(Platform.OS === 'ios' ? 8.75 : 8.6),
+      flexDirection: 'row',
+      alignItems: 'center',
+      borderRadius: 13,
+      paddingVertical: 1,
+      paddingHorizontal: 1,
+      backgroundColor: theme.colors.primary,
+    },
+
+    gradient_border: {
       marginHorizontal: 20,
-      width: responsiveWidth(90.5),
-      height: responsiveHeight(8.75),
+      // width: responsiveWidth(90.5),
+      width: responsiveWidth(Platform.OS === 'ios' ? 90.6 : 90.5),
+      // height: responsiveHeight(8.75),
+      height: responsiveHeight(Platform.OS === 'ios' ? 8.75 : 8.9),
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'flex-start',
-      borderRadius: 12,
+      borderRadius: 14,
       marginVertical: responsiveHeight(1.5),
     },
+
     uploadText: {
       flex: 1,
       marginLeft: 12,
@@ -136,7 +152,9 @@ export const useAppStyles = () => {
       flexDirection: 'row',
       justifyContent: 'space-between',
       marginRight: 25,
-      marginTop: 2,
+      alignItems: 'center',
+      // backgroundColor: 'red',
+      // marginHorizontal: 20,
     },
 
     flatlist_recommended: {
@@ -172,7 +190,7 @@ export const useAppStyles = () => {
       width: responsiveWidth(90),
       height: responsiveHeight(16),
       backgroundColor: '#ccc',
-      marginHorizontal: 20,
+      marginHorizontal: 9,
       marginVertical: 10,
       justifyContent: 'center',
       alignItems: 'center',
@@ -240,9 +258,10 @@ export const useAppStyles = () => {
 
     most_loved: {
       fontWeight: 'bold',
-      fontSize: 16,
+      // fontSize = responsiveFontSize(Platform.OS === 'ios' ? 3 : 2.8),
       marginLeft: 20,
-      marginBottom: 20,
+      marginTop: responsiveHeight(1.5),
+      marginBottom: responsiveHeight(1),
     },
 
     // product card styles
@@ -466,13 +485,13 @@ export const useAppStyles = () => {
       alignItems: 'center',
       justifyContent: 'space-between',
       backgroundColor: theme.colors.primary,
-      //backgroundColor: 'red',
+      // backgroundColor: 'red',
       height: responsiveHeight(5),
       width: SCREEN_WIDTH / 1.12,
       borderRadius: 10,
       shadowColor: theme.colors.black,
       shadowOpacity: 0.1,
-      shadowOffset: { width: 0, height: 2 },
+      shadowOffset: { width: 0, height: 5 },
       shadowRadius: 4,
       elevation: 5,
       marginBottom: responsiveHeight(1),
@@ -484,7 +503,7 @@ export const useAppStyles = () => {
     searchInput: {
       backgroundColor: theme.colors.transparent0,
       paddingLeft: responsiveWidth(5),
-      //width: SCREEN_WIDTH / 1.1,
+      width: SCREEN_WIDTH / 1.1,
       flex: 1,
       height: responsiveHeight(3),
       marginLeft: 0,
@@ -504,6 +523,21 @@ export const useAppStyles = () => {
 
     upload: {
       color: theme.colors.upload_button,
+    },
+
+    order_between: {
+      flex: 1,
+      marginLeft: 12,
+    },
+    uploadlist: {
+      fontWeight: '600',
+    },
+    scroll: {
+      flex: 1,
+      backgroundColor: theme.colors.primary,
+    },
+    search_icon: {
+      marginRight: 10,
     },
   });
 };

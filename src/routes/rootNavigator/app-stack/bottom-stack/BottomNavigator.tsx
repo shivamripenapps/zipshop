@@ -3,7 +3,15 @@ import { View } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createStackNavigator } from '@react-navigation/stack';
 import { UtilsFunc } from '@utils';
-import { Home, Categories, Favourite, Profile, MyProfile } from '@screens';
+import {
+  Home,
+  Categories,
+  Favourite,
+  Profile,
+  MyProfile,
+  ReferEarn,
+  // UploadList,
+} from '@screens';
 import {
   myProfile,
   Home_unfocused,
@@ -24,6 +32,7 @@ function ProfileStack() {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       <Stack.Screen name="ProfileHome" component={Profile} />
+      {/* <Stack.Screen name="UploadList" component={UploadList} /> */}
     </Stack.Navigator>
   );
 }
@@ -110,10 +119,10 @@ export const BottomTabNavigator = () => {
         tabBarActiveTintColor: theme.colors.gradient1,
         tabBarInactiveTintColor: theme.colors.subtext,
       })}
-      initialRouteName="Products">
+      initialRouteName="Home">
       <BottomTab.Screen name="Home" component={Home} />
       <BottomTab.Screen name="Products" component={Categories} />
-      <BottomTab.Screen name="Refer & Earn" component={Favourite} />
+      <BottomTab.Screen name="Refer & Earn" component={ReferEarn} />
       <BottomTab.Screen name="Profile" component={ProfileStack} />
     </BottomTab.Navigator>
   );

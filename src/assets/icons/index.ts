@@ -52,7 +52,7 @@ import Contact from './list/contact.svg';
 import Address from './list/address.svg';
 import Myorder from './list/myorder.svg';
 import Mylist from './list/mylist.svg';
-import ArrowRight from './list/arrow_right.svg';
+import ArrowRight from './list/arrowRight.svg';
 import Acc_arrow from './list/acc_arrow.svg';
 import Home_focused from './list/home_focused.svg';
 import Product_focused from './list/product_focused.svg';
@@ -75,6 +75,24 @@ import Bell_white from './list/bell_white.svg';
 import Wallet from './list/wallet.svg';
 import Upload_arrow from './list/upload_arrow.svg';
 import Edit_squareRed from './list/edit_squareRed.svg';
+import Uploadcamera from './list/uploadcamera.svg';
+import Upload_picture from './list/upload_picture.svg';
+import Vector_upload from './list/vector_upload.svg';
+import Coin from './list/coin.svg';
+import Arrowright_gradient from './list/arrowright_gradient.svg';
+import Copy from './list/copy.svg';
+import Register from './list/register.svg';
+import Earncash from './list/earncash.svg';
+import Gift from './list/gift.svg';
+import Referralcode from './list/referralcode.svg';
+import Balance from './list/balance.svg';
+import Order_box from './list/order_box.svg';
+import Name from './list/name.svg';
+import Reward from './list/reward.svg';
+import Reward_icon from './list/reward_icon.svg';
+import Dropdown from './list/dropdown.svg';
+import Drop from './list/drop.svg';
+import Arrow_rec from './list/arrow_rec.svg';
 import CheckoutWallet from './list/checkout_wallet.svg';
 import DownArrow from './list/down_arrow.svg';
 import SuccessTick from './list/success_tick.svg';
@@ -121,7 +139,6 @@ export {
   ShareIcon,
   HeartCart,
   Heart_focused,
-  // Phone,
   Email,
   Refer,
   Product,
@@ -157,6 +174,24 @@ export {
   Wallet,
   Upload_arrow,
   Edit_squareRed,
+  Uploadcamera,
+  Upload_picture,
+  Vector_upload,
+  Coin,
+  Arrowright_gradient,
+  Copy,
+  Register,
+  Earncash,
+  Gift,
+  Referralcode,
+  Balance,
+  Order_box,
+  Name,
+  Reward,
+  Reward_icon,
+  Dropdown,
+  Drop,
+  Arrow_rec,
   CheckoutWallet,
   DownArrow,
   SuccessTick,

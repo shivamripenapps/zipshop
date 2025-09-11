@@ -24,13 +24,13 @@ export const ButtonGradient: React.FC<Props> = ({
   const styles = StyleButtonGradient();
 
   return (
-    <Pressable onPress={onPress}>
+    <Pressable>
       <LinearGradient
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 0 }}
         colors={[theme.colors.gradient1, theme.colors.gradient2]}
         style={styles.container}>
-        <Pressable style={styles.styleButton}>
+        <Pressable onPress={onPress} style={styles.styleButton}>
           <CommonImage
             sourceType="localSvg"
             svgSource={source}

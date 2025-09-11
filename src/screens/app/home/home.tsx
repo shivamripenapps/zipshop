@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   CommonText,
   CommonBox,
@@ -7,17 +7,22 @@ import {
   BevarageCard,
   CommonImage,
   ButtonGradient,
+  ProductBottomModal,
 } from '@components';
 import { useAppStyles } from 'src/screens/app/home/Home_styles';
 import { useAuthStyles } from 'src/screens/auth/Auth_Styles';
-import { ArrowRight } from '@icons';
-import { View, ScrollView, FlatList, Text } from 'react-native';
+import { View, ScrollView, FlatList, Text, Pressable } from 'react-native';
 import { useTheme } from '@themes';
 import { BannerCard } from './components/BannerCard';
 import { TouchableOpacity } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import { TextInput } from 'react-native-gesture-handler';
+import { useNavs } from '@hooks';
 
+const Banner_product = [
+  { url: 'https://picsum.photos/id/1/200/300', name: 'ABC' },
+  { url: 'https://picsum.photos/id/1/200/300', name: 'ABC' },
+  { url: 'https://picsum.photos/id/1/200/300', name: 'ABC' },
+];
 const product_card = [
   {
     url: 'https://picsum.photos/id/1/200/300',
@@ -137,13 +142,15 @@ export const Home = () => {
 
   const styles = useAppStyles();
   const authstyles = useAuthStyles();
+  const [showProductModal, setShowProductModal] = useState(false);
   const { theme } = useTheme();
 
   return (
-    // <CommonBox>
-    <ScrollView
-      style={{ flex: 1, backgroundColor: theme.colors.primary }}
-      contentContainerStyle={{ paddingBottom: 20 }}>
+    <ScrollView style={styles.scroll}>
+      <ProductBottomModal
+        visible={showProductModal}
+        onClose={() => setShowProductModal(false)}
+      />
       <LinearGradient
         colors={[theme.colors.gradient1, theme.colors.gradient2]}
         start={{ x: 0, y: 0 }}
@@ -174,17 +181,23 @@ export const Home = () => {
               height={24}
             />
           </View>
-          <View style={styles.wallet_right_icon}>
+          <Pressable
+            style={styles.wallet_right_icon}
+            onPress={() => {
+              useNavs.navigate('MyWallet');
+            }}>
             <CommonImage
               sourceType="localSvg"
               svgSource="wallet"
               width={24}
               height={24}
             />
-          </View>
+          </Pressable>
         </View>
       </LinearGradient>
-      <TouchableOpacity style={styles.searchContainer}>
+      <TouchableOpacity
+        style={styles.searchContainer}
+        onPress={() => useNavs.navigate('SearchScreen')}>
         <CommonInput
           placeholder="Search for Grocery..."
           value=""
@@ -198,15 +211,20 @@ export const Home = () => {
           svgSource="search_new"
           width={20}
           height={20}
-          moreStyles={{
-            marginRight: 10,
-          }}
+          moreStyles={styles.search_icon}
         />
       </TouchableOpacity>
-      <BannerCard
-        url="https://picsum.photos/id/1/200/300"
-        label="Shop Dairy Now!"
+      <FlatList
+        data={Banner_product}
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        keyExtractor={(item, index) => index.toString()}
+        contentContainerStyle={styles.flatlistStyle}
+        renderItem={({ item }) => (
+          <BannerCard url={item.url} label={item.name} />
+        )}
       />
+
       <View style={styles.order_now}>
         <View style={styles.order_card}>
           <LinearGradient
@@ -222,7 +240,7 @@ export const Home = () => {
             />
           </LinearGradient>
 
-          <View style={{ flex: 1, marginLeft: 12 }}>
+          <View style={styles.order_between}>
             <Text>
               Order between
               <Text style={{ fontWeight: 'bold' }}> 1 PM – 9 PM today</Text>
@@ -236,46 +254,62 @@ export const Home = () => {
       </View>
 
       {/* upload container */}
-      <View style={styles.upload_view}>
+      <LinearGradient
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 0 }}
+        colors={[theme.colors.gradient1, theme.colors.gradient2]}
+        style={styles.gradient_border}>
         <LinearGradient
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 0 }}
           colors={[theme.colors.gradient11, theme.colors.gradient22]}
           style={styles.upload_container}>
-          {/* Left Icon Box */}
-          <View style={styles.uploadbox}>
-            <CommonImage
-              sourceType="localSvg"
-              svgSource="upload_file"
-              width={33}
-              height={33}
+          <View style={styles.upload_view}>
+            <View style={styles.uploadbox}>
+              <CommonImage
+                sourceType="localSvg"
+                svgSource="upload_file"
+                width={33}
+                height={33}
+              />
+            </View>
+            {/* Middle Text */}
+            <View style={styles.uploadText}>
+              <CommonText
+                content={'Upload Your\nOrder List Now'}
+                size={15}
+                moreStyle={styles.uploadlist}
+              />
+            </View>
+
+            {/* Right Button */}
+            <ButtonGradient
+              title="Upload"
+              source={'upload_arrow'}
+              onPress={() => useNavs.navigate('UploadList')}
             />
           </View>
-
-          {/* Middle Text */}
-          <View style={styles.uploadText}>
-            <CommonText
-              content={'Upload Your\nOrder List Now'}
-              size={15}
-              moreStyle={{ fontWeight: '600' }}
-            />
-          </View>
-
-          {/* Right Button */}
-          <ButtonGradient title="Upload" source={'upload_arrow'} />
         </LinearGradient>
-      </View>
+      </LinearGradient>
 
       {/* SHOP BY CATEGORY */}
-      <View style={{ marginTop: 2 }}>
-        <CommonText content="Shop by Category" moreStyle={styles.most_loved} />
+      <View>
+        <CommonText
+          content="Shop by Category"
+          moreStyle={styles.most_loved}
+          size={16}
+        />
         <FlatList
           data={categories}
           numColumns={4}
           keyExtractor={(item, index) => index.toString()}
           contentContainerStyle={styles.flatlistStyle}
           renderItem={({ item }) => (
-            <BevarageCard url={item.url} name={item.name} />
+            <BevarageCard
+              url={item.url}
+              name={item.name}
+              onPress={() => useNavs.navigate('Categories')}
+            />
           )}
         />
       </View>
@@ -284,8 +318,14 @@ export const Home = () => {
         <CommonText
           content="Recommended Product"
           moreStyle={styles.most_loved}
+          size={16}
         />
-        <ArrowRight height={20} width={20} />
+        <CommonImage
+          sourceType="localSvg"
+          svgSource="arrow_rec"
+          height={20}
+          width={20}
+        />
       </View>
       <FlatList
         data={product_card}
@@ -301,6 +341,10 @@ export const Home = () => {
             price={item.price}
             originalPrice={item.originalPrice}
             weight={item.weight}
+            onPress={() => {
+              setShowProductModal(true);
+              console.log('pressed');
+            }}
           />
         )}
       />

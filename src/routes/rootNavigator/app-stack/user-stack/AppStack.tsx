@@ -2,12 +2,18 @@ import * as React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
 import {
   Home,
-  MyProfile,
   Profile,
   Address,
   TermsAndCondition,
   PrivacyPolicy,
+  MyProfile,
+  SearchScreen,
+  UploadList,
+  Categories,
   MyCart,
+  ReferEarn,
+  MyWallet,
+  RewardHistory,
   Checkout,
   ContactUs,
 } from '@screens';
@@ -30,16 +36,22 @@ export const AppStacks: React.FC = () => {
         component={Home}
         options={{ headerShown: false }}
       />
-      {/* <AppStack.Screen
+      <AppStack.Screen
         name="MyProfile"
         component={MyProfile}
         options={{ headerShown: false }}
-      /> */}
+      />
       <AppStack.Screen name="Profile" component={Profile} />
       <AppStack.Screen name="TermsAndCondition" component={TermsAndCondition} />
       <AppStack.Screen name="PrivacyPolicy" component={PrivacyPolicy} />
       <AppStack.Screen name="Address" component={Address} />
+      <AppStack.Screen name="SearchScreen" component={SearchScreen} />
+      <AppStack.Screen name="UploadList" component={UploadList} />
+      <AppStack.Screen name="Categories" component={Categories} />
       <AppStack.Screen name="MyCart" component={MyCart} />
+      <AppStack.Screen name="ReferEarn" component={ReferEarn} />
+      <AppStack.Screen name="MyWallet" component={MyWallet} />
+      <AppStack.Screen name="RewardHistory" component={RewardHistory} />
       <AppStack.Screen name="Checkout" component={Checkout} />
       <AppStack.Screen name="ContactUs" component={ContactUs} />
     </AppStack.Navigator>

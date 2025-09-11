@@ -3,7 +3,7 @@ import { Pressable, TouchableOpacity, View } from 'react-native';
 import { CommonBox, CommonText, CommonImage } from '@components';
 import { useProfileStyles } from '../profile/component/style_profile';
 import { useTheme } from '@themes';
-import { AccInformation } from './component/acc_information';
+import { AccInformation } from './component/Acc_information';
 import { Phone } from './component/Phone';
 import { Edit_square } from '@icons';
 import { CommonHeader } from 'src/common/components/common-header/Commonheader';
@@ -12,6 +12,7 @@ import { responsiveWidth } from '@utils';
 import { IconBackground } from 'src/common/components/icon-background/IconBack';
 import { DialogBox } from './component/dialog-box/DialogBox';
 import { useState } from 'react';
+import { useNavs } from '@hooks';
 
 export const Profile = () => {
   const styles_profile = useProfileStyles();
@@ -19,8 +20,8 @@ export const Profile = () => {
   const [visible, setVisible] = useState(false);
 
   const menuItems = [
-    { label: 'My Address', icon: 'address', navScreen: 'TermsAndCondition' },
-    { label: 'Contact Us', icon: 'contact', navScreen: 'ContactUs' },
+    { label: 'My Address', icon: 'address', navScreen: 'Address' },
+    { label: 'Contact Us', icon: 'contact', navScreen: 'PrivacyPolicy' },
     {
       label: 'Terms & Condition',
       icon: 'terms_condn',
@@ -106,8 +107,10 @@ export const Profile = () => {
           visible={visible}
           setVisible={setVisible}
           onConfirm={() => {
-            setVisible(false);
-            console.log('User logged out ✅');
+            useNavs.reset({
+              index: 0,
+              routes: [{ name: 'AuthStacks' }],
+            });
           }}
         />
       </View>

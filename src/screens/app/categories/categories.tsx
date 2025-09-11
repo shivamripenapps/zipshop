@@ -25,7 +25,7 @@ const product_card = Array.from({ length: 10 }, (_, i) => ({
 }));
 export const Categories = () => {
   const { theme } = useTheme();
-  const [showProductModal, setShowProductModal] = useState(true);
+  const [showProductModal, setShowProductModal] = useState(false);
   return (
     <>
       <CommonHeader title="Atta & Rice" showBackButton={true} />
@@ -33,23 +33,23 @@ export const Categories = () => {
         visible={showProductModal}
         onClose={() => setShowProductModal(false)}
       /> */}
-      {/* <PaymentSuccessModal
+      <PaymentSuccessModal
         visible={showProductModal}
         onClose={() => setShowProductModal(false)}
         amount={1640}
-      /> */}
+      />
 
       {/* <AddAddressModal
         visible={showProductModal}
         onClose={() => setShowProductModal(false)}
       /> */}
-      <AddAddressWithMapModal
+      {/* <AddAddressWithMapModal
         visible={showProductModal}
         onClose={() => setShowProductModal(false)}
         initialAddress="63, NoidaRoad"
         detailedAddress="D Blok, sector 63, Noida, Uttar Pradesh, India"
         onSave={data => console.log('Saved Address:', data)}
-      />
+      /> */}
 
       <View style={{ flexDirection: 'row', flex: 1, marginTop: 10 }}>
         <View>
@@ -81,6 +81,10 @@ export const Categories = () => {
               price={item.price}
               originalPrice={item.originalPrice}
               weight={item.weight}
+              onPress={() => {
+                setShowProductModal(true);
+                console.log('pressed');
+              }}
             />
           )}
         />

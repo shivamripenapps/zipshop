@@ -17,6 +17,12 @@ import { MyProfile } from './app/my-profile/MyProfile';
 import { TermsAndCondition } from './auth/terms&condition';
 import { PrivacyPolicy } from './auth/privacy-policy';
 import { Address } from './app/address/Address';
+import { SearchScreen } from './app/search-screen/SearchScreen';
+import { UploadList } from './app/upload-list/UploadList';
+import { ReferEarn } from './app/refer&earn/ReferEarn';
+import { MyWallet } from './app/wallet/Mywallet';
+import { RewardHistory } from './app/reward-history/RewardHistory';
+
 import { Checkout } from './app/checkout';
 import { ContactUs } from './app/contact-us';
 export {
@@ -39,6 +45,11 @@ export {
   TermsAndCondition,
   PrivacyPolicy,
   Address,
+  SearchScreen,
+  UploadList,
+  ReferEarn,
+  MyWallet,
+  RewardHistory,
   Checkout,
   ContactUs,
 };
