@@ -42,5 +42,16 @@ export const useCartSuggestStyles = () => {
     },
 
     priceText: { marginRight: 10, fontWeight: 'bold' },
+
+    pcAddButton: {
+      borderWidth: 1,
+      borderColor: theme.colors.transparent0,
+      borderRadius: 8,
+      alignItems: 'center',
+      width: responsiveWidth(17.5),
+      height: responsiveHeight(3.62),
+      justifyContent: 'center',
+      backgroundColor: theme.colors.primary,
+    },
   });
 };

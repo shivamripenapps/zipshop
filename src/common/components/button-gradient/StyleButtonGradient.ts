@@ -23,11 +23,10 @@ export const StyleButtonGradient = () => {
       borderColor: theme.colors.transparent0,
       borderRadius: 20,
       alignItems: 'center',
+      justifyContent: 'center',
       height: responsiveHeight(4.5),
       width: responsiveWidth(26),
-      // width: 105,
-      // height: 40,
-      justifyContent: 'space-evenly',
+      gap: 4,
       backgroundColor: theme.colors.primary,
     },
   });
