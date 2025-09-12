@@ -69,5 +69,6 @@ export const lightTheme = {
     walleticon: '#F4F1F8',
     dropdownborder: '#ccc',
     radioText: '#242731',
+    upload_image: '#6D5B59',
   },
 };

@@ -95,4 +95,5 @@ export type IconTypes =
   | 'arrow_rec'
   | 'checkout_wallet'
   | 'success_tick'
-  | 'down_arrow';
+  | 'down_arrow'
+  | 'return_upload';

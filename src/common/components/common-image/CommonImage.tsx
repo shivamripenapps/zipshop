@@ -106,6 +106,7 @@ import Arrow_recSvg from '../../../assets/icons/list/arrow_rec.svg';
 import CheckoutWalletSvg from '../../../assets/icons/list/checkout_wallet.svg';
 import DownArrowSvg from '../../../assets/icons/list/down_arrow.svg';
 import SuccessTickSvg from '../../../assets/icons/list/success_tick.svg';
+import Return_uploadSvg from '../../../assets/icons/list/return_upload.svg';
 
 type SvgProps = SvgNativeProps & {
   width?: string | number;
@@ -261,6 +262,9 @@ const CheckoutWallet: React.FC<SvgProps> = props => (
 );
 const DownArrow: React.FC<SvgProps> = props => <DownArrowSvg {...props} />;
 const SuccessTick: React.FC<SvgProps> = props => <SuccessTickSvg {...props} />;
+const Return_upload: React.FC<SvgProps> = props => (
+  <Return_uploadSvg {...props} />
+);
 
 const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   arrow_left: ArrowLeft,
@@ -360,6 +364,7 @@ const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   checkout_wallet: CheckoutWallet,
   down_arrow: DownArrow,
   success_tick: SuccessTick,
+  return_upload: Return_upload,
 };
 
 type Props = {

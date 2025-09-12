@@ -25,7 +25,7 @@ const AppStack = createStackNavigator();
 export const AppStacks: React.FC = () => {
   return (
     <AppStack.Navigator
-      initialRouteName="MyOrderlist"
+      initialRouteName="ReturnProductSelected"
       screenOptions={{ headerShown: false }}>
       <AppStack.Screen
         name="BottomTab"

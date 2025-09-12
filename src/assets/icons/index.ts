@@ -96,6 +96,7 @@ import Arrow_rec from './list/arrow_rec.svg';
 import CheckoutWallet from './list/checkout_wallet.svg';
 import DownArrow from './list/down_arrow.svg';
 import SuccessTick from './list/success_tick.svg';
+import Return_upload from './list/return_upload.svg';
 
 export {
   IconTypes,
@@ -194,4 +195,5 @@ export {
   CheckoutWallet,
   DownArrow,
   SuccessTick,
+  Return_upload,
 };
