@@ -15,6 +15,7 @@ import {
   RewardHistory,
   Checkout,
   ContactUs,
+  MyBookings,
 } from '@screens';
 import { BottomTabNavigator } from '../bottom-stack/BottomNavigator';
 
@@ -23,7 +24,7 @@ const AppStack = createStackNavigator();
 export const AppStacks: React.FC = () => {
   return (
     <AppStack.Navigator
-      initialRouteName="BottomTab"
+      initialRouteName="MyBookings"
       screenOptions={{ headerShown: false }}>
       <AppStack.Screen name="BottomTab" component={BottomTabNavigator} />
       <AppStack.Screen name="MyProfile" component={MyProfile} />
@@ -38,6 +39,7 @@ export const AppStacks: React.FC = () => {
       <AppStack.Screen name="RewardHistory" component={RewardHistory} />
       <AppStack.Screen name="Checkout" component={Checkout} />
       <AppStack.Screen name="ContactUs" component={ContactUs} />
+      <AppStack.Screen name="MyBookings" component={MyBookings} />
     </AppStack.Navigator>
   );
 };

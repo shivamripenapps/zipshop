@@ -96,4 +96,5 @@ export type IconTypes =
   | 'checkout_wallet'
   | 'success_tick'
   | 'down_arrow'
+  | 'rupee'
   | 'current_location';

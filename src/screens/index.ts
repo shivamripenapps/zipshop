@@ -22,9 +22,10 @@ import { UploadList } from './app/upload-list/UploadList';
 import { ReferEarn } from './app/refer&earn/ReferEarn';
 import { MyWallet } from './app/wallet/Mywallet';
 import { RewardHistory } from './app/reward-history/RewardHistory';
-
 import { Checkout } from './app/checkout';
 import { ContactUs } from './app/contact-us';
+import { MyBookings } from './app/my-booking-section/my-booking';
+
 export {
   Splash,
   Login,
@@ -52,4 +53,5 @@ export {
   RewardHistory,
   Checkout,
   ContactUs,
+  MyBookings,
 };

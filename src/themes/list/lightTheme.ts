@@ -70,5 +70,6 @@ export const lightTheme = {
     dropdownborder: '#ccc',
     radioText: '#242731',
     lightGrayishRed: '#FEF1F0',
+    platinum: '#E6E8E9',
   },
 };
