@@ -49,14 +49,16 @@ export const Profile = () => {
         <Phone item={Profile_item} />
 
         <View style={styles_profile.order_list}>
-          <TouchableOpacity style={styles_profile.list_style}>
+          <Pressable
+            style={styles_profile.list_style}
+            onPress={() => useNavs.navigate('MyOrderlist')}>
             <IconBackground source={'mylist'} />
             <CommonText
               content="My Order List"
               size={16}
               moreStyle={{ marginTop: 10 }}
             />
-          </TouchableOpacity>
+          </Pressable>
           <TouchableOpacity style={styles_profile.list_style}>
             <IconBackground source={'myorder'} />
             <CommonText

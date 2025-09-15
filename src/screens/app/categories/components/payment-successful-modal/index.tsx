@@ -1,7 +1,7 @@
 import React from 'react';
 import { Modal, View, Text, Pressable } from 'react-native';
 import { BlurView } from '@react-native-community/blur';
-import { SuccessTick } from '@icons';
+
 import { usePaymentSuccessModalStyles } from './style';
 import { CommonButton, CommonImage, CommonText } from '@components';
 import { Pixelate, SCREEN_WIDTH } from '@utils';

@@ -27,15 +27,12 @@ export const Categories = () => {
   return (
     <>
       <CommonHeader title="Atta & Rice" showBackButton={true} />
-      {/* <ProductBottomModal
+      
+      <ProductBottomModal
         visible={showProductModal}
         onClose={() => setShowProductModal(false)}
-      /> */}
-      <PaymentSuccessModal
-        visible={showProductModal}
-        onClose={() => setShowProductModal(false)}
-        amount={1640}
       />
+
       <View style={{ flexDirection: 'row', flex: 1, marginTop: 10 }}>
         <View>
           {/* LEFT: Category List */}

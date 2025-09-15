@@ -13,7 +13,6 @@ import { Favourite } from './app/favourites/favourites';
 import { MyCart } from './app/mycart';
 import { Profile } from './app/profile/profile';
 import { MyProfile } from './app/my-profile/MyProfile';
-// import { ProductDetails } from './app/product-details';
 import { TermsAndCondition } from './auth/terms&condition';
 import { PrivacyPolicy } from './auth/privacy-policy';
 import { Address } from './app/address/Address';
@@ -22,6 +21,8 @@ import { UploadList } from './app/upload-list/UploadList';
 import { ReferEarn } from './app/refer&earn/ReferEarn';
 import { MyWallet } from './app/wallet/Mywallet';
 import { RewardHistory } from './app/reward-history/RewardHistory';
+import { ReturnProductSelected } from './app/return-product/ReturnProductSelected';
+import { MyOrderlist } from './app/my-order-list/MyOrderlist';
 
 import { Checkout } from './app/checkout';
 export {
@@ -50,4 +51,6 @@ export {
   MyWallet,
   RewardHistory,
   Checkout,
+  ReturnProductSelected,
+  MyOrderlist,
 };
