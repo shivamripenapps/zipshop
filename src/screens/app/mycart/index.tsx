@@ -1,4 +1,10 @@
-import { ButtonBottom, CommonBox, CommonHeader, CommonText } from '@components';
+import {
+  ButtonBottom,
+  CommonBox,
+  CommonHeader,
+  CommonText,
+  OrderSummary,
+} from '@components';
 import React, { useState } from 'react';
 import { View } from 'react-native';
 import CartProductItem from './components';
@@ -30,40 +36,13 @@ export const MyCart = () => {
               onDecrease={() => setQty(q => Math.max(1, q - 1))}
             />
           ))}
-        <View style={styles.card}>
-          <CommonText content="Order Summary" moreStyle={styles.header} />
-          <View style={styles.separator} />
-
-          <View style={styles.row}>
-            <CommonText content="MRP" moreStyle={styles.label} />
-            <CommonText content="₹1800.00" moreStyle={styles.value} />
-          </View>
-
-          <View style={styles.row}>
-            <CommonText content="Your Savings" moreStyle={styles.label} />
-            <CommonText content="- ₹200" moreStyle={styles.saving} />
-          </View>
-
-          <View style={styles.row}>
-            <CommonText content="Gross Amount" moreStyle={styles.label} />
-            <CommonText content="₹1324" moreStyle={styles.value} />
-          </View>
-
-          <View style={styles.row}>
-            <CommonText content="Delivery Fee" moreStyle={styles.label} />
-            <CommonText content="- ₹40" moreStyle={styles.saving} />
-          </View>
-
-          <View style={styles.separator} />
-
-          <View style={styles.row}>
-            <CommonText
-              content="Net Payable Amount"
-              moreStyle={styles.netLabel}
-            />
-            <CommonText content="₹1284" moreStyle={styles.netValue} />
-          </View>
-        </View>
+        <OrderSummary
+          mrp={1800.0}
+          savings="200"
+          grossAmount={1324}
+          deliveryFee="- ₹40"
+          netPayable={1284}
+        />
       </CommonBox>
       <ButtonBottom
         title="Process to Check Out"

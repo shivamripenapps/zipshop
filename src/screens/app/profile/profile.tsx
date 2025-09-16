@@ -57,7 +57,11 @@ export const Profile = () => {
               moreStyle={{ marginTop: 10 }}
             />
           </TouchableOpacity>
-          <TouchableOpacity style={styles_profile.list_style}>
+          <TouchableOpacity
+            style={styles_profile.list_style}
+            onPress={() => {
+              useNavs.navigate('MyBookings');
+            }}>
             <IconBackground source={'myorder'} />
             <CommonText
               content="My Order"

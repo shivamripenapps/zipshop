@@ -97,4 +97,5 @@ export type IconTypes =
   | 'success_tick'
   | 'down_arrow'
   | 'rupee'
+  | 'order_ongoing'
   | 'current_location';

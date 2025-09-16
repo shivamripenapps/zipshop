@@ -98,6 +98,7 @@ import DownArrow from './list/down_arrow.svg';
 import SuccessTick from './list/success_tick.svg';
 import CurrentLocation from './list/current_location.svg';
 import Rupee from './list/rupee.svg';
+import OrderOngoing from './list/order_ongoing.svg';
 
 export {
   IconTypes,
@@ -198,4 +199,5 @@ export {
   SuccessTick,
   CurrentLocation,
   Rupee,
+  OrderOngoing,
 };

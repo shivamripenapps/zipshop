@@ -108,6 +108,7 @@ import DownArrowSvg from '../../../assets/icons/list/down_arrow.svg';
 import SuccessTickSvg from '../../../assets/icons/list/success_tick.svg';
 import CurrentLocationSvg from '../../../assets/icons/list/current_location.svg';
 import RupeeSvg from '../../../assets/icons/list/rupee.svg';
+import OrderOngoingSvg from '../../../assets/icons/list/order_ongoing.svg';
 
 type SvgProps = SvgNativeProps & {
   width?: string | number;
@@ -267,6 +268,9 @@ const CurrentLocation: React.FC<SvgProps> = props => (
   <CurrentLocationSvg {...props} />
 );
 const Rupee: React.FC<SvgProps> = props => <RupeeSvg {...props} />;
+const OrderOngoing: React.FC<SvgProps> = props => (
+  <OrderOngoingSvg {...props} />
+);
 
 const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   arrow_left: ArrowLeft,
@@ -368,6 +372,7 @@ const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   success_tick: SuccessTick,
   current_location: CurrentLocation,
   rupee: Rupee,
+  order_ongoing: OrderOngoing,
 };
 
 type Props = {

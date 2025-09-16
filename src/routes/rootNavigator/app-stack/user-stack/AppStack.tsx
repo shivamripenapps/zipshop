@@ -16,6 +16,7 @@ import {
   Checkout,
   ContactUs,
   MyBookings,
+  OngoingDetails,
 } from '@screens';
 import { BottomTabNavigator } from '../bottom-stack/BottomNavigator';
 
@@ -24,10 +25,11 @@ const AppStack = createStackNavigator();
 export const AppStacks: React.FC = () => {
   return (
     <AppStack.Navigator
-      initialRouteName="MyBookings"
+      initialRouteName="OngoingDetails"
       screenOptions={{ headerShown: false }}>
       <AppStack.Screen name="BottomTab" component={BottomTabNavigator} />
       <AppStack.Screen name="MyProfile" component={MyProfile} />
+      <AppStack.Screen name="Profile" component={Profile} />
       <AppStack.Screen name="TermsAndCondition" component={TermsAndCondition} />
       <AppStack.Screen name="PrivacyPolicy" component={PrivacyPolicy} />
       <AppStack.Screen name="Address" component={Address} />
@@ -40,6 +42,7 @@ export const AppStacks: React.FC = () => {
       <AppStack.Screen name="Checkout" component={Checkout} />
       <AppStack.Screen name="ContactUs" component={ContactUs} />
       <AppStack.Screen name="MyBookings" component={MyBookings} />
+      <AppStack.Screen name="OngoingDetails" component={OngoingDetails} />
     </AppStack.Navigator>
   );
 };

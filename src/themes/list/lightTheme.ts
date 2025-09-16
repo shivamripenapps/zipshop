@@ -71,5 +71,8 @@ export const lightTheme = {
     radioText: '#242731',
     lightGrayishRed: '#FEF1F0',
     platinum: '#E6E8E9',
+    vividOrange: '#FAA307',
+    sickGreenLessOpacity: '#28A8B01C',
+    sickGreen: '#28A8B0',
   },
 };

@@ -40,18 +40,6 @@ export const useCheckoutStyles = () => {
       alignItems: 'center',
       marginVertical: responsiveHeight(0.7),
     },
-    
-    
-    saving: {
-      fontSize: Pixelate.fontPixel(13),
-      color: theme.colors.discountedPrice,
-    },
-    netLabel: {
-      fontWeight: '600',
-    },
-    netValue: {
-      fontWeight: '700',
-    },
     optionRow: {
       flexDirection: 'row',
       alignItems: 'center',
