@@ -23,6 +23,7 @@ const Banner_product = [
   { url: 'https://picsum.photos/id/1/200/300', name: 'ABC' },
   { url: 'https://picsum.photos/id/1/200/300', name: 'ABC' },
 ];
+
 const product_card = [
   {
     url: 'https://picsum.photos/id/1/200/300',
@@ -146,6 +147,7 @@ export const Home = () => {
 
   return (
     <ScrollView style={styles.scroll}>
+      {/* <LocationPermissionModal visible={true} /> */}
       <ProductBottomModal
         visible={states.showProductModal}
         onClose={() => setStates({ ...states, showProductModal: false })}

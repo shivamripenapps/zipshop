@@ -74,5 +74,6 @@ export const lightTheme = {
     vividOrange: '#FAA307',
     sickGreenLessOpacity: '#28A8B01C',
     sickGreen: '#28A8B0',
+    upload_image: '#6D5B59',
   },
 };

@@ -98,4 +98,5 @@ export type IconTypes =
   | 'down_arrow'
   | 'rupee'
   | 'order_ongoing'
-  | 'current_location';
+  | 'current_location'
+  | 'return_upload';

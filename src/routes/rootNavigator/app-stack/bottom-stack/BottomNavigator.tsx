@@ -28,14 +28,14 @@ const BottomTab = createBottomTabNavigator();
 
 const Stack = createStackNavigator();
 
-function ProfileStack() {
-  return (
-    <Stack.Navigator screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="ProfileHome" component={Profile} />
-      {/* <Stack.Screen name="UploadList" component={UploadList} /> */}
-    </Stack.Navigator>
-  );
-}
+// function ProfileStack() {
+//   return (
+//     // <Stack.Navigator screenOptions={{ headerShown: false }}>
+//       {/* <Stack.Screen name="ProfileHome" component={Profile} /> */}
+//       {/* <Stack.Screen name="UploadList" component={UploadList} /> */}
+//     </Stack.Navigator>
+//   );
+// }
 
 export const BottomTabNavigator = () => {
   const { theme } = useTheme();
@@ -123,7 +123,7 @@ export const BottomTabNavigator = () => {
       <BottomTab.Screen name="Home" component={Home} />
       <BottomTab.Screen name="Products" component={Categories} />
       <BottomTab.Screen name="Refer & Earn" component={ReferEarn} />
-      <BottomTab.Screen name="Profile" component={ProfileStack} />
+      <BottomTab.Screen name="Profile" component={Profile} />
     </BottomTab.Navigator>
   );
 };

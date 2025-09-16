@@ -41,7 +41,13 @@ export const MyProfile = () => {
           />
           <Pressable>
             <View style={mystyles_profile.Edit_square}>
-              <Edit_square color="red" height={17} width={17} />
+              <CommonImage
+                sourceType="localSvg"
+                svgSource="edit_square"
+                color="red"
+                height={15}
+                width={15}
+              />
             </View>
           </Pressable>
         </View>
