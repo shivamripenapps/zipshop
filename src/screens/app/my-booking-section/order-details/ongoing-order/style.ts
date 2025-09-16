@@ -1,6 +1,6 @@
 import { useTheme } from '@themes';
 import { responsiveWidth, SCREEN_WIDTH, responsiveHeight } from '@utils';
-import { StyleSheet } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 
 export const useOngoingDetailsStyles = () => {
   const { theme } = useTheme();
@@ -14,7 +14,6 @@ export const useOngoingDetailsStyles = () => {
       alignItems: 'center',
       gap: 5,
     },
-    //hbjnklm;,'\hjknlm;
 
     container1: {
       width: SCREEN_WIDTH / 1.12,
@@ -31,7 +30,7 @@ export const useOngoingDetailsStyles = () => {
     },
 
     value: {
-      fontWeight: '700',
+      fontWeight: Platform.OS === 'ios' ? '500' : '700',
     },
 
     paidBadge: {
@@ -42,6 +41,24 @@ export const useOngoingDetailsStyles = () => {
     },
     paidText: {
       fontWeight: '500',
+    },
+    // njkmljkj jn
+    container2: {
+      width: SCREEN_WIDTH / 1.12,
+      marginVertical: responsiveHeight(2),
+      height: 400,
+      borderRadius: 10,
+      borderWidth: 1,
+      borderColor: theme.colors.profile,
+      padding: 15,
+    },
+    title: {
+      fontWeight: Platform.OS === 'ios' ? '500' : '700',
+    },
+    separator: {
+      height: 1,
+      backgroundColor: theme.colors.profile,
+      marginVertical: 15,
     },
   });
 };

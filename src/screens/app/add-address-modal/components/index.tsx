@@ -172,7 +172,7 @@ export const AddAddressWithMapModal: React.FC<AddAddressModalProps> = ({
                   width={responsiveWidth(90)}
                   height={responsiveHeight(6)}
                   textSize={Pixelate.fontPixel(16)}
-                  textColor="#fff"
+                  textColor={theme.colors.primary}
                 />
               </Animated.View>
             </GestureDetector>

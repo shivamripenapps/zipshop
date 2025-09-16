@@ -1,0 +1,33 @@
+import { responsiveHeight, responsiveWidth, SCREEN_WIDTH } from '@utils';
+import { Platform, StyleSheet } from 'react-native';
+import { useTheme } from '@themes';
+
+export const useOrderProductStyles = () => {
+  const { theme } = useTheme();
+
+  return StyleSheet.create({
+    main: {
+      flexDirection: 'row',
+      width: SCREEN_WIDTH / 1.4,
+      marginVertical: 5,
+      alignItems: 'center',
+    },
+    productImageContainer: {
+      width: 70,
+      height: 70,
+      borderRadius: 15,
+      marginRight: 15,
+      backgroundColor: theme.colors.productcard,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    textContainer: {
+      flexDirection: 'column',
+      width: SCREEN_WIDTH / 2,
+      paddingVertical: 3,
+    },
+    weight: {
+      marginTop: 5,
+    },
+  });
+};
