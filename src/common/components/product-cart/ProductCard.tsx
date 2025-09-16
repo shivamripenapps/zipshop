@@ -9,7 +9,7 @@ import Svg, {
   Stop,
   Text as SvgText,
 } from 'react-native-svg';
-import { responsiveHeight, responsiveWidth } from '@utils';
+import { responsiveFontSize, responsiveHeight, responsiveWidth } from '@utils';
 type Props = {
   url: string;
   label?: string;
@@ -53,7 +53,7 @@ export const ProductCard: React.FC<Props> = ({
         <CommonText
           content={formatLabel(label)}
           color={theme.colors.black}
-          size={13}
+          size={responsiveFontSize(1)}
           moreStyle={styles.pcName}
           numberOfLines={2}
           ellipsizeMode="tail"
@@ -61,7 +61,7 @@ export const ProductCard: React.FC<Props> = ({
 
         <CommonText
           content={weight}
-          size={12}
+          size={responsiveFontSize(1.5)}
           color={theme.colors.subtext}
           moreStyle={styles.pcWeight}
         />
@@ -70,14 +70,14 @@ export const ProductCard: React.FC<Props> = ({
         <View style={styles.pcPriceSection}>
           <CommonText
             content={`₹${price}`}
-            size={16}
+            size={responsiveFontSize(1.8)}
             color={theme.colors.black}
             moreStyle={styles.pcPrice}
             numberOfLines={1}
           />
           <CommonText
             content={`₹${originalPrice}`}
-            size={14}
+            size={responsiveFontSize(1.4)}
             color={theme.colors.subtext}
             moreStyle={styles.pcStrikePrice}
             numberOfLines={1}
@@ -96,7 +96,7 @@ export const ProductCard: React.FC<Props> = ({
             justifyContent: 'center',
             alignItems: 'center',
             borderRadius: 20,
-            marginTop: 6,
+            marginTop: responsiveHeight(0.4),
           }}>
           <Pressable onPress={onPress} style={styles.pcAddButton}>
             <Svg height={responsiveHeight(2)} width="100%">

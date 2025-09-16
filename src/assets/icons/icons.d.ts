@@ -96,4 +96,6 @@ export type IconTypes =
   | 'checkout_wallet'
   | 'success_tick'
   | 'down_arrow'
-  | 'return_upload';
+  | 'return_upload'
+  | 'cross'
+  | 'bell_gradient';

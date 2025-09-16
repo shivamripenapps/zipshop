@@ -80,7 +80,13 @@ export const WalletStyle = () => {
       flexDirection: 'column',
       marginLeft: 10,
     },
+    available_text: {
+      marginTop: responsiveHeight(1.3),
+    },
 
+    available_price: {
+      marginTop: responsiveHeight(0.3),
+    },
     icon_label: {
       flexDirection: 'row',
       alignItems: 'center',

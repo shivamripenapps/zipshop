@@ -97,6 +97,8 @@ import CheckoutWallet from './list/checkout_wallet.svg';
 import DownArrow from './list/down_arrow.svg';
 import SuccessTick from './list/success_tick.svg';
 import Return_upload from './list/return_upload.svg';
+import Cross from './list/cross.svg';
+import Bell_gradient from './list/bell_gradient.svg';
 
 export {
   IconTypes,
@@ -196,4 +198,6 @@ export {
   DownArrow,
   SuccessTick,
   Return_upload,
+  Cross,
+  Bell_gradient,
 };
