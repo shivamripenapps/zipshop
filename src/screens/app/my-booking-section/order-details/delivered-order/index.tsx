@@ -19,6 +19,7 @@ import Svg, {
   Text as SvgText,
   Line,
 } from 'react-native-svg';
+import { useNavs } from '@hooks';
 
 export const DeliveredDetails = () => {
   const styles = useDeliveredDetailsStyles();
@@ -119,7 +120,10 @@ export const DeliveredDetails = () => {
               color={theme.colors.text2}
               moreStyle={styles.title}
             />
-            <Pressable onPress={() => {}}>
+            <Pressable
+              onPress={() => {
+                useNavs.navigate('ProductReturn');
+              }}>
               <Svg height={20} width={120}>
                 <Defs>
                   <SvgLinearGradient id="grad" x1="0" y1="0" x2="100%" y2="0">

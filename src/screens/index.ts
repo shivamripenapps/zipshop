@@ -32,6 +32,7 @@ import { MyBookings } from './app/my-booking-section/my-booking';
 import { OngoingDetails } from './app/my-booking-section/order-details/ongoing-order';
 import { DeliveredDetails } from './app/my-booking-section/order-details/delivered-order';
 import { CancelledDetails } from './app/my-booking-section/order-details/cancelled-order';
+import { ReturnDetails } from './app/my-booking-section/order-details/return-order';
 
 export {
   Splash,
@@ -68,4 +69,5 @@ export {
   CancelledDetails,
   ProductReturn,
   Notification,
+  ReturnDetails,
 };
