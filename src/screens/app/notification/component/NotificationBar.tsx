@@ -8,7 +8,6 @@ import { useTheme } from '@themes';
 type Props = {
   time: string;
   message: string;
-  date: string;
 };
 
 export const NotificationBar: React.FC<Props> = ({ time, message }) => {
@@ -17,6 +16,7 @@ export const NotificationBar: React.FC<Props> = ({ time, message }) => {
 
   return (
     <View style={styles.container}>
+      {/* Time */}
       <View style={styles.time}>
         <CommonText
           content={time}
@@ -24,10 +24,16 @@ export const NotificationBar: React.FC<Props> = ({ time, message }) => {
           color={theme.colors.productDescription}
         />
       </View>
-      {/* Left: Icon + Text */}
+
+      {/* Icon + Message */}
       <View style={styles.icon_text}>
         <IconBackground source={'bell_gradient'} />
-        <CommonText content={message} size={14} moreStyle={styles.icon_text} />
+        <CommonText
+          content={message}
+          size={14}
+          numberOfLines={2}
+          moreStyle={styles.message}
+        />
       </View>
     </View>
   );

@@ -9,7 +9,7 @@ export const useNotificationStyles = () => {
     container: {
       width: SCREEN_WIDTH / 1.12,
       marginHorizontal: responsiveWidth(5),
-      marginVertical: responsiveHeight(1),
+      marginVertical: responsiveHeight(0.7),
       borderWidth: 1,
       borderColor: theme.colors.grey2,
       height: responsiveHeight(10),
@@ -17,6 +17,7 @@ export const useNotificationStyles = () => {
       paddingHorizontal: 10,
       paddingVertical: responsiveHeight(1),
     },
+
     time: {
       width: '100%',
       flexDirection: 'row',
@@ -25,6 +26,22 @@ export const useNotificationStyles = () => {
     icon_text: {
       flexDirection: 'row',
       gap: 10,
+      alignItems: 'center',
+    },
+    date_style: {
+      marginBottom: 10,
+      fontWeight: 'bold',
+      width: SCREEN_WIDTH / 1.12,
+      marginHorizontal: 20,
+    },
+    notify_container: {
+      marginVertical: responsiveHeight(1.5),
+    },
+    message: {
+      width: '70%',
+    },
+    commonbox: {
+      flex: 1,
     },
   });
 };
