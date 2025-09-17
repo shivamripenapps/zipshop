@@ -4,6 +4,7 @@ import {
   CommonHeader,
   CommonImage,
   CommonText,
+  OrderSummary,
 } from '@components';
 import CheckoutProductItem from './components';
 import { useCheckoutStyles } from './style';
@@ -144,6 +145,7 @@ export const Checkout = () => {
               content="+ Add New Address"
               size={Pixelate.fontPixel(14)}
               color={theme.colors.upload_button}
+              onPress={() => useNavs.navigate('Address')}
             />
           </View>
           {addresses.map(addr => (
@@ -209,76 +211,14 @@ export const Checkout = () => {
             {useWallet && <View style={styles.checkboxInner} />}
           </Pressable>
         </View>
-        <View style={styles.card}>
-          <CommonText content="Order Summary" moreStyle={styles.header} />
-          <View style={styles.separator} />
 
-          <View style={styles.row}>
-            <CommonText
-              content="MRP"
-              size={Pixelate.fontPixel(13)}
-              color={theme.colors.productDescription}
-            />
-
-            <CommonText
-              content="₹1800.00"
-              size={Pixelate.fontPixel(13)}
-              color={theme.colors.textMain}
-            />
-          </View>
-
-          <View style={styles.row}>
-            <CommonText
-              content="Your Savings"
-              size={Pixelate.fontPixel(13)}
-              color={theme.colors.productDescription}
-            />
-            <CommonText content="- ₹200" moreStyle={styles.saving} />
-          </View>
-
-          <View style={styles.row}>
-            <CommonText
-              content="Gross Amount"
-              size={Pixelate.fontPixel(13)}
-              color={theme.colors.productDescription}
-            />
-            <CommonText
-              content="₹1600"
-              size={Pixelate.fontPixel(13)}
-              color={theme.colors.textMain}
-            />
-          </View>
-
-          <View style={styles.row}>
-            <CommonText
-              content="Delivery Fee"
-              size={Pixelate.fontPixel(13)}
-              color={theme.colors.productDescription}
-            />
-            <CommonText
-              content="₹40"
-              size={Pixelate.fontPixel(13)}
-              color={theme.colors.textMain}
-            />
-          </View>
-
-          <View style={styles.separator} />
-
-          <View style={styles.row}>
-            <CommonText
-              content="Net Payable Amount"
-              size={Pixelate.fontPixel(14)}
-              color={theme.colors.textMain}
-              moreStyle={styles.netLabel}
-            />
-            <CommonText
-              content="₹1640"
-              size={Pixelate.fontPixel(14)}
-              color={theme.colors.textMain}
-              moreStyle={styles.netValue}
-            />
-          </View>
-        </View>
+        <OrderSummary
+          mrp={1800.0}
+          savings="200"
+          grossAmount={1600}
+          deliveryFee="₹40"
+          netPayable={1640}
+        />
       </CommonBox>
       <ButtonBottom
         title="Click To Pay"

@@ -24,6 +24,7 @@ type Props = {
   //   rightIcon?: IconTypes;
   // rightIconWidth?: number;
   // rightIconHeight?: number;
+  onPress?: () => void;
 };
 
 export const CommonText: React.FC<Props> = ({
@@ -38,6 +39,7 @@ export const CommonText: React.FC<Props> = ({
   otherProps,
   children = null,
   content2,
+  onPress,
   //   leftIcon,
   // leftIconWidth = 3.5,
   // leftIconHeight = 3.5,
@@ -68,7 +70,8 @@ export const CommonText: React.FC<Props> = ({
       ]}
       numberOfLines={numberOfLines}
       ellipsizeMode={ellipsizeMode}
-      {...otherProps}>
+      {...otherProps}
+      onPress={onPress}>
       {content}
       {content2}
       {children}

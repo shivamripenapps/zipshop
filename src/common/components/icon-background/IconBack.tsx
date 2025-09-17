@@ -8,9 +8,19 @@ import { IconTypes } from '@icons';
 
 type Props = {
   source: IconTypes;
+  backgroundWidth?: number;
+  backgroundHeight?: number;
+  iconWidth?: number;
+  iconHeight?: number;
 };
 
-export const IconBackground: React.FC<Props> = ({ source }) => {
+export const IconBackground: React.FC<Props> = ({
+  source,
+  backgroundWidth = 10,
+  backgroundHeight = 10,
+  iconWidth = 6,
+  iconHeight = 6,
+}) => {
   const { theme } = useTheme();
   return (
     <LinearGradient
@@ -18,9 +28,9 @@ export const IconBackground: React.FC<Props> = ({ source }) => {
       end={{ x: 1, y: 0 }}
       colors={[theme.colors.gradient11, theme.colors.gradient22]}
       style={{
-        width: responsiveWidth(10),
-        height: responsiveWidth(10),
-        borderRadius: responsiveWidth(5),
+        width: responsiveWidth(backgroundWidth),
+        height: responsiveWidth(backgroundHeight),
+        borderRadius: responsiveWidth(backgroundWidth / 2),
         backgroundColor: theme.colors.transparent0,
         alignItems: 'center',
         justifyContent: 'center',
@@ -28,8 +38,8 @@ export const IconBackground: React.FC<Props> = ({ source }) => {
       <CommonImage
         sourceType="localSvg"
         svgSource={source}
-        width={responsiveWidth(6)}
-        height={responsiveWidth(6)}
+        width={responsiveWidth(iconWidth)}
+        height={responsiveWidth(iconHeight)}
         // color={color ?? theme.colors.white}
       />
     </LinearGradient>

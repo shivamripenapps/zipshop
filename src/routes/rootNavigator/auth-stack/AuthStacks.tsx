@@ -2,13 +2,8 @@ import * as React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
 import {
   Login,
-  Forget,
-  Reset,
   CreateAccount,
-  SignUp,
-  CreatePassword,
   VerifyOtp,
-  AddAddress,
   TermsAndCondition,
   PrivacyPolicy,
 } from '@screens';
@@ -32,28 +27,6 @@ export const AuthStacks: React.FC = () => {
         component={TermsAndCondition}
       />
       <AuthStack.Screen name="PrivacyPolicy" component={PrivacyPolicy} />
-
-      {/* dfcgvhbjnklfdnkjksgbfjdkbkgjknklml;kdlgbksjhgbkfnlgm; */}
-
-      <AuthStack.Screen name="SignUp" component={SignUp} />
-
-      {/* 
-      <AuthStack.Screen
-        name="Forget"
-        component={Forget}
-        options={{ headerShown: false }}
-      />
-
-      <AuthStack.Screen
-        name="Reset"
-        component={Reset}
-        options={{ headerShown: false }}
-      /> 
-      */}
-
-      {/*
-      <AuthStack.Screen name="CreatePassword" component={CreatePassword} />
-      <AuthStack.Screen name="AddAddress" component={AddAddress} /> */}
     </AuthStack.Navigator>
   );
 };

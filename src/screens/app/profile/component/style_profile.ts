@@ -136,5 +136,15 @@ export const useProfileStyles = () => {
       width: '49%',
       alignItems: 'center',
     },
+    textMargin: { marginTop: 10 },
+    logout: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+    logoutIcon: {
+      width: responsiveWidth(10),
+      height: responsiveWidth(10),
+      borderRadius: responsiveWidth(5),
+      backgroundColor: theme.colors.transparent0,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
   });
 };
