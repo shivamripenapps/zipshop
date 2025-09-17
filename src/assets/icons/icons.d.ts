@@ -105,4 +105,5 @@ export type IconTypes =
   | 'cancel_order'
   | 'return_upload'
   | 'cross'
+  | 'return_order'
   | 'bell_gradient';

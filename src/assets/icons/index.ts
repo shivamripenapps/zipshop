@@ -106,7 +106,7 @@ import Delivered from './list/delivered.svg';
 import CancelOrder from './list/cancel_order.svg';
 import Cross from './list/cross.svg';
 import Bell_gradient from './list/bell_gradient.svg';
-
+import ReturnOrder from './list/return_order.svg';
 export {
   IconTypes,
   ArrowLeft,
@@ -214,4 +214,5 @@ export {
   CancelOrder,
   Cross,
   Bell_gradient,
+  ReturnOrder,
 };
