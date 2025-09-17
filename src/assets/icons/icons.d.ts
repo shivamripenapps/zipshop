@@ -98,5 +98,9 @@ export type IconTypes =
   | 'down_arrow'
   | 'rupee'
   | 'order_ongoing'
+  | 'download_invoice'
   | 'current_location'
+  | 'right_arrow_red'
+  | 'delivered'
+  | 'cancel_order'
   | 'return_upload';

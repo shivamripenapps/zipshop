@@ -23,11 +23,12 @@ import { MyWallet } from './app/wallet/Mywallet';
 import { RewardHistory } from './app/reward-history/RewardHistory';
 import { ReturnProductSelected } from './app/return-product/ReturnProductSelected';
 import { MyOrderlist } from './app/my-order-list/MyOrderlist';
-
 import { Checkout } from './app/checkout';
 import { ContactUs } from './app/contact-us';
 import { MyBookings } from './app/my-booking-section/my-booking';
 import { OngoingDetails } from './app/my-booking-section/order-details/ongoing-order';
+import { DeliveredDetails } from './app/my-booking-section/order-details/delivered-order';
+import { CancelledDetails } from './app/my-booking-section/order-details/cancelled-order';
 
 export {
   Splash,
@@ -60,4 +61,6 @@ export {
   OngoingDetails,
   ReturnProductSelected,
   MyOrderlist,
+  DeliveredDetails,
+  CancelledDetails,
 };

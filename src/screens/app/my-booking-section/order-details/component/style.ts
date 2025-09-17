@@ -29,5 +29,15 @@ export const useOrderProductStyles = () => {
     weight: {
       marginTop: 5,
     },
+    checkboxContainer: {
+      width: 22,
+      height: 22,
+      borderRadius: '50%',
+      backgroundColor: theme.colors.gradient1,
+      justifyContent: 'center',
+      alignItems: 'center',
+      position: 'absolute',
+      right: -40,
+    },
   });
 };

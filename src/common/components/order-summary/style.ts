@@ -19,7 +19,7 @@ export const useOrderSummaryStyles = () => {
       borderRadius: 12,
       padding: 16,
       width: SCREEN_WIDTH / 1.11,
-      marginTop: responsiveHeight(2),
+      marginVertical: responsiveHeight(2),
     },
     header: {
       fontWeight: '700',
@@ -36,22 +36,8 @@ export const useOrderSummaryStyles = () => {
       alignItems: 'center',
       marginVertical: responsiveHeight(0.7),
     },
-    label: {
-      color: theme.colors.productDescription,
-    },
-    value: {
-      color: theme.colors.textMain,
-    },
-    saving: {
-      color: theme.colors.discountedPrice,
-    },
-    netLabel: {
-      fontWeight: '600',
-      color: theme.colors.textMain,
-    },
     netValue: {
-      fontWeight: '700',
-      color: theme.colors.textMain,
+      fontWeight: '600',
     },
   });
 };

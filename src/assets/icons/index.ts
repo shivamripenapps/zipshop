@@ -100,6 +100,10 @@ import CurrentLocation from './list/current_location.svg';
 import Rupee from './list/rupee.svg';
 import OrderOngoing from './list/order_ongoing.svg';
 import Return_upload from './list/return_upload.svg';
+import DownloadInvoice from './list/download_invoice.svg';
+import RightArrowRed from './list/right_arrow_red.svg';
+import Delivered from './list/delivered.svg';
+import CancelOrder from './list/cancel_order.svg';
 
 export {
   IconTypes,
@@ -202,4 +206,8 @@ export {
   Rupee,
   OrderOngoing,
   Return_upload,
+  DownloadInvoice,
+  RightArrowRed,
+  Delivered,
+  CancelOrder
 };

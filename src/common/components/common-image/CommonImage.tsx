@@ -110,7 +110,10 @@ import CurrentLocationSvg from '../../../assets/icons/list/current_location.svg'
 import RupeeSvg from '../../../assets/icons/list/rupee.svg';
 import OrderOngoingSvg from '../../../assets/icons/list/order_ongoing.svg';
 import Return_uploadSvg from '../../../assets/icons/list/return_upload.svg';
-
+import DownloadInvoiceSvg from '../../../assets/icons/list/download_invoice.svg';
+import RightArrowRedSvg from '../../../assets/icons/list/right_arrow_red.svg';
+import DeliveredSvg from '../../../assets/icons/list/delivered.svg';
+import CancelOrderSvg from '../../../assets/icons/list/cancel_order.svg';
 type SvgProps = SvgNativeProps & {
   width?: string | number;
   height?: string | number;
@@ -275,6 +278,15 @@ const OrderOngoing: React.FC<SvgProps> = props => (
 const Return_upload: React.FC<SvgProps> = props => (
   <Return_uploadSvg {...props} />
 );
+const DownloadInvoice: React.FC<SvgProps> = props => (
+  <DownloadInvoiceSvg {...props} />
+);
+
+const RightArrowRed: React.FC<SvgProps> = props => (
+  <RightArrowRedSvg {...props} />
+);
+const Delivered: React.FC<SvgProps> = props => <DeliveredSvg {...props} />;
+const CancelOrder: React.FC<SvgProps> = props => <CancelOrderSvg {...props} />;
 
 const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   arrow_left: ArrowLeft,
@@ -378,6 +390,10 @@ const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   rupee: Rupee,
   order_ongoing: OrderOngoing,
   return_upload: Return_upload,
+  download_invoice: DownloadInvoice,
+  right_arrow_red: RightArrowRed,
+  delivered: Delivered,
+  cancel_order: CancelOrder,
 };
 
 type Props = {

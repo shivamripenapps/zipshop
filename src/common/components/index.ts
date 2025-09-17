@@ -24,6 +24,7 @@ import { ButtonBottom } from './bottom_button/BottomButton';
 import { ButtonGradient } from '../components/button-gradient/ButtonGradient';
 import { CartSuggest } from './cart-suggest';
 import { LocationPermissionModal } from './location-permission-modal';
+import { OrderSummary } from './order-summary';
 
 export {
   CommonBox,
@@ -52,4 +53,5 @@ export {
   ButtonGradient,
   CartSuggest,
   LocationPermissionModal,
+  OrderSummary,
 };

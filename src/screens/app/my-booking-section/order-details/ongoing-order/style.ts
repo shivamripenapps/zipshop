@@ -1,5 +1,5 @@
 import { useTheme } from '@themes';
-import { responsiveWidth, SCREEN_WIDTH, responsiveHeight } from '@utils';
+import { SCREEN_WIDTH, responsiveHeight } from '@utils';
 import { Platform, StyleSheet } from 'react-native';
 
 export const useOngoingDetailsStyles = () => {
@@ -8,7 +8,7 @@ export const useOngoingDetailsStyles = () => {
     header: {
       width: SCREEN_WIDTH,
       height: 50,
-      backgroundColor: '#172839',
+      backgroundColor: theme.colors.textMain,
       flexDirection: 'row',
       justifyContent: 'center',
       alignItems: 'center',
@@ -42,11 +42,10 @@ export const useOngoingDetailsStyles = () => {
     paidText: {
       fontWeight: '500',
     },
-    // njkmljkj jn
+
     container2: {
       width: SCREEN_WIDTH / 1.12,
-      marginVertical: responsiveHeight(2),
-      height: 400,
+      marginBottom: responsiveHeight(2),
       borderRadius: 10,
       borderWidth: 1,
       borderColor: theme.colors.profile,
@@ -59,6 +58,49 @@ export const useOngoingDetailsStyles = () => {
       height: 1,
       backgroundColor: theme.colors.profile,
       marginVertical: 15,
+    },
+    downloadInvoice: {
+      flexDirection: 'row',
+      justifyContent: 'center',
+      alignItems: 'center',
+      backgroundColor: theme.colors.downloadInvoice,
+      height: 50,
+      marginTop: 15,
+      borderBottomLeftRadius: 15,
+      borderBottomRightRadius: 15,
+      gap: 5,
+    },
+    downloadInvoiceText: {
+      textDecorationLine: 'underline',
+      textDecorationColor: theme.colors.upload_button,
+    },
+
+    linearContainer: {
+      width: SCREEN_WIDTH,
+      borderRadius: 30,
+      alignItems: 'center',
+      justifyContent: 'center',
+      marginBottom: responsiveHeight(2),
+    },
+    container3: {
+      width: SCREEN_WIDTH / 1.12,
+      marginBottom: responsiveHeight(2),
+      borderWidth: 1,
+      borderColor: theme.colors.profile,
+      borderRadius: 12,
+      padding: 16,
+    },
+    address: {
+      marginTop: 5,
+    },
+    contactInfo: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+    },
+    needHelp: {
+      flexDirection: 'row',
+      alignItems: 'center',
     },
   });
 };

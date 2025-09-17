@@ -9,9 +9,10 @@ type Props = {
   title: string;
   image: string;
   weight: number;
+  chekbox?: boolean;
 };
 
-export const OrderProduct = ({ title, image, weight }: Props) => {
+export const OrderProduct = ({ title, image, weight, chekbox }: Props) => {
   const styles = useOrderProductStyles();
   const { theme } = useTheme();
   return (
@@ -35,6 +36,17 @@ export const OrderProduct = ({ title, image, weight }: Props) => {
           moreStyle={styles.weight}
         />
       </View>
+      {chekbox && (
+        <View style={styles.checkboxContainer}>
+          <CommonImage
+            sourceType="localSvg"
+            svgSource="tick"
+            width={20}
+            height={20}
+            color={theme.colors.primary}
+          />
+        </View>
+      )}
     </View>
   );
 };

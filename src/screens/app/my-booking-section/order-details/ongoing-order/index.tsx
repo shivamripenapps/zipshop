@@ -1,9 +1,15 @@
-import { CommonBox, CommonHeader, CommonImage, CommonText } from '@components';
-import { SCREEN_WIDTH } from '@utils';
-import { Text, View } from 'react-native';
+import {
+  CommonBox,
+  CommonHeader,
+  CommonImage,
+  CommonText,
+  OrderSummary,
+} from '@components';
+import { View } from 'react-native';
 import { useOngoingDetailsStyles } from './style';
 import { useTheme } from '@themes';
 import { OrderProduct } from '../component';
+import LinearGradient from 'react-native-linear-gradient';
 
 export const OngoingDetails = () => {
   const styles = useOngoingDetailsStyles();
@@ -113,6 +119,112 @@ export const OngoingDetails = () => {
               weight={item.weight}
             />
           ))}
+
+          <View style={styles.downloadInvoice}>
+            <CommonText
+              content="Download invoice"
+              size={14}
+              color={theme.colors.upload_button}
+              moreStyle={styles.downloadInvoiceText}
+            />
+            <CommonImage
+              sourceType="localSvg"
+              svgSource="download_invoice"
+              width={15}
+              height={15}
+            />
+          </View>
+        </View>
+        <LinearGradient
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 0 }}
+          colors={[theme.colors.gradient11, theme.colors.gradient22]}
+          style={styles.linearContainer}>
+          <OrderSummary
+            mrp={1800.0}
+            savings={200}
+            grossAmount={1600}
+            deliveryFee="₹40"
+            netPayable={1640}
+          />
+        </LinearGradient>
+
+        <View style={styles.container3}>
+          <CommonText
+            content="Address Details"
+            size={16}
+            color={theme.colors.text2}
+            moreStyle={styles.title}
+          />
+          <View style={styles.separator} />
+          <CommonText
+            content="Home 110015"
+            size={18}
+            color={theme.colors.deepIndigo}
+          />
+          <CommonText
+            content="6391 Elgin St. Celina, Delaware 10299"
+            size={14}
+            color={theme.colors.productDescription}
+            moreStyle={styles.address}
+          />
+        </View>
+        <View style={styles.container3}>
+          <View style={styles.contactInfo}>
+            <CommonText
+              content="Contact Info"
+              size={16}
+              color={theme.colors.text2}
+              moreStyle={styles.title}
+            />
+            <CommonText
+              content="+Add alternate number"
+              size={14}
+              color={theme.colors.upload_button}
+            />
+          </View>
+          <View style={styles.separator} />
+          <CommonText
+            content="+91 8595820357"
+            size={18}
+            color={theme.colors.deepIndigo}
+          />
+        </View>
+        <View style={styles.container3}>
+          <View style={styles.needHelp}>
+            <CommonText
+              content="Need Help? "
+              size={16}
+              color={theme.colors.text2}
+              moreStyle={styles.title}
+            />
+            <CommonText
+              content="(Call us between 10am to 9pm)"
+              size={14}
+              color={theme.colors.upload_button}
+            />
+          </View>
+          <View style={styles.separator} />
+          <CommonText
+            content="+91 8595820357"
+            size={18}
+            color={theme.colors.deepIndigo}
+          />
+        </View>
+        <View style={styles.container3}>
+          <View style={styles.contactInfo}>
+            <CommonText
+              content="Cancel Order"
+              size={16}
+              color={theme.colors.discountedPrice}
+            />
+            <CommonImage
+              sourceType="localSvg"
+              svgSource="right_arrow_red"
+              width={20}
+              height={20}
+            />
+          </View>
         </View>
       </CommonBox>
     </>

@@ -19,6 +19,8 @@ import {
   OngoingDetails,
   ReturnProductSelected,
   MyOrderlist,
+  DeliveredDetails,
+  CancelledDetails,
 } from '@screens';
 import { BottomTabNavigator } from '../bottom-stack/BottomNavigator';
 
@@ -27,7 +29,7 @@ const AppStack = createStackNavigator();
 export const AppStacks: React.FC = () => {
   return (
     <AppStack.Navigator
-      initialRouteName="OngoingDetails"
+      initialRouteName="CancelledDetails"
       screenOptions={{ headerShown: false }}>
       <AppStack.Screen name="BottomTab" component={BottomTabNavigator} />
       <AppStack.Screen name="MyProfile" component={MyProfile} />
@@ -44,12 +46,14 @@ export const AppStacks: React.FC = () => {
       <AppStack.Screen name="Checkout" component={Checkout} />
       <AppStack.Screen name="ContactUs" component={ContactUs} />
       <AppStack.Screen name="MyBookings" component={MyBookings} />
+      <AppStack.Screen name="MyOrderlist" component={MyOrderlist} />
       <AppStack.Screen name="OngoingDetails" component={OngoingDetails} />
+      <AppStack.Screen name="DeliveredDetails" component={DeliveredDetails} />
+      <AppStack.Screen name="CancelledDetails" component={CancelledDetails} />
       <AppStack.Screen
         name="ReturnProductSelected"
         component={ReturnProductSelected}
       />
-      <AppStack.Screen name="MyOrderlist" component={MyOrderlist} />
     </AppStack.Navigator>
   );
 };
