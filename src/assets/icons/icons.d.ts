@@ -96,6 +96,13 @@ export type IconTypes =
   | 'checkout_wallet'
   | 'success_tick'
   | 'down_arrow'
+  | 'rupee'
+  | 'order_ongoing'
+  | 'download_invoice'
+  | 'current_location'
+  | 'right_arrow_red'
+  | 'delivered'
+  | 'cancel_order'
   | 'return_upload'
   | 'cross'
   | 'bell_gradient';

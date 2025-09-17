@@ -61,7 +61,8 @@ export const Login = () => {
           x="50%"
           y="50%"
           textAnchor="middle"
-          alignmentBaseline="middle">
+          alignmentBaseline="middle"
+          >
           ZipShop
         </SvgText>
       </Svg>

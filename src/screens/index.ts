@@ -27,6 +27,12 @@ import { ProductReturn } from './app/return-product/component/ProductReturn';
 import { Notification } from './app/notification/Notification';
 
 import { Checkout } from './app/checkout';
+import { ContactUs } from './app/contact-us';
+import { MyBookings } from './app/my-booking-section/my-booking';
+import { OngoingDetails } from './app/my-booking-section/order-details/ongoing-order';
+import { DeliveredDetails } from './app/my-booking-section/order-details/delivered-order';
+import { CancelledDetails } from './app/my-booking-section/order-details/cancelled-order';
+
 export {
   Splash,
   Login,
@@ -53,8 +59,13 @@ export {
   MyWallet,
   RewardHistory,
   Checkout,
+  ContactUs,
+  MyBookings,
+  OngoingDetails,
   ReturnProductSelected,
   MyOrderlist,
+  DeliveredDetails,
+  CancelledDetails,
   ProductReturn,
   Notification,
 };

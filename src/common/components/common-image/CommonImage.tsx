@@ -106,7 +106,14 @@ import Arrow_recSvg from '../../../assets/icons/list/arrow_rec.svg';
 import CheckoutWalletSvg from '../../../assets/icons/list/checkout_wallet.svg';
 import DownArrowSvg from '../../../assets/icons/list/down_arrow.svg';
 import SuccessTickSvg from '../../../assets/icons/list/success_tick.svg';
+import CurrentLocationSvg from '../../../assets/icons/list/current_location.svg';
+import RupeeSvg from '../../../assets/icons/list/rupee.svg';
+import OrderOngoingSvg from '../../../assets/icons/list/order_ongoing.svg';
 import Return_uploadSvg from '../../../assets/icons/list/return_upload.svg';
+import DownloadInvoiceSvg from '../../../assets/icons/list/download_invoice.svg';
+import RightArrowRedSvg from '../../../assets/icons/list/right_arrow_red.svg';
+import DeliveredSvg from '../../../assets/icons/list/delivered.svg';
+import CancelOrderSvg from '../../../assets/icons/list/cancel_order.svg';
 import CrossSvg from '../../../assets/icons/list/cross.svg';
 import Bell_gradientSvg from '../../../assets/icons/list/bell_gradient.svg';
 
@@ -264,9 +271,25 @@ const CheckoutWallet: React.FC<SvgProps> = props => (
 );
 const DownArrow: React.FC<SvgProps> = props => <DownArrowSvg {...props} />;
 const SuccessTick: React.FC<SvgProps> = props => <SuccessTickSvg {...props} />;
+const CurrentLocation: React.FC<SvgProps> = props => (
+  <CurrentLocationSvg {...props} />
+);
+const Rupee: React.FC<SvgProps> = props => <RupeeSvg {...props} />;
+const OrderOngoing: React.FC<SvgProps> = props => (
+  <OrderOngoingSvg {...props} />
+);
 const Return_upload: React.FC<SvgProps> = props => (
   <Return_uploadSvg {...props} />
 );
+const DownloadInvoice: React.FC<SvgProps> = props => (
+  <DownloadInvoiceSvg {...props} />
+);
+
+const RightArrowRed: React.FC<SvgProps> = props => (
+  <RightArrowRedSvg {...props} />
+);
+const Delivered: React.FC<SvgProps> = props => <DeliveredSvg {...props} />;
+const CancelOrder: React.FC<SvgProps> = props => <CancelOrderSvg {...props} />;
 const Cross: React.FC<SvgProps> = props => <CrossSvg {...props} />;
 const Bell_gradient: React.FC<SvgProps> = props => (
   <Bell_gradientSvg {...props} />
@@ -370,7 +393,14 @@ const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   checkout_wallet: CheckoutWallet,
   down_arrow: DownArrow,
   success_tick: SuccessTick,
+  current_location: CurrentLocation,
+  rupee: Rupee,
+  order_ongoing: OrderOngoing,
   return_upload: Return_upload,
+  download_invoice: DownloadInvoice,
+  right_arrow_red: RightArrowRed,
+  delivered: Delivered,
+  cancel_order: CancelOrder,
   cross: Cross,
   bell_gradient: Bell_gradient,
 };

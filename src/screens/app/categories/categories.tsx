@@ -6,6 +6,8 @@ import { responsiveWidth } from '@utils';
 import { BevarageCard, ProductCard } from '@components';
 import { ProductBottomModal } from './components/product-bottom-modal';
 import { PaymentSuccessModal } from './components/payment-successful-modal';
+import { AddAddressModal } from '../add-address-modal';
+import { AddAddressWithMapModal } from '../add-address-modal/components';
 
 const categories = Array.from({ length: 14 }, (_, i) => ({
   id: i + 1,
@@ -23,14 +25,23 @@ const product_card = Array.from({ length: 10 }, (_, i) => ({
 }));
 export const Categories = () => {
   const { theme } = useTheme();
-  const [showProductModal, setShowProductModal] = useState(false);
+  const [states, setStates] = React.useState({
+    product: '',
+    showSuccessModal: false,
+    showProductModal: false,
+  });
+
   return (
     <>
       <CommonHeader title="Atta & Rice" showBackButton={true} />
-      
       <ProductBottomModal
-        visible={showProductModal}
-        onClose={() => setShowProductModal(false)}
+        visible={states.showProductModal}
+        onClose={() => setStates({ ...states, showProductModal: false })}
+      />
+      <PaymentSuccessModal
+        visible={states.showSuccessModal}
+        onClose={() => setStates({ ...states, showSuccessModal: false })}
+        amount={1640}
       />
 
       <View style={{ flexDirection: 'row', flex: 1, marginTop: 10 }}>
@@ -63,10 +74,7 @@ export const Categories = () => {
               price={item.price}
               originalPrice={item.originalPrice}
               weight={item.weight}
-              onPress={() => {
-                setShowProductModal(true);
-                console.log('pressed');
-              }}
+              onPress={() => setStates({ ...states, showProductModal: true })}
             />
           )}
         />
