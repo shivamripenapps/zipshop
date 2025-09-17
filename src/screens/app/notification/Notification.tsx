@@ -1,5 +1,4 @@
 import React from 'react';
-import { View } from 'react-native';
 import { CommonBox, CommonHeader } from '@components';
 import { NotificationList } from './NotificationList';
 import { useNotificationStyles } from './StyleNotification';

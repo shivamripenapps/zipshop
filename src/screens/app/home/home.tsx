@@ -145,6 +145,7 @@ export const Home = () => {
   const authstyles = useAuthStyles();
   const [showProductModal, setShowProductModal] = useState(false);
   const { theme } = useTheme();
+  const [uploadSuccess, setUploadSuccess] = useState(false);
 
   return (
     <ScrollView style={styles.scroll}>
@@ -174,15 +175,19 @@ export const Home = () => {
               />
             </View>
           </View>
-
-          <View style={styles.bell_right_icon}>
+          <Pressable
+            style={styles.bell_right_icon}
+            onPress={() => {
+              useNavs.navigate('Notification');
+            }}>
             <CommonImage
               sourceType="localSvg"
               svgSource="bell_white"
               width={24}
               height={24}
             />
-          </View>
+          </Pressable>
+
           <Pressable
             style={styles.wallet_right_icon}
             onPress={() => {
@@ -266,30 +271,64 @@ export const Home = () => {
           end={{ x: 1, y: 0 }}
           colors={[theme.colors.gradient11, theme.colors.gradient22]}
           style={styles.upload_container}>
-          <View style={styles.upload_view}>
-            <View style={styles.uploadbox}>
-              <CommonImage
-                sourceType="localSvg"
-                svgSource="upload_file"
-                width={33}
-                height={33}
+          <View style={{ flexDirection: 'column' }}>
+            <View style={styles.upload_view}>
+              <View style={styles.uploadbox}>
+                <CommonImage
+                  sourceType="localSvg"
+                  svgSource="upload_file"
+                  width={33}
+                  height={33}
+                />
+              </View>
+              {/* Middle Text */}
+              <View style={styles.uploadText}>
+                <CommonText
+                  content={'Upload Your\nOrder List Now'}
+                  size={15}
+                  moreStyle={styles.uploadlist}
+                />
+              </View>
+
+              {/* Right Button */}
+              <ButtonGradient
+                title="Upload"
+                source={'upload_arrow'}
+                onPress={() => {
+                  useNavs.navigate('UploadList');
+                  setUploadSuccess(true);
+                }}
               />
-            </View>
-            {/* Middle Text */}
-            <View style={styles.uploadText}>
-              <CommonText
-                content={'Upload Your\nOrder List Now'}
-                size={15}
-                moreStyle={styles.uploadlist}
+              <View
+                style={{
+                  width: '100%',
+                  height: 1,
+                  backgroundColor: theme.colors.gradient1,
+                }}
               />
             </View>
 
-            {/* Right Button */}
-            <ButtonGradient
-              title="Upload"
-              source={'upload_arrow'}
-              onPress={() => useNavs.navigate('UploadList')}
-            />
+            <View
+              style={{
+                marginTop: 10,
+                flexDirection: 'row',
+                alignItems: 'center',
+              }}>
+              {uploadSuccess && (
+                <View>
+                  <CommonImage
+                    sourceType="localSvg"
+                    svgSource="tick"
+                    width={18}
+                    height={18}
+                  />
+                  <CommonText
+                    content="One order has been successfully uploaded."
+                    moreStyle={{ marginLeft: 6 }}
+                  />
+                </View>
+              )}
+            </View>
           </View>
         </LinearGradient>
       </LinearGradient>
