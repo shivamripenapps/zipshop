@@ -23,6 +23,8 @@ import { MyWallet } from './app/wallet/Mywallet';
 import { RewardHistory } from './app/reward-history/RewardHistory';
 import { ReturnProductSelected } from './app/return-product/ReturnProductSelected';
 import { MyOrderlist } from './app/my-order-list/MyOrderlist';
+import { ProductReturn } from './app/return-product/component/ProductReturn';
+import { Notification } from './app/notification/Notification';
 
 import { Checkout } from './app/checkout';
 export {
@@ -53,4 +55,6 @@ export {
   Checkout,
   ReturnProductSelected,
   MyOrderlist,
+  ProductReturn,
+  Notification,
 };

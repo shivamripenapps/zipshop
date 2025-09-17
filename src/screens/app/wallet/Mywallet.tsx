@@ -107,13 +107,13 @@ export const MyWallet: React.FC = () => {
               content="Available Balance"
               color={theme.colors.subtext}
               size={12}
-              moreStyle={{ marginTop: responsiveHeight(1.3) }}
+              moreStyle={styles.available_text}
             />
             <CommonText
               content="₹832"
               color={theme.colors.secondary}
               size={responsiveFontSize(3.4)}
-              moreStyle={{ marginTop: responsiveHeight(0.3) }}
+              moreStyle={styles.available_price}
             />
           </View>
           <CommonImage

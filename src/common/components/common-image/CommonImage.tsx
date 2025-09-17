@@ -107,6 +107,8 @@ import CheckoutWalletSvg from '../../../assets/icons/list/checkout_wallet.svg';
 import DownArrowSvg from '../../../assets/icons/list/down_arrow.svg';
 import SuccessTickSvg from '../../../assets/icons/list/success_tick.svg';
 import Return_uploadSvg from '../../../assets/icons/list/return_upload.svg';
+import CrossSvg from '../../../assets/icons/list/cross.svg';
+import Bell_gradientSvg from '../../../assets/icons/list/bell_gradient.svg';
 
 type SvgProps = SvgNativeProps & {
   width?: string | number;
@@ -265,6 +267,10 @@ const SuccessTick: React.FC<SvgProps> = props => <SuccessTickSvg {...props} />;
 const Return_upload: React.FC<SvgProps> = props => (
   <Return_uploadSvg {...props} />
 );
+const Cross: React.FC<SvgProps> = props => <CrossSvg {...props} />;
+const Bell_gradient: React.FC<SvgProps> = props => (
+  <Bell_gradientSvg {...props} />
+);
 
 const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   arrow_left: ArrowLeft,
@@ -365,6 +371,8 @@ const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   down_arrow: DownArrow,
   success_tick: SuccessTick,
   return_upload: Return_upload,
+  cross: Cross,
+  bell_gradient: Bell_gradient,
 };
 
 type Props = {

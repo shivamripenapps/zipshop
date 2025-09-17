@@ -19,7 +19,6 @@ export const useReturnProductStyles = () => {
     },
     radioContainer: {
       flexDirection: 'row',
-      alignItems: 'center',
       marginBottom: 12,
     },
     radioCircle: {
@@ -27,20 +26,31 @@ export const useReturnProductStyles = () => {
       width: 20,
       borderRadius: 10,
       borderWidth: 1,
-      borderColor: '#D0D4D7',
+      borderColor: theme.colors.radio_circle,
       alignItems: 'center',
       justifyContent: 'center',
       marginRight: 10,
+    },
+    selected: {
+      borderColor: theme.colors.radio_border,
     },
     selectedRb: {
       width: 10,
       height: 10,
       borderRadius: 5,
-      backgroundColor: '#007AFF',
+      backgroundColor: theme.colors.radio_Select,
     },
+    address: {
+      flexDirection: 'row',
+      marginBottom: 10,
+    },
+    address_view: {
+      flexDirection: 'column',
+    },
+    address_text: { marginTop: 5 },
     radioText: {
       fontSize: 16,
-      color: '#333',
+      color: theme.colors.radio_text,
     },
     result: {
       marginTop: 20,
@@ -51,20 +61,19 @@ export const useReturnProductStyles = () => {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
-      gap: 95,
+      width: SCREEN_WIDTH / 1.12,
     },
     address_section: {
       marginTop: responsiveHeight(1.8),
       paddingRight: responsiveWidth(Platform.OS === 'ios' ? 10 : 6.5),
-      //   backgroundColor: 'red',
     },
     ReturnProduct_box: {
       flexDirection: 'row',
-      width: SCREEN_WIDTH / 1.12,
       height: 100,
       borderWidth: 1,
       marginVertical: 5,
       padding: 10,
+      paddingRight: 0,
       borderRadius: 10,
       borderColor: theme.colors.grey2,
     },
@@ -79,13 +88,14 @@ export const useReturnProductStyles = () => {
     Text_view: {
       flexDirection: 'column',
       marginLeft: 10,
+      width: 200,
     },
     reason_input: {
       borderWidth: 1,
       borderColor: theme.colors.optinput,
       borderRadius: 8,
       paddingBottom: responsiveHeight(4),
-      paddingLeft: responsiveWidth(1),
+      paddingHorizontal: responsiveWidth(2.7),
       marginTop: responsiveHeight(1),
       height: 75,
       width: SCREEN_WIDTH / 1.12,
@@ -97,20 +107,81 @@ export const useReturnProductStyles = () => {
       width: SCREEN_WIDTH / 1.12,
       borderColor: theme.colors.grey2,
       paddingHorizontal: responsiveWidth(2.7),
-      //   paddingVertical: responsiveHeight(1),
       paddingTop: responsiveHeight(0.3),
     },
     upload_box: {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
-      //   marginTop: responsiveHeight(1),
-
-      //   backgroundColor: 'red',s
     },
     radio_text: {
       alignSelf: 'flex-start',
       marginTop: 2,
+    },
+
+    // return request
+    return_request: {
+      width: responsiveWidth(100),
+      height: responsiveHeight(77),
+      backgroundColor: 'white',
+      padding: 20,
+    },
+    overlay: {
+      flex: 1,
+      backgroundColor: theme.colors.transparent5,
+      justifyContent: 'flex-end',
+      alignItems: 'center',
+    },
+    content: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      width: SCREEN_WIDTH / 1.12,
+      borderBottomWidth: 1,
+      borderBottomColor: theme.colors.grey2,
+      paddingBottom: responsiveHeight(2.5),
+    },
+    text: {
+      textAlign: 'center',
+    },
+
+    notify_content: {
+      marginVertical: responsiveHeight(2),
+    },
+    send_text: {
+      marginTop: responsiveHeight(4),
+      marginBottom: responsiveHeight(1.7),
+    },
+    scroll_style: { width: SCREEN_WIDTH / 1.12 },
+    return_heading: {
+      marginVertical: 15,
+      width: '100%',
+    },
+    ReturnProductbox: {
+      width: SCREEN_WIDTH / 1.12,
+      borderWidth: 1,
+      borderColor: theme.colors.grey2,
+      // backgroundColor: 'red',
+      // alignItems: 'center',
+      // justifyContent: 'center',
+      marginHorizontal: 20,
+      padding: 10,
+      borderRadius: 10,
+      marginVertical: responsiveHeight(3),
+    },
+    heading: {
+      height: responsiveHeight(5),
+      borderBottomWidth: 1,
+      borderBottomColor: theme.colors.grey2,
+      paddingVertical: responsiveHeight(1),
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+    },
+    radio: {
+      height: 25,
+      width: 25,
+      borderRadius: '50%',
+      borderWidth: 1,
+      borderColor: theme.colors.optinput,
     },
   });
 };

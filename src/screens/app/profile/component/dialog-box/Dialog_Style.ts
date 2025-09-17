@@ -56,11 +56,16 @@ export const useMyDialogStyles = () => {
       borderColor: theme.colors.yesbutton,
       justifyContent: 'center',
       alignItems: 'center',
-      paddingVertical: 12,
+      paddingVertical: responsiveHeight(1),
+      height: responsiveHeight(6),
     },
     btnText: {
       fontSize: 16,
       fontWeight: 'bold',
+    },
+    noButton: {
+      height: responsiveHeight(6),
+      // paddingVertical: responsiveHeight(1),
     },
   });
 };

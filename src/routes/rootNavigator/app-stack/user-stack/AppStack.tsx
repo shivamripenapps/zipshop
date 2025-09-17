@@ -17,6 +17,8 @@ import {
   Checkout,
   ReturnProductSelected,
   MyOrderlist,
+  ProductReturn,
+  Notification,
 } from '@screens';
 import { BottomTabNavigator } from '../bottom-stack/BottomNavigator';
 
@@ -25,7 +27,7 @@ const AppStack = createStackNavigator();
 export const AppStacks: React.FC = () => {
   return (
     <AppStack.Navigator
-      initialRouteName="ReturnProductSelected"
+      initialRouteName="Notification"
       screenOptions={{ headerShown: false }}>
       <AppStack.Screen
         name="BottomTab"
@@ -59,6 +61,8 @@ export const AppStacks: React.FC = () => {
         component={ReturnProductSelected}
       />
       <AppStack.Screen name="MyOrderlist" component={MyOrderlist} />
+      <AppStack.Screen name="ProductReturn" component={ProductReturn} />
+      <AppStack.Screen name="Notification" component={Notification} />
     </AppStack.Navigator>
   );
 };
