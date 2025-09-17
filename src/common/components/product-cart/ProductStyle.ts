@@ -29,7 +29,6 @@ export const useProductStyles = () => {
       width: responsiveWidth(30),
       paddingVertical: responsiveHeight(1),
       marginTop: responsiveHeight(1),
-      // marginVertical: responsiveHeight(0.5),
     },
 
     pcNameContainer: {

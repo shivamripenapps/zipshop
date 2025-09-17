@@ -103,4 +103,6 @@ export type IconTypes =
   | 'right_arrow_red'
   | 'delivered'
   | 'cancel_order'
-  | 'return_upload';
+  | 'return_upload'
+  | 'cross'
+  | 'bell_gradient';

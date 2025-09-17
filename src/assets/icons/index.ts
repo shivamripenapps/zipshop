@@ -104,6 +104,8 @@ import DownloadInvoice from './list/download_invoice.svg';
 import RightArrowRed from './list/right_arrow_red.svg';
 import Delivered from './list/delivered.svg';
 import CancelOrder from './list/cancel_order.svg';
+import Cross from './list/cross.svg';
+import Bell_gradient from './list/bell_gradient.svg';
 
 export {
   IconTypes,
@@ -209,5 +211,7 @@ export {
   DownloadInvoice,
   RightArrowRed,
   Delivered,
-  CancelOrder
+  CancelOrder,
+  Cross,
+  Bell_gradient,
 };

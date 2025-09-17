@@ -16,6 +16,7 @@ export const lightTheme = {
     denary: '#808081',
     transparent0: 'rgba(0,0,0,0)',
     transparent8: 'rgba(0,0,0,0.8)',
+    transparent5: 'rgba(0,0,0,0.5)',
     error: '#FF0000',
     warning: '#FFFF00',
     info: '#0000FF',
@@ -78,5 +79,10 @@ export const lightTheme = {
     upload_image: '#6D5B59',
     deepIndigo: '#151549',
     auroraGreen: '#438D57',
+    return_text: '#3F4951',
+    radio_border: '#525EFF',
+    radio_Select: '#007AFF',
+    radio_text: '#333',
+    radio_circle: '#D0D4D7',
   },
 };

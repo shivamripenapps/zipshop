@@ -95,6 +95,7 @@ export const DialogBox: React.FC<Props> = ({
                 setVisible(false);
                 useNavs.navigate('Profile');
               }}
+              moreButtonStyle={styles.noButton}
             />
           </View>
         </View>

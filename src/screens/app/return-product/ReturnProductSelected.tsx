@@ -8,13 +8,17 @@ import { ReturnProduct } from './component/ReturnProduct';
 import { ScrollView } from 'react-native-gesture-handler';
 import { useTheme } from '@themes';
 import { IconBackground } from 'src/common/components/icon-background/IconBack';
+import { ReturnRequest } from './component/ReturnRequest';
 
 export const ReturnProductSelected = () => {
   const [reason, setReason] = useState('');
   const [otherReason, setOtherReason] = useState('');
   const [pickupOption, setPickupOption] = useState('');
   const [selectedAddress, setSelectedAddress] = useState('');
+  const [visible, setVisible] = useState(false);
+
   const styles = useReturnProductStyles();
+  const { theme } = useTheme();
 
   const reasonOptions = [
     { label: 'Wrong Item Received', value: 'Wrong Item Received' },
@@ -34,17 +38,20 @@ export const ReturnProductSelected = () => {
   const addressOptions = [
     {
       label:
-        'Address 01\n8502, Preston Road, Inglewood, Maine Bay, Juneau, Alaska, US - 99801',
+        '8502, Preston Road, Inglewood, Maine Bay, Juneau, Alaska, US - 99801',
       value:
-        'Address 01\n8502, Preston Road, Inglewood, Maine Bay, Juneau, Alaska, US - 99801',
+        '8502, Preston Road, Inglewood, Maine Bay, Juneau, Alaska, US - 99801',
+      addressNo: 1,
     },
     {
       label:
-        'Address 02\n1247, Elmwood Avenue, Ridgefield, Hudson Lane, Sacramento, California, US - 95814',
+        '1247, Elmwood Avenue, Ridgefield, Hudson Lane, Sacramento, California, US - 95814',
       value:
-        'Address 02\n1247, Elmwood Avenue, Ridgefield, Hudson Lane, Sacramento, California, US - 95814',
+        '1247, Elmwood Avenue, Ridgefield, Hudson Lane, Sacramento, California, US - 95814',
+      addressNo: 2,
     },
   ];
+  const address = true;
 
   const handleSubmit = () => {
     console.log({
@@ -52,15 +59,14 @@ export const ReturnProductSelected = () => {
       pickupOption,
       selectedAddress,
     });
+    setVisible(true);
   };
-  const { theme } = useTheme();
 
   return (
     <>
       <CommonHeader title="Return Product" showBackButton />
       <ScrollView>
         <View style={styles.appContainer}>
-          {/* Example Products */}
           <ReturnProduct
             name="India gate gold standard classic basmati rice"
             image="https://picsum.photos/id/1/200/300"
@@ -75,7 +81,6 @@ export const ReturnProductSelected = () => {
             quantity={10}
           />
 
-          {/* Section 1 - Reason */}
           <View style={styles.address_section}>
             <CommonText
               content="Select Your Reason To Return"
@@ -88,29 +93,28 @@ export const ReturnProductSelected = () => {
             />
 
             {reason === 'Others' && (
-              <View style={styles.upload_view}>
-                <View style={styles.upload_box}>
-                  <CommonText
-                    content="Upload image"
-                    color={theme.colors.upload_image}
-                  />
-                  <IconBackground source="return_upload" />
+              <>
+                <View style={styles.upload_view}>
+                  <View style={styles.upload_box}>
+                    <CommonText
+                      content="Upload image"
+                      color={theme.colors.upload_image}
+                    />
+                    <IconBackground source="return_upload" />
+                  </View>
                 </View>
-              </View>
-            )}
 
-            {reason === 'Others' && (
-              <TextInput
-                style={styles.reason_input}
-                placeholder="Enter Message"
-                value={otherReason}
-                placeholderTextColor={theme.colors.secondary}
-                onChangeText={setOtherReason}
-              />
+                <TextInput
+                  style={styles.reason_input}
+                  placeholder="Enter message"
+                  value={otherReason}
+                  placeholderTextColor={theme.colors.secondary}
+                  onChangeText={setOtherReason}
+                />
+              </>
             )}
           </View>
 
-          {/* Section 2 - Pickup Option */}
           <View style={styles.address_section}>
             <CommonText
               content="Select Return Option"
@@ -123,14 +127,10 @@ export const ReturnProductSelected = () => {
             />
           </View>
 
-          {/* Section 3 - Address */}
           <View style={styles.address_section}>
             <View style={styles.address_heading}>
               <CommonText content="Pick-up Address" moreStyle={styles.title} />
-              <Pressable
-                onPress={() => {
-                  useNavs.navigate('Address');
-                }}>
+              <Pressable onPress={() => useNavs.navigate('Address')}>
                 <CommonText
                   content="+ Add New address"
                   color={theme.colors.upload_button}
@@ -141,12 +141,22 @@ export const ReturnProductSelected = () => {
               options={addressOptions}
               selectedValue={selectedAddress}
               onSelect={setSelectedAddress}
+              address={address}
               moreStyle={styles.radio_text}
             />
           </View>
         </View>
       </ScrollView>
+
       <ButtonBottom title="Submit" onPress={handleSubmit} />
+      <ReturnRequest
+        visible={visible}
+        setVisible={setVisible}
+        onConfirm={() => {
+          setVisible(false);
+          useNavs.navigate('ReturnHistory');
+        }}
+      />
     </>
   );
 };
