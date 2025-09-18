@@ -106,4 +106,6 @@ export type IconTypes =
   | 'return_upload'
   | 'cross'
   | 'return_order'
+  | 'view_cart'
+  | 'right_arrow_white'
   | 'bell_gradient';

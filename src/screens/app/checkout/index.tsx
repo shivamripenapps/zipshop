@@ -226,7 +226,14 @@ export const Checkout = () => {
           useNavs.reset({
             index: 0,
             routes: [
-              { name: 'BottomTab', state: { routes: [{ name: 'Products' }] } },
+              {
+                name: 'BottomTab',
+                state: {
+                  routes: [
+                    { name: 'Products', params: { showSuccessModal: true } },
+                  ],
+                },
+              },
             ],
           });
         }}

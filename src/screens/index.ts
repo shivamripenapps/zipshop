@@ -8,7 +8,7 @@ import { CreatePassword } from './auth/create-password';
 import { CreateAccount } from './auth/create-account';
 import { AddAddress } from './auth/add-address';
 import { Home } from './app/home/home';
-import { Categories } from './app/categories/categories';
+import { Categories } from './app/categories/Categories';
 import { Favourite } from './app/favourites/favourites';
 import { MyCart } from './app/mycart';
 import { Profile } from './app/profile/profile';
