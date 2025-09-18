@@ -116,6 +116,7 @@ import DeliveredSvg from '../../../assets/icons/list/delivered.svg';
 import CancelOrderSvg from '../../../assets/icons/list/cancel_order.svg';
 import CrossSvg from '../../../assets/icons/list/cross.svg';
 import Bell_gradientSvg from '../../../assets/icons/list/bell_gradient.svg';
+import Order_notifySvg from '../../../assets/icons/list/order_notify.svg';
 
 type SvgProps = SvgNativeProps & {
   width?: string | number;
@@ -294,6 +295,9 @@ const Cross: React.FC<SvgProps> = props => <CrossSvg {...props} />;
 const Bell_gradient: React.FC<SvgProps> = props => (
   <Bell_gradientSvg {...props} />
 );
+const Order_notify: React.FC<SvgProps> = props => (
+  <Order_notifySvg {...props} />
+);
 
 const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   arrow_left: ArrowLeft,
@@ -403,6 +407,7 @@ const SVG_COMPONENTS: Record<IconTypes, React.FC<any>> = {
   cancel_order: CancelOrder,
   cross: Cross,
   bell_gradient: Bell_gradient,
+  order_notify: Order_notify,
 };
 
 type Props = {

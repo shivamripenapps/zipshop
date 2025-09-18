@@ -33,11 +33,20 @@ export const useOrderProductStyles = () => {
       width: 22,
       height: 22,
       borderRadius: '50%',
-      backgroundColor: theme.colors.gradient1,
+      // backgroundColor: theme.colors.gradient1,
       justifyContent: 'center',
       alignItems: 'center',
       position: 'absolute',
       right: -40,
+      backgroundColor: theme.colors.primary,
+      borderColor: theme.colors.grey2,
+      borderWidth: 1,
+    },
+    checked: {
+      backgroundColor: theme.colors.gradient1,
+      width: 22,
+      height: 22,
+      borderRadius: '50%',
     },
   });
 };

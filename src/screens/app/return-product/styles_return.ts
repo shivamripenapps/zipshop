@@ -177,11 +177,21 @@ export const useReturnProductStyles = () => {
       justifyContent: 'space-between',
     },
     radio: {
-      height: 25,
-      width: 25,
+      width: 22,
+      height: 22,
       borderRadius: '50%',
       borderWidth: 1,
-      borderColor: theme.colors.optinput,
+      borderColor: theme.colors.grey2,
+      right: 11,
     },
+    checked: {
+      backgroundColor: theme.colors.gradient1,
+      width: 22,
+      height: 22,
+      borderRadius: '50%',
+    },
+    allselect: {
+       backgroundColor: theme.colors.gradient1 
+    }
   });
 };

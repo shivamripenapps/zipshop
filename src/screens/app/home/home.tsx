@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   CommonText,
   CommonInput,
@@ -17,6 +17,7 @@ import { TouchableOpacity } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import { useNavs } from '@hooks';
 import { ProductBottomModal } from '../categories/components/product-bottom-modal';
+import { responsiveWidth, SCREEN_WIDTH } from '@utils';
 
 const Banner_product = [
   { url: 'https://picsum.photos/id/1/200/300', name: 'ABC' },
@@ -138,7 +139,7 @@ const categories = [
 export const Home = () => {
   const [states, setStates] = React.useState({
     product: '',
-    showModal: true,
+    showModal: false,
     showProductModal: false,
   });
 
@@ -148,7 +149,6 @@ export const Home = () => {
 
   return (
     <ScrollView style={styles.scroll}>
-      {/* <LocationPermissionModal visible={true} /> */}
       <ProductBottomModal
         visible={states.showProductModal}
         onClose={() => setStates({ ...states, showProductModal: false })}
@@ -255,11 +255,11 @@ export const Home = () => {
           <View style={styles.order_between}>
             <Text>
               Order between
-              <Text style={{ fontWeight: 'bold' }}> 1 PM – 9 PM today</Text>
+              <Text style={styles.schedule}> 1 PM – 9 PM today</Text>
             </Text>
             <Text>
               Receive it by
-              <Text style={{ fontWeight: 'bold' }}> 6 AM – 9 AM tomorrow.</Text>
+              <Text style={styles.schedule}> 6 AM – 9 AM tomorrow.</Text>
             </Text>
           </View>
         </View>
@@ -276,7 +276,7 @@ export const Home = () => {
           end={{ x: 1, y: 0 }}
           colors={[theme.colors.gradient11, theme.colors.gradient22]}
           style={styles.upload_container}>
-          <View style={{ flexDirection: 'column' }}>
+          <View style={styles.view_main}>
             <View style={styles.upload_view}>
               <View style={styles.uploadbox}>
                 <CommonImage
@@ -304,36 +304,31 @@ export const Home = () => {
                   setUploadSuccess(true);
                 }}
               />
-              <View
-                style={{
-                  width: '100%',
-                  height: 1,
-                  backgroundColor: theme.colors.gradient1,
-                }}
-              />
             </View>
-
-            <View
-              style={{
-                marginTop: 10,
-                flexDirection: 'row',
-                alignItems: 'center',
-              }}>
-              {uploadSuccess && (
-                <View>
-                  <CommonImage
-                    sourceType="localSvg"
-                    svgSource="tick"
-                    width={18}
-                    height={18}
-                  />
-                  <CommonText
-                    content="One order has been successfully uploaded."
-                    moreStyle={{ marginLeft: 6 }}
-                  />
+            {uploadSuccess && (
+              <>
+                <View style={styles.separator} />
+                <View style={styles.icon_text}>
+                  <View style={styles.upload_success}>
+                    <View style={styles.tick_back}>
+                      <CommonImage
+                        sourceType="localSvg"
+                        svgSource="tick"
+                        width={18}
+                        height={18}
+                        color={theme.colors.primary}
+                      />
+                    </View>
+                    <View style={styles.text_view}>
+                      <CommonText
+                        content="One order has been successfully uploaded."
+                        moreStyle={styles.upload_text}
+                      />
+                    </View>
+                  </View>
                 </View>
-              )}
-            </View>
+              </>
+            )}
           </View>
         </LinearGradient>
       </LinearGradient>

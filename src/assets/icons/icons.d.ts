@@ -92,6 +92,7 @@ export type IconTypes =
   | 'reward_icon'
   | 'dropdown'
   | 'drop'
+  | 'order_notify'
   | 'arrow_rec'
   | 'checkout_wallet'
   | 'success_tick'

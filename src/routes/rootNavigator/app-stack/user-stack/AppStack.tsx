@@ -23,6 +23,7 @@ import {
   CancelledDetails,
   ProductReturn,
   Notification,
+  OrderUpdate,
 } from '@screens';
 import { BottomTabNavigator } from '../bottom-stack/BottomNavigator';
 
@@ -56,9 +57,9 @@ export const AppStacks: React.FC = () => {
         name="ReturnProductSelected"
         component={ReturnProductSelected}
       />
-      <AppStack.Screen name="MyOrderlist" component={MyOrderlist} />
       <AppStack.Screen name="ProductReturn" component={ProductReturn} />
       <AppStack.Screen name="Notification" component={Notification} />
+      <AppStack.Screen name="OrderUpdate" component={OrderUpdate} />
     </AppStack.Navigator>
   );
 };
