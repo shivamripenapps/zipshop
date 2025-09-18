@@ -8,7 +8,7 @@ import { CreatePassword } from './auth/create-password';
 import { CreateAccount } from './auth/create-account';
 import { AddAddress } from './auth/add-address';
 import { Home } from './app/home/home';
-import { Categories } from './app/categories/categories';
+import { Categories } from './app/categories/Categories';
 import { Favourite } from './app/favourites/favourites';
 import { MyCart } from './app/mycart';
 import { Profile } from './app/profile/profile';
@@ -32,6 +32,7 @@ import { OngoingDetails } from './app/my-booking-section/order-details/ongoing-o
 import { DeliveredDetails } from './app/my-booking-section/order-details/delivered-order';
 import { CancelledDetails } from './app/my-booking-section/order-details/cancelled-order';
 import { OrderUpdate } from './app/my-order-list/OrderUpdate';
+import { ReturnDetails } from './app/my-booking-section/order-details/return-order';
 
 export {
   Splash,
@@ -69,4 +70,5 @@ export {
   ProductReturn,
   OrderUpdate,
   Notification,
+  ReturnDetails,
 };

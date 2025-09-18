@@ -87,5 +87,6 @@ export const lightTheme = {
     order_update: '#06C25E',
     order_upload: '#0F878F',
     upload_separator: '#D5E8F2',
+    whiteTransparent: '#ffffff36',
   },
 };

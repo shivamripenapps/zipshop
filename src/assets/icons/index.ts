@@ -107,6 +107,9 @@ import CancelOrder from './list/cancel_order.svg';
 import Cross from './list/cross.svg';
 import Bell_gradient from './list/bell_gradient.svg';
 import Order_notify from './list/order_notify.svg';
+import ReturnOrder from './list/return_order.svg';
+import ViewCart from './list/view_cart.svg';
+import RightArrowWhite from './list/right_arrow_white.svg';
 
 export {
   IconTypes,
@@ -216,4 +219,7 @@ export {
   Cross,
   Bell_gradient,
   Order_notify,
+  ReturnOrder,
+  ViewCart,
+  RightArrowWhite,
 };

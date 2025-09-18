@@ -3,6 +3,7 @@ import { ScrollView, TouchableOpacity, View } from 'react-native';
 import { useState } from 'react';
 import { OrderCard } from './component';
 import { useMyBookingsStyles } from './style';
+import { useNavs } from '@hooks';
 
 export const MyBookings = () => {
   const [selectedTab, setSelectedTab] = useState('Ongoing');
@@ -60,6 +61,9 @@ export const MyBookings = () => {
               productImages={order.productImages}
               productDescriptions={order.productDescriptions}
               totalPrice={order.totalPrice}
+              onPress={() => {
+                useNavs.navigate('OngoingDetails');
+              }}
             />
           ))}
         </>
@@ -75,6 +79,9 @@ export const MyBookings = () => {
               productImages={order.productImages}
               productDescriptions={order.productDescriptions}
               totalPrice={order.totalPrice}
+              onPress={() => {
+                useNavs.navigate('DeliveredDetails');
+              }}
               reOrder={order.reOrder}
             />
           ))}
@@ -91,6 +98,9 @@ export const MyBookings = () => {
               productImages={order.productImages}
               productDescriptions={order.productDescriptions}
               totalPrice={order.totalPrice}
+              onPress={() => {
+                useNavs.navigate('CancelledDetails');
+              }}
               reOrder={order.reOrder}
             />
           ))}
@@ -107,6 +117,9 @@ export const MyBookings = () => {
               productImages={order.productImages}
               productDescriptions={order.productDescriptions}
               totalPrice={order.totalPrice}
+              onPress={() => {
+                useNavs.navigate('ReturnDetails');
+              }}
             />
           ))}
         </>

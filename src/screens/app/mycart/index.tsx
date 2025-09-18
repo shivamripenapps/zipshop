@@ -19,7 +19,7 @@ export const MyCart = () => {
       <CommonHeader title={'Your Cart'} showBackButton={true} />
       <CommonBox moreStyles={styles.main}>
         <View style={styles.firstCart} />
-        {Array(5)
+        {Array(3)
           .fill(0)
           .map((_, i) => (
             <CartProductItem

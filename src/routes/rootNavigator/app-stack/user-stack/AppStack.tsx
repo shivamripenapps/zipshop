@@ -24,6 +24,7 @@ import {
   ProductReturn,
   Notification,
   OrderUpdate,
+  ReturnDetails,
 } from '@screens';
 import { BottomTabNavigator } from '../bottom-stack/BottomNavigator';
 
@@ -53,6 +54,7 @@ export const AppStacks: React.FC = () => {
       <AppStack.Screen name="OngoingDetails" component={OngoingDetails} />
       <AppStack.Screen name="DeliveredDetails" component={DeliveredDetails} />
       <AppStack.Screen name="CancelledDetails" component={CancelledDetails} />
+      <AppStack.Screen name="ReturnDetails" component={ReturnDetails} />
       <AppStack.Screen
         name="ReturnProductSelected"
         component={ReturnProductSelected}

@@ -18,6 +18,7 @@ type Props = {
   productImages: string[];
   productDescriptions: string[];
   totalPrice: number;
+  onPress?: () => void;
   reOrder?: () => void;
 };
 
@@ -27,6 +28,7 @@ export const OrderCard = ({
   productImages,
   productDescriptions,
   totalPrice,
+  onPress,
   reOrder,
 }: Props) => {
   const remainingCount = productDescriptions.length - 2;
@@ -80,7 +82,7 @@ export const OrderCard = ({
             </Text>
 
             {remainingCount > 1 && (
-              <Pressable onPress={() => {}}>
+              <Pressable onPress={onPress}>
                 <Text style={styles.moreText}>+{remainingCount} more</Text>
               </Pressable>
             )}

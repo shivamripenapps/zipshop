@@ -1,13 +1,13 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { View, FlatList } from 'react-native';
-import { CommonBox, CommonHeader } from '@components';
-import { useTheme } from '@themes';
+import { CommonHeader } from '@components';
 import { responsiveWidth } from '@utils';
 import { BevarageCard, ProductCard } from '@components';
 import { ProductBottomModal } from './components/product-bottom-modal';
 import { PaymentSuccessModal } from './components/payment-successful-modal';
-import { AddAddressModal } from '../add-address-modal';
-import { AddAddressWithMapModal } from '../add-address-modal/components';
+import { ViewCartButton } from './components/view-cart';
+import { useCategoriesStyles } from './CategoriesStyle';
+import { useRoute, RouteProp } from '@react-navigation/native';
 
 const categories = Array.from({ length: 14 }, (_, i) => ({
   id: i + 1,
@@ -23,12 +23,25 @@ const product_card = Array.from({ length: 10 }, (_, i) => ({
   originalPrice: 200,
   weight: '1 Kg',
 }));
+
+type CategoriesRouteParams = {
+  Categories: {
+    showSuccessModal?: boolean;
+  };
+};
+
 export const Categories = () => {
-  const { theme } = useTheme();
+  const styles = useCategoriesStyles();
+
+  const route = useRoute<RouteProp<CategoriesRouteParams, 'Categories'>>();
+
+  const initialShowSuccessModal = route.params?.showSuccessModal ?? false;
+
   const [states, setStates] = React.useState({
     product: '',
-    showSuccessModal: false,
+    showSuccessModal: initialShowSuccessModal,
     showProductModal: false,
+    showCart: false,
   });
 
   return (
@@ -36,7 +49,9 @@ export const Categories = () => {
       <CommonHeader title="Atta & Rice" showBackButton={true} />
       <ProductBottomModal
         visible={states.showProductModal}
-        onClose={() => setStates({ ...states, showProductModal: false })}
+        onClose={() =>
+          setStates({ ...states, showProductModal: false, showCart: true })
+        }
       />
       <PaymentSuccessModal
         visible={states.showSuccessModal}
@@ -44,7 +59,7 @@ export const Categories = () => {
         amount={1640}
       />
 
-      <View style={{ flexDirection: 'row', flex: 1, marginTop: 10 }}>
+      <View style={styles.container}>
         <View>
           {/* LEFT: Category List */}
           <FlatList
@@ -65,7 +80,7 @@ export const Categories = () => {
           data={product_card}
           keyExtractor={(item, index) => index.toString()}
           numColumns={2}
-          contentContainerStyle={{ padding: responsiveWidth(2) }}
+          contentContainerStyle={styles.contentContainer}
           renderItem={({ item, index }) => (
             <ProductCard
               key={index.toString()}
@@ -78,6 +93,11 @@ export const Categories = () => {
             />
           )}
         />
+        {states.showCart && (
+          <View style={styles.cartContainer}>
+            <ViewCartButton />
+          </View>
+        )}
       </View>
     </>
   );
