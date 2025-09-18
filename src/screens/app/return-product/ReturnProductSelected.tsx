@@ -16,6 +16,12 @@ export const ReturnProductSelected = () => {
   const [pickupOption, setPickupOption] = useState('');
   const [selectedAddress, setSelectedAddress] = useState('');
   const [visible, setVisible] = useState(false);
+  const isValid = () => {
+    if (reason === '' || pickupOption === '' || selectedAddress === '') {
+      return false;
+    }
+    return true;
+  };
 
   const styles = useReturnProductStyles();
   const { theme } = useTheme();
@@ -148,13 +154,17 @@ export const ReturnProductSelected = () => {
         </View>
       </ScrollView>
 
-      <ButtonBottom title="Submit" onPress={handleSubmit} />
+      <ButtonBottom
+        title="Submit"
+        onPress={handleSubmit}
+        disabled={!isValid()}
+      />
       <ReturnRequest
         visible={visible}
         setVisible={setVisible}
         onConfirm={() => {
           setVisible(false);
-          useNavs.navigate('ReturnHistory');
+          useNavs.navigate('MyBookings');
         }}
       />
     </>
