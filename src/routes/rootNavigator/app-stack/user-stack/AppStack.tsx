@@ -33,7 +33,7 @@ const AppStack = createStackNavigator();
 export const AppStacks: React.FC = () => {
   return (
     <AppStack.Navigator
-      initialRouteName="BottomTab"
+      initialRouteName="Checkout"
       screenOptions={{ headerShown: false }}>
       <AppStack.Screen name="BottomTab" component={BottomTabNavigator} />
       <AppStack.Screen name="MyProfile" component={MyProfile} />

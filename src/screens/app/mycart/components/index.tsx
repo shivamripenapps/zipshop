@@ -17,11 +17,12 @@ type Props = {
   image: string;
   title: string;
   weight?: string;
-  price: string;
+  price: number;
   oldPrice?: number;
   quantity: number;
   onIncrease: (e?: GestureResponderEvent) => void;
   onDecrease: (e?: GestureResponderEvent) => void;
+  onRemove: () => void;
   moreStyle?: any;
 };
 
@@ -36,6 +37,7 @@ export default function CartProductItem({
   quantity,
   onIncrease,
   onDecrease,
+  onRemove,
   moreStyle,
 }: Props) {
   const styles = useCartProductItemStyles();
@@ -48,7 +50,7 @@ export default function CartProductItem({
         index !== arrLen - 1 && { borderBottomWidth: 1 },
         moreStyle,
       ]}>
-      <Pressable onPress={() => {}} style={styles.closeBtn} hitSlop={8}>
+      <Pressable onPress={onRemove} style={styles.closeBtn} hitSlop={8}>
         <CommonImage
           sourceType="localSvg"
           svgSource="close"

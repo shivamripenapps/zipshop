@@ -8,9 +8,10 @@ type Props = {
   image: string;
   title: string;
   weight?: string;
-  price: string;
+  price: number;
   oldPrice?: number;
   quantity: number;
+  onRemove: () => void;
   moreStyle?: any;
 };
 
@@ -21,6 +22,7 @@ export default function CheckoutProductItem({
   price,
   oldPrice,
   quantity,
+  onRemove,
   moreStyle,
 }: Props) {
   const styles = useCheckoutProductItemStyles();
@@ -28,7 +30,7 @@ export default function CheckoutProductItem({
 
   return (
     <View style={[styles.container, moreStyle]}>
-      <Pressable onPress={() => {}} style={styles.deleteBtn}>
+      <Pressable onPress={onRemove} style={styles.deleteBtn}>
         <CommonImage
           sourceType="localSvg"
           svgSource="delete"
