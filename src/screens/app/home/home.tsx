@@ -18,6 +18,7 @@ import LinearGradient from 'react-native-linear-gradient';
 import { useNavs } from '@hooks';
 import { ProductBottomModal } from '../categories/components/product-bottom-modal';
 import { responsiveWidth, SCREEN_WIDTH } from '@utils';
+import { useRoute, RouteProp } from '@react-navigation/native';
 
 const Banner_product = [
   { url: 'https://picsum.photos/id/1/200/300', name: 'ABC' },
@@ -136,16 +137,25 @@ const categories = [
   },
 ];
 
+type HomeRouteParams = {
+  Home: {
+    uploadSuccess?: boolean;
+  };
+};
 export const Home = () => {
+  const route = useRoute<RouteProp<HomeRouteParams, 'Home'>>();
+
+  const initialuploadSuccess = route.params?.uploadSuccess ?? false;
   const [states, setStates] = React.useState({
     product: '',
     showModal: false,
     showProductModal: false,
+    uploadSuccess: initialuploadSuccess,
   });
 
   const styles = useAppStyles();
   const { theme } = useTheme();
-  const [uploadSuccess, setUploadSuccess] = useState(false);
+  // const [uploadSuccess, setUploadSuccess] = useState(false);
 
   return (
     <ScrollView style={styles.scroll}>
@@ -301,11 +311,10 @@ export const Home = () => {
                 source={'upload_arrow'}
                 onPress={() => {
                   useNavs.navigate('UploadList');
-                  setUploadSuccess(true);
                 }}
               />
             </View>
-            {uploadSuccess && (
+            {states.uploadSuccess && (
               <>
                 <View style={styles.separator} />
                 <View style={styles.icon_text}>
@@ -384,7 +393,6 @@ export const Home = () => {
             weight={item.weight}
             onPress={() => {
               setStates({ ...states, showProductModal: true });
-
               console.log('pressed');
             }}
           />

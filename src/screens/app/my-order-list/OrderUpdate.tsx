@@ -61,15 +61,8 @@ export const OrderUpdate = () => {
         </View>
         <View style={styles.order_content}>
           <View style={styles.order_label}>
-            <View style={styles.circle}>
-              {/* <CommonImage
-                sourceType="localSvg"
-                svgSource="tick"
-                width={20}
-                height={20}
-                color={theme.colors.primary}
-              /> */}
-            </View>
+            <View style={styles.circle} />
+
             <CommonText
               content="Order Packed"
               size={16}
