@@ -13,9 +13,14 @@ import { StyleBottomButton } from './StyleBottomButton';
 type Props = {
   title: string;
   onPress: () => void;
+  disabled?: boolean;
 };
 
-export const ButtonBottom: React.FC<Props> = ({ title, onPress }) => {
+export const ButtonBottom: React.FC<Props> = ({
+  title,
+  onPress,
+  disabled = false,
+}) => {
   const styles = StyleBottomButton();
   const { theme } = useTheme();
   return (
@@ -23,6 +28,7 @@ export const ButtonBottom: React.FC<Props> = ({ title, onPress }) => {
       <CommonButton
         label={title}
         onPress={onPress}
+        disabled={disabled}
         width={responsiveWidth(90)}
         height={responsiveHeight(5.5)}
         textColor={theme.colors.primary}

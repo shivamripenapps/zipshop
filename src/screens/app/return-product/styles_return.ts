@@ -125,13 +125,19 @@ export const useReturnProductStyles = () => {
       height: responsiveHeight(77),
       backgroundColor: 'white',
       padding: 20,
+      // borderRadius: 25,
+      borderTopEndRadius: 25,
+      borderTopStartRadius: 25,
     },
+
     overlay: {
       flex: 1,
       backgroundColor: theme.colors.transparent5,
       justifyContent: 'flex-end',
       alignItems: 'center',
+      // borderRadius: -10
     },
+
     content: {
       flexDirection: 'row',
       justifyContent: 'space-between',
@@ -191,7 +197,7 @@ export const useReturnProductStyles = () => {
       borderRadius: '50%',
     },
     allselect: {
-       backgroundColor: theme.colors.gradient1 
-    }
+      backgroundColor: theme.colors.gradient1,
+    },
   });
 };

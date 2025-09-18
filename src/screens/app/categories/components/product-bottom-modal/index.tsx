@@ -4,7 +4,7 @@ import { useProductBottomModalStyles } from './style';
 import { CommonText, CartSuggest, CommonImage } from '@components';
 import { Pixelate } from '@utils';
 
-// import { BlurView } from '@react-native-community/blur';
+import { BlurView } from '@react-native-community/blur';
 type Props = {
   visible: boolean;
   onClose: () => void;
@@ -20,12 +20,12 @@ export function ProductBottomModal({ visible, onClose }: Props) {
       statusBarTranslucent
       onRequestClose={onClose}>
       <View style={styles.container}>
-        {/* <BlurView
+        <BlurView
           style={styles.blur}
           blurType={'dark'}
           blurAmount={1}
           reducedTransparencyFallbackColor="rgba(0,0,0,0.5)"
-        /> */}
+        />
 
         <View style={styles.dimOverlay} pointerEvents="none" />
 
