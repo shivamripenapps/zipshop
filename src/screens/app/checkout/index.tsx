@@ -41,15 +41,13 @@ export const Checkout = () => {
         '1247, Elmwood Avenue, Ridgefield, Hudson Lane, Sacramento, California, US - 95814',
     },
   ];
-
-  const cartItems = [
+  const [cartItems, setCartItems] = useState([
     {
       id: '1',
-      image:
-        '/Users/ripenapps/Documents/rn_projects/RN_Test/rn_testing/src/assets/images/product2.png',
+      image: '/Users/.../product2.png',
       title: 'India gate gold standard classic basmati rice',
       weight: '10 Kg',
-      price: '900',
+      price: 900,
       oldPrice: 1000,
       quantity: 1,
     },
@@ -58,7 +56,7 @@ export const Checkout = () => {
       image: 'https://picsum.photos/id/1/200/300',
       title: 'Organic wheat flour',
       weight: '5 Kg',
-      price: '500',
+      price: 500,
       oldPrice: 600,
       quantity: 2,
     },
@@ -67,11 +65,15 @@ export const Checkout = () => {
       image: 'https://picsum.photos/id/1/200/300',
       title: 'Sunflower oil pouch',
       weight: '1 Liter',
-      price: '300',
+      price: 300,
       oldPrice: 350,
       quantity: 1,
     },
-  ];
+  ]);
+
+  const handleRemove = (id: string) => {
+    setCartItems(prev => prev.filter(item => item.id !== id));
+  };
 
   return (
     <>
@@ -86,6 +88,7 @@ export const Checkout = () => {
             price={item.price}
             oldPrice={item.oldPrice}
             quantity={item.quantity}
+            onRemove={() => handleRemove(item.id)}
           />
         ))}
         <Pressable
@@ -213,11 +216,25 @@ export const Checkout = () => {
         </View>
 
         <OrderSummary
-          mrp={1800.0}
-          savings="200"
-          grossAmount={1600}
+          mrp={cartItems.reduce(
+            (sum, item) => sum + item.oldPrice * item.quantity,
+            0,
+          )}
+          savings={cartItems.reduce(
+            (sum, item) => sum + (item.oldPrice - item.price) * item.quantity,
+            0,
+          )}
+          grossAmount={cartItems.reduce(
+            (sum, item) => sum + item.price * item.quantity,
+            0,
+          )}
           deliveryFee="₹40"
-          netPayable={1640}
+          netPayable={
+            cartItems.reduce(
+              (sum, item) => sum + item.price * item.quantity,
+              0,
+            ) + 40
+          }
         />
       </CommonBox>
       <ButtonBottom

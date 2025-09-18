@@ -157,7 +157,7 @@ export const MyBookings = () => {
           ))}
         </ScrollView>
 
-        <View style={{}}>{renderBookings()}</View>
+        <View>{renderBookings()}</View>
       </CommonBox>
     </>
   );
