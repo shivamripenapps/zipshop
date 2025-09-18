@@ -1,8 +1,7 @@
 import React from 'react';
-import { View } from 'react-native';
+import { View, Pressable } from 'react-native';
 import { CommonImage, CommonText } from '@components';
 import { useOrderProductStyles } from './style';
-
 import { useTheme } from '@themes';
 
 type Props = {
@@ -10,11 +9,21 @@ type Props = {
   image: string;
   weight: number;
   chekbox?: boolean;
+  checked?: boolean;
+  onPressCheckbox?: () => void;
 };
 
-export const OrderProduct = ({ title, image, weight, chekbox }: Props) => {
+export const OrderProduct = ({
+  title,
+  image,
+  weight,
+  chekbox,
+  checked = false,
+  onPressCheckbox,
+}: Props) => {
   const styles = useOrderProductStyles();
   const { theme } = useTheme();
+
   return (
     <View style={styles.main}>
       <View style={styles.productImageContainer}>
@@ -36,16 +45,20 @@ export const OrderProduct = ({ title, image, weight, chekbox }: Props) => {
           moreStyle={styles.weight}
         />
       </View>
+
       {chekbox && (
-        <View style={styles.checkboxContainer}>
-          <CommonImage
-            sourceType="localSvg"
-            svgSource="tick"
-            width={20}
-            height={20}
-            color={theme.colors.primary}
-          />
-        </View>
+        <Pressable style={styles.checkboxContainer} onPress={onPressCheckbox}>
+          {checked && (
+            <CommonImage
+              sourceType="localSvg"
+              svgSource="tick"
+              width={20}
+              height={20}
+              color={theme.colors.primary}
+              moreStyles={styles.checked}
+            />
+          )}
+        </Pressable>
       )}
     </View>
   );

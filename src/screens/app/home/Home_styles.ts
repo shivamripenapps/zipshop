@@ -109,12 +109,16 @@ export const useAppStyles = () => {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
+      marginVertical: responsiveHeight(1),
     },
 
+    schedule:{
+      fontWeight: 'bold'
+    },
     upload_container: {
       marginHorizontal: 1,
       width: responsiveWidth(Platform.OS === 'ios' ? 90.5 : 89.8),
-      height: responsiveHeight(Platform.OS === 'ios' ? 8.75 : 8.6),
+      // height: responsiveHeight(Platform.OS === 'ios' ? 8.75 : 8.6),
       flexDirection: 'row',
       alignItems: 'center',
       borderRadius: 13,
@@ -128,17 +132,64 @@ export const useAppStyles = () => {
       // width: responsiveWidth(90.5),
       width: responsiveWidth(Platform.OS === 'ios' ? 90.6 : 90.5),
       // height: responsiveHeight(8.75),
-      height: responsiveHeight(Platform.OS === 'ios' ? 8.75 : 8.9),
+      // height: responsiveHeight(Platform.OS === 'ios' ? 8 : 6),
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'flex-start',
       borderRadius: 14,
       marginVertical: responsiveHeight(1.5),
+      paddingVertical: 1,
+    },
+
+    view_main: {
+      flexDirection: 'column',
+      flex: 1,
     },
 
     uploadText: {
       flex: 1,
       marginLeft: 12,
+    },
+
+    upload_text: {
+      // marginLeft: 6,
+      paddingBottom: 3,
+    },
+
+    text_view: {
+      borderBottomWidth: 1,
+      borderBottomColor: 'black',
+      marginLeft: 6,
+      marginBottom: 5,
+    },
+
+    upload_success: {
+      flexDirection: 'row',
+      alignItems: 'center',
+    },
+
+    icon_text: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      margin: 8,
+    },
+
+    separator: {
+      width: SCREEN_WIDTH / 1.23,
+      height: 1,
+      backgroundColor: theme.colors.upload_separator,
+      marginTop: 10,
+      marginHorizontal: 15,
+    },
+
+    tick_back: {
+      width: 20,
+      height: 20,
+      backgroundColor: theme.colors.order_upload,
+      borderRadius: 10,
+      alignItems: 'center',
+      justifyContent: 'center',
     },
 
     //SHOP BY CATEGORY

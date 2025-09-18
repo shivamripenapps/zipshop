@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   CommonText,
   CommonInput,
@@ -17,6 +17,7 @@ import { TouchableOpacity } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import { useNavs } from '@hooks';
 import { ProductBottomModal } from '../categories/components/product-bottom-modal';
+import { responsiveWidth, SCREEN_WIDTH } from '@utils';
 
 const Banner_product = [
   { url: 'https://picsum.photos/id/1/200/300', name: 'ABC' },
@@ -138,16 +139,16 @@ const categories = [
 export const Home = () => {
   const [states, setStates] = React.useState({
     product: '',
-    showModal: true,
+    showModal: false,
     showProductModal: false,
   });
 
   const styles = useAppStyles();
   const { theme } = useTheme();
+  const [uploadSuccess, setUploadSuccess] = useState(false);
 
   return (
     <ScrollView style={styles.scroll}>
-      {/* <LocationPermissionModal visible={true} /> */}
       <ProductBottomModal
         visible={states.showProductModal}
         onClose={() => setStates({ ...states, showProductModal: false })}
@@ -179,15 +180,19 @@ export const Home = () => {
               />
             </View>
           </View>
-
-          <View style={styles.bell_right_icon}>
+          <Pressable
+            style={styles.bell_right_icon}
+            onPress={() => {
+              useNavs.navigate('Notification');
+            }}>
             <CommonImage
               sourceType="localSvg"
               svgSource="bell_white"
               width={24}
               height={24}
             />
-          </View>
+          </Pressable>
+
           <Pressable
             style={styles.wallet_right_icon}
             onPress={() => {
@@ -250,11 +255,11 @@ export const Home = () => {
           <View style={styles.order_between}>
             <Text>
               Order between
-              <Text style={{ fontWeight: 'bold' }}> 1 PM – 9 PM today</Text>
+              <Text style={styles.schedule}> 1 PM – 9 PM today</Text>
             </Text>
             <Text>
               Receive it by
-              <Text style={{ fontWeight: 'bold' }}> 6 AM – 9 AM tomorrow.</Text>
+              <Text style={styles.schedule}> 6 AM – 9 AM tomorrow.</Text>
             </Text>
           </View>
         </View>
@@ -271,30 +276,59 @@ export const Home = () => {
           end={{ x: 1, y: 0 }}
           colors={[theme.colors.gradient11, theme.colors.gradient22]}
           style={styles.upload_container}>
-          <View style={styles.upload_view}>
-            <View style={styles.uploadbox}>
-              <CommonImage
-                sourceType="localSvg"
-                svgSource="upload_file"
-                width={33}
-                height={33}
-              />
-            </View>
-            {/* Middle Text */}
-            <View style={styles.uploadText}>
-              <CommonText
-                content={'Upload Your\nOrder List Now'}
-                size={15}
-                moreStyle={styles.uploadlist}
-              />
-            </View>
+          <View style={styles.view_main}>
+            <View style={styles.upload_view}>
+              <View style={styles.uploadbox}>
+                <CommonImage
+                  sourceType="localSvg"
+                  svgSource="upload_file"
+                  width={33}
+                  height={33}
+                />
+              </View>
+              {/* Middle Text */}
+              <View style={styles.uploadText}>
+                <CommonText
+                  content={'Upload Your\nOrder List Now'}
+                  size={15}
+                  moreStyle={styles.uploadlist}
+                />
+              </View>
 
-            {/* Right Button */}
-            <ButtonGradient
-              title="Upload"
-              source={'upload_arrow'}
-              onPress={() => useNavs.navigate('UploadList')}
-            />
+              {/* Right Button */}
+              <ButtonGradient
+                title="Upload"
+                source={'upload_arrow'}
+                onPress={() => {
+                  useNavs.navigate('UploadList');
+                  setUploadSuccess(true);
+                }}
+              />
+            </View>
+            {uploadSuccess && (
+              <>
+                <View style={styles.separator} />
+                <View style={styles.icon_text}>
+                  <View style={styles.upload_success}>
+                    <View style={styles.tick_back}>
+                      <CommonImage
+                        sourceType="localSvg"
+                        svgSource="tick"
+                        width={18}
+                        height={18}
+                        color={theme.colors.primary}
+                      />
+                    </View>
+                    <View style={styles.text_view}>
+                      <CommonText
+                        content="One order has been successfully uploaded."
+                        moreStyle={styles.upload_text}
+                      />
+                    </View>
+                  </View>
+                </View>
+              </>
+            )}
           </View>
         </LinearGradient>
       </LinearGradient>
