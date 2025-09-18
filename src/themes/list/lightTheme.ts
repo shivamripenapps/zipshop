@@ -84,5 +84,6 @@ export const lightTheme = {
     radio_Select: '#007AFF',
     radio_text: '#333',
     radio_circle: '#D0D4D7',
+    whiteTransparent: '#ffffff36',
   },
 };
