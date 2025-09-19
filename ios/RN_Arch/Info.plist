@@ -5,8 +5,18 @@
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>We need your location to show relevant stores and offers.</string>
 
-<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-<string>We need your location to provide better services even in background.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>We need your location to provide better services even in background.</string>
+
+<key>NSCameraUsageDescription</key>
+<string>We need access to your camera to let you upload photos</string>
+<key>NSPhotoLibraryUsageDescription</key>
+<string>We need access to your photo library</string>
+<key>NSPhotoLibraryAddUsageDescription</key>
+<string>We need access to save your photos</string>
+
+
+
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>

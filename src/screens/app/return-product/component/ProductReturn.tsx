@@ -57,7 +57,7 @@ export const ProductReturn = () => {
 
   return (
     <>
-      <CommonHeader title="Product Return" showBackButton={true} />
+      <CommonHeader title="Return Product" showBackButton={true} />
 
       <CommonBox>
         <View style={styles.ReturnProductbox}>
@@ -93,6 +93,7 @@ export const ProductReturn = () => {
 
       <ButtonBottom
         title="Next"
+        disabled={selectedIds.length === 0}
         onPress={() =>
           useNavs.navigate('ReturnProductSelected', {
             selected: selectedIds,

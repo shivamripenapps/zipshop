@@ -5,6 +5,9 @@ import { responsiveHeight, responsiveWidth } from '@utils';
 export const useMyDialogStyles = () => {
   const { theme } = useTheme();
   return StyleSheet.create({
+    blur: {
+      ...StyleSheet.absoluteFillObject,
+    },
     overlay: {
       flex: 1,
       backgroundColor: 'rgba(0,0,0,0.5)',

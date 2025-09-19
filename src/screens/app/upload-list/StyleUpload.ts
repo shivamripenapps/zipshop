@@ -41,6 +41,11 @@ export const UploadListStyles = () => {
       alignItems: 'center',
       //   marginVertical: responsiveHeight(1),
     },
+
+    upload_image: {
+      marginTop: 20,
+      width: SCREEN_WIDTH / 1.12,
+    },
     picture: {
       width: responsiveWidth(12),
       height: responsiveWidth(12),

@@ -9,6 +9,7 @@ import { useMyDialogStyles } from '../dialog-box/Dialog_Style';
 import { Svg, Path } from 'react-native-svg';
 import { responsiveHeight } from '@utils';
 import { useNavs } from '@hooks';
+import { BlurView } from '@react-native-community/blur';
 
 type Props = {
   visible: boolean;
@@ -30,6 +31,12 @@ export const DialogBox: React.FC<Props> = ({
       animationType="fade"
       statusBarTranslucent>
       <View style={styles.overlay}>
+        <BlurView
+          style={styles.blur}
+          blurType={'dark'}
+          blurAmount={1}
+          reducedTransparencyFallbackColor="rgba(0,0,0,0.5)"
+        />
         <View style={styles.container}>
           <Svg
             width={responsiveWidth(100)}
