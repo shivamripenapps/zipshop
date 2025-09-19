@@ -1,4 +1,4 @@
-import { CommonButton, CommonImage, CommonText } from '@components';
+import { CommonImage, CommonText } from '@components';
 import { useTheme } from '@themes';
 import { Pixelate, responsiveHeight, responsiveWidth } from '@utils';
 import { GestureResponderEvent, Platform, Pressable, View } from 'react-native';
@@ -21,10 +21,6 @@ type Props = {
 export const CartSuggest: React.FC<Props> = ({ source, weight, price }) => {
   const { theme } = useTheme();
   const styles = useCartSuggestStyles();
-
-  function onPress(event: GestureResponderEvent): void {
-    throw new Error('Function not implemented.');
-  }
 
   return (
     <View style={styles.container}>
@@ -52,18 +48,11 @@ export const CartSuggest: React.FC<Props> = ({ source, weight, price }) => {
           size={Pixelate.fontPixel(15)}
           moreStyle={styles.priceText}
         />
-        {/* <CommonButton
-          label={'Add'}
-          textSize={20}
-          textColor={theme.colors.primary}
-          width={responsiveWidth(20)}
-        /> */}
         <LinearGradient
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 0 }}
           colors={[theme.colors.gradient1, theme.colors.gradient2]}
           style={{
-            // width: responsiveWidth(27),
             width: responsiveWidth(Platform.OS === 'ios' ? 18 : 18),
             height: responsiveHeight(Platform.OS === 'ios' ? 3.8 : 3.8),
             justifyContent: 'center',
@@ -71,7 +60,7 @@ export const CartSuggest: React.FC<Props> = ({ source, weight, price }) => {
             borderRadius: 8,
             marginTop: 6,
           }}>
-          <Pressable onPress={onPress} style={styles.pcAddButton}>
+          <Pressable onPress={() => {}} style={styles.pcAddButton}>
             <Svg height={responsiveHeight(2)} width="100%">
               <Defs>
                 <SvgLinearGradient id="grad" x1="0" y1="0" x2="100%" y2="0">

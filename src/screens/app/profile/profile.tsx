@@ -3,7 +3,7 @@ import { Pressable, TouchableOpacity, View } from 'react-native';
 import { CommonBox, CommonText, CommonImage, CommonHeader } from '@components';
 import { useProfileStyles } from '../profile/component/style_profile';
 import { useTheme } from '@themes';
-import { AccInformation } from './component/Acc_information';
+import { AccInformation } from './component/acc_information';
 import { Phone } from './component/Phone';
 import { Edit_square } from '@icons';
 import { LinearGradient } from 'react-native-linear-gradient';

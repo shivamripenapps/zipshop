@@ -139,7 +139,7 @@ const categories = [
 export const Home = () => {
   const [states, setStates] = React.useState({
     product: '',
-    showModal: false,
+    showModal: true,
     showProductModal: false,
   });
 
